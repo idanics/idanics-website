@@ -877,6 +877,10 @@ img { max-width: 100%; display: block; }
 }
 .cap-gallery-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .cap-gallery-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.cap-gallery-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) {
+  .cap-gallery-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+}
 .cap-gallery-grid figure {
   margin: 0;
   background: var(--navy-900);

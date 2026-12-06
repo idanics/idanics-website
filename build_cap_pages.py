@@ -798,7 +798,7 @@ CAPS = [
             ("Terrestrial", "with grid/backup ATS"),
         ],
         "markets": ["LEO satellites", "UAV / HAPS", "Remote ground stations", "Industrial rooftop PV"],
-        "photos": [],
+        "photos": ["solar-01.jpg", "solar-02.jpg", "solar-03.jpg"],
     },
     {
         "slug": "cap-rf-cables",
@@ -1001,7 +1001,7 @@ CAPS = [
             ("Qualification", "vibration, vacuum, thermal"),
         ],
         "markets": ["Gimbals &amp; actuators", "LEO reaction wheels", "Industrial pumps", "Precision valves"],
-        "photos": ["motors-01.jpg", "motors-02.jpg", "motors-03.jpg"],
+        "photos": ["motors-04.jpg", "motors-02.jpg", "motors-03.jpg", "motors-01.jpg"],
     },
     {
         "slug": "cap-sofc-generators",
@@ -1061,7 +1061,7 @@ def render_cap_page(cap, prev_cap, next_cap, index, total):
             f'      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/{p}" alt="{title_plain} — production reference"></figure>'
             for p in photos
         )
-        count_class = f"cols-{min(len(photos), 3)}"
+        count_class = f"cols-{min(len(photos), 4)}"
         gallery_html = f'''
 <section class="cap-gallery">
   <div class="wrap">
