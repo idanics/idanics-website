@@ -6,11 +6,28 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------- shared blocks ----------
 
-NAV = '''<nav class="topnav" aria-label="Primary navigation">
+def build_nav(current_slug=None):
+    """Top navigation + capability pill row. current_slug highlights that pill."""
+    def pill(slug, label):
+        css = 'cap-pill active' if slug == current_slug else 'cap-pill'
+        return f'    <a href="{slug}.html" class="{css}">{label}</a>'
+    pills = "\n".join([
+        pill("cap-optical-cables", "Optical"),
+        pill("cap-mmwave-antennas", "mmWave"),
+        pill("cap-solar-panels", "Solar"),
+        pill("cap-rf-cables", "RF cables"),
+        pill("cap-quantum-pcba", "Quantum PCBA"),
+        pill("cap-cooling-thermal", "Cooling"),
+        pill("cap-backup-power", "Backup power"),
+        pill("cap-phased-array", "Phased array"),
+        pill("cap-motors", "Motors"),
+        pill("cap-sofc-generators", "SOFC"),
+    ])
+    return f'''<nav class="topnav" aria-label="Primary navigation">
   <div class="topnav-inner">
     <div class="topnav-logo">
       <a href="index.html" aria-label="IDANICS home">
-        <svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg" height="44" width="235" style="display:block;height:44px;width:auto">
           <defs>
             <linearGradient id="navgrad" x1="0" y1="50" x2="42" y2="22" gradientUnits="userSpaceOnUse">
               <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
@@ -37,6 +54,13 @@ NAV = '''<nav class="topnav" aria-label="Primary navigation">
       <a href="about.html">About</a>
       <a href="contact.html" class="cta-mini">Contact</a>
     </div>
+  </div>
+</nav>
+
+<nav class="capnav" aria-label="Capabilities quick access">
+  <div class="capnav-inner">
+    <span class="cap-pill-label">Disciplines:</span>
+{pills}
   </div>
 </nav>
 '''
@@ -1140,7 +1164,7 @@ def render_cap_page(cap, prev_cap, next_cap, index, total):
         if next_cap else "<span></span>"
     )
 
-    return f'''{head(title_plain, cap["meta_description"], cap["slug"] + ".html")}{NAV}
+    return f'''{head(title_plain, cap["meta_description"], cap["slug"] + ".html")}{build_nav(cap["slug"])}
 <section class="cap-hero">
   <div class="wrap">
     <a href="index.html#spacecraft" class="cap-back">&larr; Back to the spacecraft</a>
