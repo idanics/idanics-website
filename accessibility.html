@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Accessibility Statement — IDANICS / ITPC</title>
+<meta name="description" content="IDANICS Ltd. (ITPC) accessibility statement. WCAG 2.0 AA and Israeli IS 5568 compliance.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/a11y.css">
+<style>
+:root { --bg:#F6F8FC; --fg:#0A1E3A; --muted:#48607E; --accent:#0E6BB0; --panel:#FFFFFF; --border:#DCE6F0; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family:"Inter","Segoe UI",system-ui,sans-serif; line-height:1.65; }
+.topnav { background:#0A1E3A; color:#fff; padding:14px 0; }
+.topnav-inner { max-width:1120px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; }
+.topnav a { color:#fff; text-decoration:none; margin-left:18px; font-size:15px; }
+.topnav a:hover { color:#2AB0E6; }
+.topnav .cta-mini { background:#0E6BB0; padding:8px 16px; border-radius:6px; }
+.topnav .cta-mini:hover { background:#2AB0E6; color:#fff; }
+.wrap { max-width:860px; margin:0 auto; padding:48px 24px 80px; }
+h1 { font-family:"Space Grotesk","Inter",sans-serif; font-weight:600; font-size:36px; margin:0 0 8px; color:var(--accent); }
+.lead { color:var(--muted); font-size:17px; margin:0 0 28px; }
+h2 { font-family:"Space Grotesk",sans-serif; font-size:22px; margin:36px 0 10px; color:var(--fg); border-bottom:2px solid var(--border); padding-bottom:6px; }
+h3 { font-size:17px; margin:20px 0 6px; color:var(--accent); }
+p, li { font-size:15.5px; }
+ul { padding-right:0; padding-left:20px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin:24px 0; }
+.panel a { color:var(--accent); }
+dl { display:grid; grid-template-columns:200px 1fr; gap:10px 20px; margin:12px 0; }
+dt { color:var(--muted); font-weight:500; }
+dd { margin:0; }
+footer { background:#0A1E3A; color:#9FC3E6; padding:36px 24px; text-align:center; font-size:13px; }
+footer a { color:#2AB0E6; text-decoration:none; }
+@media (max-width:640px) {
+  h1 { font-size:28px; }
+  dl { grid-template-columns:1fr; gap:4px; }
+  dt { font-weight:600; color:var(--fg); margin-top:8px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Primary">
+  <div class="topnav-inner">
+    <a href="index.html" style="font-weight:600; letter-spacing:1px; margin:0;">IDANICS &middot; ITPC</a>
+    <div>
+      <a href="capabilities.html">Capabilities</a>
+      <a href="markets.html">Markets</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="cta-mini">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <h1>Accessibility Statement</h1>
+  <p class="lead">IDANICS Ltd. (ITPC — Israel Taiwan Production Center) is committed to making this website accessible to the widest possible audience, including people with disabilities, in accordance with Israeli Equal Rights for Persons with Disabilities Regulations (Service Accessibility), 5773-2013 and Israeli Standard IS 5568, Level AA.</p>
+
+  <div class="panel">
+    <h3 style="margin-top:0;">Accessibility toolbar</h3>
+    <p style="margin:6px 0 0;">Every page on this site includes an accessibility button (bottom-left corner, blue circle with a wheelchair icon) that opens a menu with the following tools:</p>
+    <ul>
+      <li>Text enlargement (two levels)</li>
+      <li>High contrast mode (black background, yellow text, cyan links)</li>
+      <li>Link highlighting (underline all links)</li>
+      <li>Animation pause (disables moving content)</li>
+      <li>Readable font (sans-serif with wider letter spacing)</li>
+      <li>Reset to defaults</li>
+    </ul>
+    <p>Your selections are saved in your browser and persist across visits.</p>
+  </div>
+
+  <h2>Standards compliance</h2>
+  <p>This site is built to meet <strong>Web Content Accessibility Guidelines (WCAG) 2.0 Level AA</strong> and <strong>Israeli Standard IS 5568</strong>. Specifically:</p>
+  <ul>
+    <li>Semantic HTML5 structure with proper heading hierarchy</li>
+    <li>ARIA labels on all interactive elements and SVG graphics</li>
+    <li>Keyboard navigation for all functionality (Tab, Enter, Esc)</li>
+    <li>Sufficient color contrast ratios (minimum 4.5:1 for body text)</li>
+    <li>Responsive layout that works from 320px mobile to desktop</li>
+    <li>Respect for <code>prefers-reduced-motion</code> system preferences</li>
+    <li>Alternative text on informative images</li>
+    <li>Descriptive link text (no "click here")</li>
+    <li>Form labels and error identification</li>
+  </ul>
+
+  <h2>Known limitations</h2>
+  <p>Despite our best efforts, some content may not yet be fully accessible:</p>
+  <ul>
+    <li>The hero animation on the homepage is decorative; it can be paused using the accessibility toolbar or will automatically respect <code>prefers-reduced-motion</code>.</li>
+    <li>Some engineering diagrams and product photographs are informational — we are progressively adding text-equivalent descriptions.</li>
+    <li>If you encounter a page or element you cannot access, please contact our accessibility coordinator (below) and we will respond within 7 business days.</li>
+  </ul>
+
+  <h2>Accessibility coordinator</h2>
+  <div class="panel">
+    <dl>
+      <dt>Name</dt><dd>Lior Asherian</dd>
+      <dt>Role</dt><dd>VP Operations, IDANICS Ltd. / ITPC</dd>
+      <dt>Email</dt><dd><a href="mailto:lior@idanics.com">lior@idanics.com</a></dd>
+      <dt>Mobile</dt><dd><a href="tel:+972545339113">+972 54 533 9113</a></dd>
+      <dt>Office</dt><dd><a href="tel:+97297737753">+972 9 773 7753</a></dd>
+      <dt>Address</dt><dd>HaTaasia 25, Ra'anana 4365413, Israel · P.O. Box 2554</dd>
+    </dl>
+  </div>
+  <p>Please include in your message: the URL of the page, a description of the difficulty, and the assistive technology or browser you were using. We treat accessibility reports as a priority.</p>
+
+  <h2>Reporting accessibility issues</h2>
+  <p>To report a specific accessibility barrier, please email <a href="mailto:lior@idanics.com?subject=Accessibility%20report">lior@idanics.com</a> with the subject line "Accessibility report". We acknowledge receipt within 2 business days and aim to resolve or provide a workaround within 7 business days.</p>
+
+  <h2>Technical details</h2>
+  <p>This site is a static HTML/CSS site hosted on GitHub Pages. No JavaScript is required to read any content; the accessibility toolbar and contact form enhance the experience but the underlying content is accessible with scripting disabled. Keyboard users can navigate the entire site using Tab, Shift+Tab, and Enter.</p>
+
+  <h2>Updates to this statement</h2>
+  <p>This statement was last reviewed on <strong>6 December 2026</strong>. We review and update it whenever the website undergoes significant changes, and at least once per year.</p>
+
+  <p style="margin-top:36px; color:var(--muted); font-size:13px;">Prepared in accordance with Israeli Ministry of Justice guidelines for private-sector service accessibility, and WCAG 2.0 AA.</p>
+
+</main>
+
+<footer>
+  <p>IDANICS Ltd. &middot; ITPC — Israel Taiwan Production Center<br>
+  HaTaasia 25, Ra'anana 4365413, Israel &middot; <a href="mailto:lior@idanics.com">lior@idanics.com</a></p>
+  <p style="margin-top:14px;">&copy; 2026 IDANICS Ltd.</p>
+</footer>
+
+<script src="assets/js/a11y.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+/* ============================================================
+   IDANICS / ITPC — Accessibility widget + applied modes
+   Complies with Israeli IS 5568 (WCAG 2.0 AA)
+   ============================================================ */
+
+/* Floating trigger button */
+.a11y-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 99998;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #0E6BB0;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s, transform 0.15s;
+}
+.a11y-btn:hover { background: #0A5590; transform: scale(1.06); }
+.a11y-btn:focus-visible { outline: 3px solid #2AB0E6; outline-offset: 3px; }
+.a11y-btn svg { width: 28px; height: 28px; fill: #FFFFFF; }
+
+/* Panel */
+.a11y-panel {
+  position: fixed;
+  bottom: 84px;
+  left: 20px;
+  z-index: 99999;
+  width: 300px;
+  max-width: calc(100vw - 40px);
+  background: #FFFFFF;
+  color: #0A1E3A;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  padding: 18px 20px;
+  direction: rtl;
+  font-family: "Segoe UI", "Rubik", "Arial Hebrew", sans-serif;
+  font-size: 15px;
+  display: none;
+}
+.a11y-panel[data-open="true"] { display: block; }
+.a11y-panel h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  color: #0E6BB0;
+  border-bottom: 1px solid #DCE6F0;
+  padding-bottom: 8px;
+}
+.a11y-panel ul { list-style: none; padding: 0; margin: 0 0 12px; }
+.a11y-panel li { margin: 6px 0; }
+.a11y-panel .a11y-opt {
+  display: block;
+  width: 100%;
+  text-align: right;
+  padding: 10px 12px;
+  background: #F2F6FB;
+  border: 1px solid #D8E3F0;
+  border-radius: 6px;
+  color: #0A1E3A;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.a11y-panel .a11y-opt:hover { background: #E3EDF7; }
+.a11y-panel .a11y-opt:focus-visible { outline: 3px solid #2AB0E6; outline-offset: 2px; }
+.a11y-panel .a11y-opt[data-on="true"] {
+  background: #0E6BB0;
+  color: #FFFFFF;
+  border-color: #0E6BB0;
+}
+.a11y-panel .a11y-reset {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  background: #C82E2E;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.a11y-panel .a11y-reset:hover { background: #A62424; }
+.a11y-panel .a11y-statement {
+  display: block;
+  text-align: center;
+  padding: 8px;
+  color: #0E6BB0;
+  text-decoration: none;
+  border-top: 1px solid #DCE6F0;
+  padding-top: 10px;
+  font-size: 13px;
+}
+.a11y-panel .a11y-statement:hover { text-decoration: underline; }
+.a11y-panel .a11y-close {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  color: #666;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  line-height: 1;
+}
+.a11y-panel .a11y-close:hover { color: #000; }
+
+/* ============================================================
+   Applied accessibility modes — toggled via <html> classes
+   ============================================================ */
+
+/* Enlarged text */
+html.a11y-large { font-size: 118%; }
+html.a11y-xlarge { font-size: 135%; }
+
+/* High contrast (dark background, bright text) */
+html.a11y-contrast,
+html.a11y-contrast body {
+  background: #000000 !important;
+  color: #FFFF00 !important;
+}
+html.a11y-contrast * {
+  background-color: transparent !important;
+  color: #FFFF00 !important;
+  border-color: #FFFF00 !important;
+}
+html.a11y-contrast a,
+html.a11y-contrast a * {
+  color: #00FFFF !important;
+  text-decoration: underline !important;
+}
+html.a11y-contrast img { filter: grayscale(100%) contrast(1.1); }
+html.a11y-contrast .a11y-btn,
+html.a11y-contrast .a11y-panel,
+html.a11y-contrast .a11y-panel * { background: inherit; }
+html.a11y-contrast .a11y-btn { background: #FFFF00 !important; border-color: #000 !important; }
+html.a11y-contrast .a11y-btn svg { fill: #000000 !important; }
+
+/* Highlight all links */
+html.a11y-links a,
+html.a11y-links a * {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 2px !important;
+}
+
+/* Pause animations */
+html.a11y-no-anim *,
+html.a11y-no-anim *::before,
+html.a11y-no-anim *::after {
+  animation-duration: 0.001s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001s !important;
+}
+
+/* Readable font (sans-serif, higher line-height) */
+html.a11y-readable body,
+html.a11y-readable body * {
+  font-family: "Arial", "Verdana", "Segoe UI", sans-serif !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0.3px !important;
+}
+
+/* Respect prefers-reduced-motion by default */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .a11y-btn { width: 46px; height: 46px; bottom: 14px; left: 14px; }
+  .a11y-btn svg { width: 24px; height: 24px; }
+  .a11y-panel { bottom: 70px; left: 14px; width: calc(100vw - 28px); }
+}

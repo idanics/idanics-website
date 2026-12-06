@@ -80,6 +80,9 @@ def head(title, description, canonical_page, og_title=None, og_description=None,
   "description": "End-to-end engineering house delivering RF antennas, optical interconnects, phased arrays, custom motors, power and thermal systems, and PCBA for satellites, defense, and AI data centers."
 }}
 </script>
+
+<!-- Accessibility: IS 5568 / WCAG 2.0 AA -->
+<link rel="stylesheet" href="assets/css/a11y.css">
 </head>
 <body>
 '''
@@ -100,8 +103,12 @@ def topnav(active):
             </linearGradient>
           </defs>
           <g transform="translate(0 4)">
-            <path d="M24.5 3 L5.6 42 Q6.5 41 8 40 Q12 36 17 33 Q23 30 30 27 Q35 25 40 23 Z" fill="#FFFFFF"/>
-            <path d="M47 50 L26 18 Q22 20 19 22 Q15 25 12 28 Q8 32 5 36 Q3 39 1 42 Q3 44 5 46 Q9 49 13 50 Z" fill="url(#navgrad)"/>
+            <!-- Gömböc back (white, smaller) -->
+            <path d="M 16 48 C 9 47, 4 42, 4 35 C 4 26, 11 18, 21 14 C 29 11, 36 14, 36 21 C 36 28, 30 34, 24 40 C 20 43, 18 46, 16 48 Z" fill="#FFFFFF" opacity="0.92"/>
+            <!-- Gömböc front (gradient, larger) -->
+            <path d="M 28 52 C 19 51, 12 46, 11 38 C 10 28, 17 18, 29 13 C 41 8, 50 12, 51 20 C 52 28, 45 35, 37 41 C 33 45, 30 49, 28 52 Z" fill="url(#navgrad)"/>
+            <!-- highlight for 3D read -->
+            <path d="M 29 13 C 41 8, 50 12, 51 20 C 51 23, 49 26, 46 28 C 42 22, 36 17, 29 13 Z" fill="#FFFFFF" opacity="0.18"/>
           </g>
           <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
           <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
@@ -142,8 +149,12 @@ FOOTER = '''<section class="cta-band">
           </linearGradient>
         </defs>
         <g transform="translate(0 4)">
-          <path d="M24.5 3 L5.6 42 Q6.5 41 8 40 Q12 36 17 33 Q23 30 30 27 Q35 25 40 23 Z" fill="#FFFFFF"/>
-          <path d="M47 50 L26 18 Q22 20 19 22 Q15 25 12 28 Q8 32 5 36 Q3 39 1 42 Q3 44 5 46 Q9 49 13 50 Z" fill="url(#fgrad)"/>
+          <!-- Gömböc back (white) -->
+          <path d="M 16 48 C 9 47, 4 42, 4 35 C 4 26, 11 18, 21 14 C 29 11, 36 14, 36 21 C 36 28, 30 34, 24 40 C 20 43, 18 46, 16 48 Z" fill="#FFFFFF" opacity="0.92"/>
+          <!-- Gömböc front (gradient) -->
+          <path d="M 28 52 C 19 51, 12 46, 11 38 C 10 28, 17 18, 29 13 C 41 8, 50 12, 51 20 C 52 28, 45 35, 37 41 C 33 45, 30 49, 28 52 Z" fill="url(#fgrad)"/>
+          <!-- highlight -->
+          <path d="M 29 13 C 41 8, 50 12, 51 20 C 51 23, 49 26, 46 28 C 42 22, 36 17, 29 13 Z" fill="#FFFFFF" opacity="0.18"/>
         </g>
         <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
         <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
@@ -179,10 +190,12 @@ FOOTER = '''<section class="cta-band">
   </div>
 
   <div class="foot-bottom">
-    <span>IDANICS Ltd. &middot; C.N. 514743319 &middot; &copy; 2026</span>
+    <span>IDANICS Ltd. &middot; C.N. 514743319 &middot; &copy; 2026 &middot; <a href="accessibility.html" style="color:#9FC3E6;">Accessibility</a></span>
     <span class="foot-standards">Facilities in Taiwan &middot; Europe &middot; Israel</span>
   </div>
 </footer>
+
+<script src="assets/js/a11y.js" defer></script>
 </body>
 </html>
 '''

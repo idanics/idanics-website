@@ -1,13 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="fg" x1="4" y1="56" x2="42" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0E6BB0"/>
-      <stop offset="1" stop-color="#2AB0E6"/>
+    <linearGradient id="fg" x1="12" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="12" fill="#0A1E3A"/>
-  <g transform="translate(8 7)">
-    <path d="M24.5 3 L5.6 42 Q6.5 41 8 40 Q12 36 17 33 Q23 30 30 27 Q35 25 40 23 Z" fill="#FFFFFF"/>
-    <path d="M47 50 L26 18 Q22 20 19 22 Q15 25 12 28 Q8 32 5 36 Q3 39 1 42 Q3 44 5 46 Q9 49 13 50 Z" fill="url(#fg)"/>
+  <g transform="translate(6 4)">
+    <!-- Gömböc back (white, smaller) -->
+    <path d="M 18 52 C 10 50, 4 45, 4 37 C 4 27, 12 18, 23 13 C 32 10, 40 13, 40 22 C 40 30, 33 37, 27 43 C 23 46, 20 49, 18 52 Z" fill="#FFFFFF" opacity="0.88"/>
+    <!-- Gömböc front (gradient, larger, offset) -->
+    <path d="M 31 56 C 21 55, 13 49, 12 40 C 11 29, 19 18, 32 13 C 45 8, 55 12, 56 22 C 57 31, 49 39, 40 45 C 36 49, 33 53, 31 56 Z" fill="url(#fg)"/>
+    <!-- highlight -->
+    <path d="M 32 13 C 45 8, 55 12, 56 22 C 56 25, 54 28, 50 30 C 46 23, 40 18, 32 13 Z" fill="#FFFFFF" opacity="0.2"/>
   </g>
 </svg>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IDANICS Logo — Gömböc mockup</title>
+<style>
+  :root { --bg:#061830; --fg:#e6eef8; --panel:#0c2447; --accent:#2AB0E6; --muted:#9FC3E6; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,sans-serif; padding:32px; }
+  h1 { font-weight:500; font-size:22px; margin:0 0 6px; }
+  p.lead { color:var(--muted); margin:0 0 28px; max-width:720px; line-height:1.5; }
+  .row { display:grid; grid-template-columns:1fr; gap:16px; max-width:900px; }
+  .card { background:var(--panel); border-radius:14px; padding:22px 26px; display:flex; align-items:center; gap:24px; }
+  .label { min-width:160px; color:var(--muted); font-size:13px; letter-spacing:.5px; text-transform:uppercase; }
+  .meaning { color:var(--muted); font-size:13px; margin-top:10px; line-height:1.5; }
+  svg { display:block; }
+</style>
+</head>
+<body>
+  <h1>IDANICS Logo — Gömböc exploration</h1>
+  <p class="lead">Current triangular mark vs. two Gömböc silhouettes. The Gömböc is the only mono-monostatic convex shape — one stable equilibrium point, always self-rights. Fitting for engineering.</p>
+
+  <div class="row">
+
+    <!-- CURRENT -->
+    <div class="card">
+      <div class="label">Current<br>(triangles)</div>
+      <svg viewBox="0 0 320 60" width="320" height="60" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g0" x1="0" y1="50" x2="42" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(0 4)">
+          <path d="M24.5 3 L5.6 42 Q6.5 41 8 40 Q12 36 17 33 Q23 30 30 27 Q35 25 40 23 Z" fill="#FFFFFF"/>
+          <path d="M47 50 L26 18 Q22 20 19 22 Q15 25 12 28 Q8 32 5 36 Q3 39 1 42 Q3 44 5 46 Q9 49 13 50 Z" fill="url(#g0)"/>
+        </g>
+        <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
+        <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
+      </svg>
+    </div>
+
+    <!-- OPTION A: single Gömböc silhouette (side profile — characteristic asymmetric curve) -->
+    <div class="card">
+      <div>
+        <div class="label">Option A<br>(single Gömböc)</div>
+        <div class="meaning">One silhouette — the self-righting shape standing on its stable point. Clean, bold, singular.</div>
+      </div>
+      <svg viewBox="0 0 320 60" width="320" height="60" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="2" y1="50" x2="46" y2="8" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(2 4)">
+          <!-- ground reference dot (stable equilibrium point) -->
+          <circle cx="24" cy="52" r="1.6" fill="#2AB0E6" opacity="0.85"/>
+          <!-- Gömböc silhouette: asymmetric, convex, ridge rising up-right, rounded bottom resting on the point -->
+          <path d="
+            M 24 52
+            C 14 51, 6 46, 5 38
+            C 4 28, 10 18, 22 12
+            C 34 7, 44 10, 46 18
+            C 47 26, 40 34, 32 40
+            C 28 44, 26 48, 24 52
+            Z" fill="url(#g1)"/>
+          <!-- subtle highlight for 3D reading -->
+          <path d="
+            M 22 12
+            C 34 7, 44 10, 46 18
+            C 47 22, 44 26, 40 28
+            C 36 22, 30 16, 22 12 Z" fill="#FFFFFF" opacity="0.18"/>
+        </g>
+        <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
+        <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
+      </svg>
+    </div>
+
+    <!-- OPTION B: two Gömböc shapes, echoing the original two-mark composition -->
+    <div class="card">
+      <div>
+        <div class="label">Option B<br>(paired)</div>
+        <div class="meaning">Two Gömböcs echoing the current two-shape composition — one white, one gradient. Keeps the IL-TW dual identity.</div>
+      </div>
+      <svg viewBox="0 0 320 60" width="320" height="60" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g2" x1="20" y1="50" x2="50" y2="14" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(0 4)">
+          <!-- back Gömböc, white, smaller -->
+          <path d="
+            M 16 48
+            C 9 47, 4 42, 4 35
+            C 4 26, 11 18, 21 14
+            C 29 11, 36 14, 36 21
+            C 36 28, 30 34, 24 40
+            C 20 43, 18 46, 16 48 Z" fill="#FFFFFF" opacity="0.92"/>
+          <!-- front Gömböc, gradient, larger, offset -->
+          <path d="
+            M 28 52
+            C 19 51, 12 46, 11 38
+            C 10 28, 17 18, 29 13
+            C 41 8, 50 12, 51 20
+            C 52 28, 45 35, 37 41
+            C 33 45, 30 49, 28 52 Z" fill="url(#g2)"/>
+          <path d="
+            M 29 13
+            C 41 8, 50 12, 51 20
+            C 51 23, 49 26, 46 28
+            C 42 22, 36 17, 29 13 Z" fill="#FFFFFF" opacity="0.18"/>
+        </g>
+        <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
+        <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
+      </svg>
+    </div>
+
+    <!-- OPTION C: minimalist / mathematical rendering -->
+    <div class="card">
+      <div>
+        <div class="label">Option C<br>(outlined)</div>
+        <div class="meaning">Mathematical / schematic reading. Thin stroke emphasizes the shape's precise geometry — closer to engineering drawing.</div>
+      </div>
+      <svg viewBox="0 0 320 60" width="320" height="60" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g3" x1="2" y1="50" x2="46" y2="8" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(2 4)">
+          <!-- ground line -->
+          <line x1="2" y1="52" x2="48" y2="52" stroke="#2AB0E6" stroke-width="0.6" opacity="0.55" stroke-dasharray="1.5 1.5"/>
+          <!-- outlined Gömböc -->
+          <path d="
+            M 24 52
+            C 14 51, 6 46, 5 38
+            C 4 28, 10 18, 22 12
+            C 34 7, 44 10, 46 18
+            C 47 26, 40 34, 32 40
+            C 28 44, 26 48, 24 52
+            Z" fill="none" stroke="url(#g3)" stroke-width="1.6"/>
+          <!-- stable point -->
+          <circle cx="24" cy="52" r="1.4" fill="#2AB0E6"/>
+        </g>
+        <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
+        <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
+      </svg>
+    </div>
+
+  </div>
+
+  <p class="lead" style="margin-top:28px; font-size:13px;">
+    הערה: הגומבוץ הוא תלת-מימדי, אז כל וריאציה פה היא הצללית/חתך שלו. אם תבחר כיוון, אני אדייק את הקימורים לפרופורציות המתמטיות הנכונות ואטמיע בלוגו האתר, התפריט, ה-OG והקאופיקון.
+  </p>
+</body>
+</html>
