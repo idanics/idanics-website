@@ -773,36 +773,42 @@ ILL_SOFC = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
 CAPS = [
     {
         "slug": "cap-optical-cables",
-        "title": "Optical communication cables",
-        "subtitle": "1550 nm space-grade OISL harnesses, up to 800 Gbps per link.",
-        "meta_description": "Space and ground optical communication cables from IDANICS: 1550 nm single-mode fiber harnesses, MT/MPO connectors, and 800 Gbps OISL / CPO modules.",
+        "title": "Optical communication cables &amp; 800G interconnects",
+        "subtitle": "1550 nm space-grade OISL harnesses and 800G OSFP active cables for AI data centers.",
+        "meta_description": "Space and ground optical/high-speed interconnects from IDANICS: 1550 nm OISL harnesses, 800G OSFP ACC and AOC cables, MT/MPO connectors, CPO modules. 26AWG finned-top OSFP, up to 4 m copper active, and fiber for longer runs.",
         "illustration": ILL_OPTICAL,
         "overview": [
-            "Optical crosslinks have taken over the space between satellites. A new LEO constellation that would have been limited to tens of gigabits per second over RF ten years ago can now move 800 Gbps per link at 1550 nm — the same wavelength data centers push through fiber today.",
-            "IDANICS designs, builds and qualifies the physical harness that carries those links: the single-mode fiber bundle, the MT/MPO or custom connectors, the strain relief, and the boards that house the CPO / pluggable modules at each end. We own the full stack, from drawing to flight-qualified cable assembly."
+            "Optical crosslinks have taken over the space between satellites, and 800G pluggables have taken over the aisle between AI racks. A new LEO constellation that would have been limited to tens of gigabits per second over RF ten years ago can now move 800 Gbps per link at 1550 nm &mdash; the same wavelength data centers push through fiber today, and the same data rate that an NVIDIA AI cluster expects between its leaf and spine switches.",
+            "IDANICS designs, builds and qualifies the full stack: the single-mode fiber bundle, the MT/MPO or custom connectors, the 800G OSFP ACC and AOC assemblies (26 AWG, finned-top / flat-top, 2&ndash;7 m typical), the strain relief, and the boards that house the CPO / pluggable modules at each end. From drawing to flight-qualified cable assembly &mdash; or, for the data-center side, from a rack-length active copper cable to a full inter-building fiber plant."
         ],
         "what_we_build": [
-            "Single-mode fiber harnesses, 4 – 48 channels, with full bend-radius control",
+            "<strong>800G OSFP Active Copper Cables (ACC)</strong> &mdash; 26 AWG, finned-top and flat-top, 2&ndash;7 m reach, point-to-point AI rack interconnect",
+            "<strong>800G OSFP Active Optical Cables (AOC)</strong> for longer runs where copper reach runs out",
+            "<strong>800G OSFP DR / DR8 / 2xFR4 transceivers</strong> on MPO-16 fiber for switch-to-switch",
+            "Single-mode fiber harnesses, 4 &ndash; 48 channels, with full bend-radius control",
             "MT, MPO, SC/APC and bespoke flight connectors with controlled loss budgets",
             "In-line splice enclosures and vibration-tolerant strain relief",
-            "CPO / 800G transceiver carrier boards built with our PRIME partner in China",
+            "CPO / 800G transceiver carrier boards built with our partner factory",
             "Ground optical harness for inter-rack and inter-building data-center links"
         ],
         "why": [
             "Optical is the only way to push beyond 100 Gbps without blowing the power budget on an RF front end.",
-            "Modern constellations (Starlink, Kuiper, government mesh programs) depend on OISL crosslinks for in-orbit routing — no ground station in between.",
+            "Modern constellations (Starlink, Kuiper, government mesh programs) depend on OISL crosslinks for in-orbit routing &mdash; no ground station in between.",
+            "For AI clusters, 800G OSFP is the switch-port standard the industry settled on; the ACC and AOC assemblies in our scope are the cables that physically connect every GPU server to the leaf switch.",
             "The 1550 nm band benefits from decades of telecom optics, so the component cost keeps falling while the data rate keeps climbing."
         ],
         "specs": [
-            ("Wavelength", "1550 nm (C-band)"),
+            ("Wavelength (optical)", "1550 nm (C-band) &middot; 1310 nm (DR / FR)"),
+            ("Form factor", "OSFP, QSFP-DD, MT / MPO"),
             ("Channels", "up to 48 SMF"),
-            ("Rate per link", "100 G – 800 G"),
-            ("Connector", "MT / MPO / custom"),
+            ("Rate per link", "100 G &middot; 400 G &middot; 800 G"),
+            ("800G OSFP ACC", "26 AWG, 2&ndash;7 m, finned top / flat top"),
+            ("Connector", "MT / MPO / OSFP / custom"),
             ("Qualification", "space + ground"),
-            ("Standards", "IPC/WHMA-A-620, Telcordia GR-20"),
+            ("Standards", "IPC/WHMA-A-620, Telcordia GR-20, OSFP MSA"),
         ],
         "markets": ["LEO constellations", "Government SatCom", "AI data centers", "5G backhaul"],
-        "photos": ["optical-01.jpg", "optical-02.jpg"],
+        "photos": ["optical-03.jpg", "optical-04.jpg", "optical-01.jpg", "optical-02.jpg"],
     },
     {
         "slug": "cap-mmwave-antennas",
