@@ -765,7 +765,7 @@ CAPS = [
             ("Measurement", "near-field + chamber"),
         ],
         "markets": ["SatCom ground", "LEO payloads", "Counter-UAS", "5G / mobile backhaul"],
-        "photos": ["mmwave-01.jpg", "mmwave-02.jpg", "mmwave-03.jpg"],
+        "photos": ["mmwave-04.jpg", "mmwave-01.jpg", "mmwave-02.jpg", "mmwave-03.jpg"],
     },
     {
         "slug": "cap-solar-panels",
