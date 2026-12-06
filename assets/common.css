@@ -910,3 +910,61 @@ img { max-width: 100%; display: block; }
 @media (max-width: 540px) {
   .cap-gallery-grid.cols-2, .cap-gallery-grid.cols-3 { grid-template-columns: 1fr; }
 }
+
+/* ================================================================
+   HERO-SATMAP — unified opening page with satellite + 10 callouts
+   ================================================================ */
+.hero-satmap { min-height: auto; padding-bottom: 2.5rem; }
+.hero-satmap .hero-inner {
+  padding-top: 2.5rem;
+  padding-bottom: 0;
+  gap: 1.75rem;
+  position: relative;
+  z-index: 2;
+}
+.hero-satmap .hero-head {
+  text-align: center;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.hero-satmap .hero-head .section-label { justify-content: center; margin-bottom: 1rem; }
+.hero-satmap .hero-head h1 {
+  font-family: var(--font-display, "Space Grotesk", "Inter", sans-serif);
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  color: #FFFFFF;
+  margin: 0 0 1rem;
+}
+.hero-satmap .hero-head h1 em {
+  font-style: normal;
+  color: var(--cyan-400, #2AB0E6);
+  background: linear-gradient(90deg, #2AB0E6 0%, #7ED4FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-satmap .hero-head p.sub {
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.65;
+  color: var(--blue-tint, #9FC3E6);
+  max-width: 780px;
+  margin: 0 auto;
+}
+.hero-satmap .hero-head p.sub strong {
+  color: #E6EEF8;
+  font-weight: 500;
+}
+.hero-satmap .sat-map-wrap { margin-top: 0.5rem; }
+.hero-satmap .hero-cta {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+@media (max-width: 760px) {
+  .hero-satmap .hero-inner { padding-top: 1.5rem; gap: 1.25rem; }
+  .hero-satmap .hero-head h1 { font-size: 1.75rem; }
+}
