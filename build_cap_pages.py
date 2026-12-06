@@ -1017,33 +1017,38 @@ CAPS = [
     },
     {
         "slug": "cap-motors",
-        "title": "Custom motors &amp; electromagnets",
-        "subtitle": "BLDC motors, gimbals, solenoids — designed and manufactured to spec.",
-        "meta_description": "Custom motor and electromagnet design by IDANICS: BLDC motors, gimbal motors (GL40-class), solenoids, latching valves. From electromagnetic design through qualified serial production.",
+        "title": "Custom motors, drivers &amp; electromagnets",
+        "subtitle": "BLDC motors, FOC drivers, gimbals, solenoids — designed as one matched set.",
+        "meta_description": "Custom motor and driver design by IDANICS: BLDC motors, gimbal motors (GL40-class), matched FOC driver boards, solenoids, latching valves. Electromagnetic design, power electronics and qualified serial production.",
         "illustration": ILL_MOTORS,
         "overview": [
             "A motor from a catalog costs less. A motor designed to spec costs more but weighs less, draws less, lasts longer, and fits where the catalog motor does not. For gimbals, actuators, pumps and reaction wheels on a satellite or a UAV, this difference is what decides whether the system closes its budget.",
-            "IDANICS runs an internal motor design program (currently prototyping our own GL40 KV70-class gimbal motor) and manufactures custom BLDC motors, solenoids and electromagnets. Each design starts from the torque-speed point the application actually needs — not the point the catalog happens to offer."
+            "IDANICS runs an internal motor <em>and driver</em> design program — currently prototyping our own GL40 KV70-class gimbal motor together with the FOC driver that pairs with it. Each motor is designed to the torque-speed point the application actually needs, and each driver is tuned to the winding inductance, back-EMF and bus voltage of that exact motor. The two arrive as one matched set."
         ],
         "what_we_build": [
             "Three-phase outer-rotor BLDC motors (gimbal class)",
             "Inner-rotor BLDC motors for pumps and high-speed applications",
+            "Matched BLDC driver boards &mdash; 3-phase MOSFET or GaN inverter, sensored (Hall, hall-effect, encoder) or sensor-less FOC firmware",
+            "Driver interfaces to the host: CAN, RS-485, UART, SPI, EtherCAT, PWM / step-dir",
             "Custom solenoids and latching valves for fluid and power switching",
             "Reaction wheel assemblies and control-moment gyros (CMG) for small sats",
             "Flux-controlled electromagnets for test, hold and release",
-            "Driver boards matched to each motor (sensored or sensor-less FOC)"
+            "Driver firmware: current / torque loop, velocity loop, position loop, field weakening, regen braking, trapezoidal or sinusoidal commutation"
         ],
         "why": [
             "A satellite gimbal has to point to arc-second accuracy, survive launch vibration, and still work after 10 years in orbit. Catalog motors rarely clear all three.",
-            "The GL40-class motor we are prototyping fits a slot that currently depends on a single imported supplier. Local manufacture removes the single point of failure.",
+            "A driver that was tuned for a different motor is always a compromise &mdash; too much ripple, too much heat, lag in the velocity loop. Designing the driver together with the motor removes every one of those compromises; the current loop sees the real plant it was tuned for.",
+            "The GL40-class motor we are prototyping fits a slot that currently depends on a single imported supplier. Local manufacture removes the single point of failure &mdash; and the driver follows the same path.",
             "Solenoids and electromagnets are often the quiet single-point-of-failure in a mechanism. Designing them in-house means we can specify duty cycle, holding force and temperature derating that match the system."
         ],
         "specs": [
-            ("Topology", "BLDC outer / inner rotor"),
+            ("Motor topology", "BLDC outer / inner rotor"),
             ("Torque", "0.01 – 50 N&middot;m"),
             ("Speed", "up to 30 000 rpm"),
             ("Winding", "Litz for high frequency"),
-            ("Driver", "sensored / sensor-less FOC"),
+            ("Driver stage", "3-phase MOSFET or GaN inverter"),
+            ("Driver control", "sensored / sensor-less FOC, torque / velocity / position loops"),
+            ("Driver interface", "CAN, RS-485, UART, SPI, EtherCAT, PWM"),
             ("Qualification", "vibration, vacuum, thermal"),
         ],
         "markets": ["Gimbals &amp; actuators", "LEO reaction wheels", "Industrial pumps", "Precision valves"],

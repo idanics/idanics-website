@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Custom motors & electromagnets · IDANICS Capabilities</title>
-<meta name="description" content="Custom motor and electromagnet design by IDANICS: BLDC motors, gimbal motors (GL40-class), solenoids, latching valves. From electromagnetic design through qualified serial production.">
+<title>Custom motors, drivers & electromagnets · IDANICS Capabilities</title>
+<meta name="description" content="Custom motor and driver design by IDANICS: BLDC motors, gimbal motors (GL40-class), matched FOC driver boards, solenoids, latching valves. Electromagnetic design, power electronics and qualified serial production.">
 <meta name="author" content="IDANICS Ltd.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://idanics.github.io/idanics-website/cap-motors.html">
@@ -12,8 +12,8 @@
 <!-- Open Graph -->
 <meta property="og:site_name" content="IDANICS / ITPC">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Custom motors & electromagnets — IDANICS">
-<meta property="og:description" content="Custom motor and electromagnet design by IDANICS: BLDC motors, gimbal motors (GL40-class), solenoids, latching valves. From electromagnetic design through qualified serial production.">
+<meta property="og:title" content="Custom motors, drivers & electromagnets — IDANICS">
+<meta property="og:description" content="Custom motor and driver design by IDANICS: BLDC motors, gimbal motors (GL40-class), matched FOC driver boards, solenoids, latching valves. Electromagnetic design, power electronics and qualified serial production.">
 <meta property="og:url" content="https://idanics.github.io/idanics-website/cap-motors.html">
 <meta property="og:image" content="https://idanics.github.io/idanics-website/assets/img/og-default.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Custom motors & electromagnets — IDANICS">
-<meta name="twitter:description" content="Custom motor and electromagnet design by IDANICS: BLDC motors, gimbal motors (GL40-class), solenoids, latching valves. From electromagnetic design through qualified serial production.">
+<meta name="twitter:title" content="Custom motors, drivers & electromagnets — IDANICS">
+<meta name="twitter:description" content="Custom motor and driver design by IDANICS: BLDC motors, gimbal motors (GL40-class), matched FOC driver boards, solenoids, latching valves. Electromagnetic design, power electronics and qualified serial production.">
 <meta name="twitter:image" content="https://idanics.github.io/idanics-website/assets/img/og-default.jpg">
 
 <!-- Icons -->
@@ -76,8 +76,8 @@
   <div class="wrap">
     <a href="index.html#spacecraft" class="cap-back">&larr; Back to the spacecraft</a>
     <div class="cap-counter">Discipline 09 of 10</div>
-    <h1 class="cap-title">Custom motors &amp; electromagnets</h1>
-    <p class="cap-lead">BLDC motors, gimbals, solenoids — designed and manufactured to spec.</p>
+    <h1 class="cap-title">Custom motors, drivers &amp; electromagnets</h1>
+    <p class="cap-lead">BLDC motors, FOC drivers, gimbals, solenoids — designed as one matched set.</p>
   </div>
 </section>
 
@@ -164,31 +164,36 @@
     <div class="cap-prose">
       <h2>Overview</h2>
       <p>A motor from a catalog costs less. A motor designed to spec costs more but weighs less, draws less, lasts longer, and fits where the catalog motor does not. For gimbals, actuators, pumps and reaction wheels on a satellite or a UAV, this difference is what decides whether the system closes its budget.</p>
-      <p>IDANICS runs an internal motor design program (currently prototyping our own GL40 KV70-class gimbal motor) and manufactures custom BLDC motors, solenoids and electromagnets. Each design starts from the torque-speed point the application actually needs — not the point the catalog happens to offer.</p>
+      <p>IDANICS runs an internal motor <em>and driver</em> design program — currently prototyping our own GL40 KV70-class gimbal motor together with the FOC driver that pairs with it. Each motor is designed to the torque-speed point the application actually needs, and each driver is tuned to the winding inductance, back-EMF and bus voltage of that exact motor. The two arrive as one matched set.</p>
       <h2>What we build</h2>
       <ul>
         <li>Three-phase outer-rotor BLDC motors (gimbal class)</li>
         <li>Inner-rotor BLDC motors for pumps and high-speed applications</li>
+        <li>Matched BLDC driver boards &mdash; 3-phase MOSFET or GaN inverter, sensored (Hall, hall-effect, encoder) or sensor-less FOC firmware</li>
+        <li>Driver interfaces to the host: CAN, RS-485, UART, SPI, EtherCAT, PWM / step-dir</li>
         <li>Custom solenoids and latching valves for fluid and power switching</li>
         <li>Reaction wheel assemblies and control-moment gyros (CMG) for small sats</li>
         <li>Flux-controlled electromagnets for test, hold and release</li>
-        <li>Driver boards matched to each motor (sensored or sensor-less FOC)</li>
+        <li>Driver firmware: current / torque loop, velocity loop, position loop, field weakening, regen braking, trapezoidal or sinusoidal commutation</li>
       </ul>
       <h2>Why it matters</h2>
       <ul>
         <li>A satellite gimbal has to point to arc-second accuracy, survive launch vibration, and still work after 10 years in orbit. Catalog motors rarely clear all three.</li>
-        <li>The GL40-class motor we are prototyping fits a slot that currently depends on a single imported supplier. Local manufacture removes the single point of failure.</li>
+        <li>A driver that was tuned for a different motor is always a compromise &mdash; too much ripple, too much heat, lag in the velocity loop. Designing the driver together with the motor removes every one of those compromises; the current loop sees the real plant it was tuned for.</li>
+        <li>The GL40-class motor we are prototyping fits a slot that currently depends on a single imported supplier. Local manufacture removes the single point of failure &mdash; and the driver follows the same path.</li>
         <li>Solenoids and electromagnets are often the quiet single-point-of-failure in a mechanism. Designing them in-house means we can specify duty cycle, holding force and temperature derating that match the system.</li>
       </ul>
     </div>
     <aside class="cap-specs">
       <h3>Specifications</h3>
       <dl>
-          <dt>Topology</dt><dd>BLDC outer / inner rotor</dd>
+          <dt>Motor topology</dt><dd>BLDC outer / inner rotor</dd>
           <dt>Torque</dt><dd>0.01 – 50 N&middot;m</dd>
           <dt>Speed</dt><dd>up to 30 000 rpm</dd>
           <dt>Winding</dt><dd>Litz for high frequency</dd>
-          <dt>Driver</dt><dd>sensored / sensor-less FOC</dd>
+          <dt>Driver stage</dt><dd>3-phase MOSFET or GaN inverter</dd>
+          <dt>Driver control</dt><dd>sensored / sensor-less FOC, torque / velocity / position loops</dd>
+          <dt>Driver interface</dt><dd>CAN, RS-485, UART, SPI, EtherCAT, PWM</dd>
           <dt>Qualification</dt><dd>vibration, vacuum, thermal</dd>
       </dl>
     </aside>
@@ -200,10 +205,10 @@
   <div class="wrap">
     <div class="cap-gallery-label">From our production</div>
     <div class="cap-gallery-grid cols-4">
-      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/motors-04.jpg" alt="Custom motors & electromagnets — production reference"></figure>
-      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/motors-02.jpg" alt="Custom motors & electromagnets — production reference"></figure>
-      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/motors-03.jpg" alt="Custom motors & electromagnets — production reference"></figure>
-      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/motors-01.jpg" alt="Custom motors & electromagnets — production reference"></figure>
+      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/motors-04.jpg" alt="Custom motors, drivers & electromagnets — production reference"></figure>
+      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/motors-02.jpg" alt="Custom motors, drivers & electromagnets — production reference"></figure>
+      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/motors-03.jpg" alt="Custom motors, drivers & electromagnets — production reference"></figure>
+      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/motors-01.jpg" alt="Custom motors, drivers & electromagnets — production reference"></figure>
     </div>
     <p class="cap-gallery-caption">Stylized reference photography from our shop floor and partner facilities. Product specifics and serial numbers removed.</p>
   </div>
