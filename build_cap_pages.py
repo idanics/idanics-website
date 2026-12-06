@@ -732,6 +732,7 @@ CAPS = [
             ("Standards", "IPC/WHMA-A-620, Telcordia GR-20"),
         ],
         "markets": ["LEO constellations", "Government SatCom", "AI data centers", "5G backhaul"],
+        "photos": ["optical-01.jpg", "optical-02.jpg"],
     },
     {
         "slug": "cap-mmwave-antennas",
@@ -764,6 +765,7 @@ CAPS = [
             ("Measurement", "near-field + chamber"),
         ],
         "markets": ["SatCom ground", "LEO payloads", "Counter-UAS", "5G / mobile backhaul"],
+        "photos": ["mmwave-01.jpg", "mmwave-02.jpg", "mmwave-03.jpg"],
     },
     {
         "slug": "cap-solar-panels",
@@ -796,6 +798,7 @@ CAPS = [
             ("Terrestrial", "with grid/backup ATS"),
         ],
         "markets": ["LEO satellites", "UAV / HAPS", "Remote ground stations", "Industrial rooftop PV"],
+        "photos": [],
     },
     {
         "slug": "cap-rf-cables",
@@ -828,6 +831,7 @@ CAPS = [
             ("First article", "full doc package"),
         ],
         "markets": ["Defense radar", "SatCom", "Rail (EN 45545-2)", "5G / backhaul"],
+        "photos": ["rfcables-01.jpg", "rfcables-02.jpg"],
     },
     {
         "slug": "cap-quantum-pcba",
@@ -861,6 +865,7 @@ CAPS = [
             ("Qualification", "X-ray + impedance coupon"),
         ],
         "markets": ["Quantum computing", "AI accelerators", "Space payloads", "Defense radar"],
+        "photos": ["pcba-01.jpg", "pcba-02.jpg"],
     },
     {
         "slug": "cap-cooling-thermal",
@@ -894,6 +899,7 @@ CAPS = [
             ("Scale", "100 W payload &rarr; 10 MW hall"),
         ],
         "markets": ["AI data centers", "LEO satellites", "Power electronics", "HPC"],
+        "photos": ["cooling-01.jpg"],
     },
     {
         "slug": "cap-backup-power",
@@ -927,6 +933,7 @@ CAPS = [
             ("Monitoring", "SNMP / Modbus / cloud"),
         ],
         "markets": ["AI data centers", "LEO satellites", "Hotel / industrial", "Off-grid solar"],
+        "photos": ["battery-01.jpg", "battery-02.jpg", "battery-03.jpg"],
     },
     {
         "slug": "cap-phased-array",
@@ -960,6 +967,7 @@ CAPS = [
             ("Beams", "simultaneous multi-beam"),
         ],
         "markets": ["LEO SatCom", "Counter-UAS radar", "Flat-panel user terminals", "Defense"],
+        "photos": ["phased-array-01.jpg", "phased-array-02.jpg", "phased-array-03.jpg"],
     },
     {
         "slug": "cap-motors",
@@ -993,6 +1001,7 @@ CAPS = [
             ("Qualification", "vibration, vacuum, thermal"),
         ],
         "markets": ["Gimbals &amp; actuators", "LEO reaction wheels", "Industrial pumps", "Precision valves"],
+        "photos": ["motors-01.jpg", "motors-02.jpg", "motors-03.jpg"],
     },
     {
         "slug": "cap-sofc-generators",
@@ -1026,6 +1035,7 @@ CAPS = [
             ("Modes", "grid-parallel + islanded"),
         ],
         "markets": ["AI data centers", "Industrial", "District energy", "Remote / off-grid"],
+        "photos": [],
     },
 ]
 
@@ -1042,6 +1052,27 @@ def render_cap_page(cap, prev_cap, next_cap, index, total):
         f'      <span class="market-chip">{m}</span>' for m in cap["markets"]
     )
     title_plain = cap["title"].replace("&amp;", "&")
+
+    # Gallery section (only if the capability has photos)
+    gallery_html = ""
+    photos = cap.get("photos", [])
+    if photos:
+        figures = "\n".join(
+            f'      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/{p}" alt="{title_plain} — production reference"></figure>'
+            for p in photos
+        )
+        count_class = f"cols-{min(len(photos), 3)}"
+        gallery_html = f'''
+<section class="cap-gallery">
+  <div class="wrap">
+    <div class="cap-gallery-label">From our production</div>
+    <div class="cap-gallery-grid {count_class}">
+{figures}
+    </div>
+    <p class="cap-gallery-caption">Stylized reference photography from our shop floor and partner facilities. Product specifics and serial numbers removed.</p>
+  </div>
+</section>
+'''
 
     prev_block = (
         f'''    <a href="{prev_cap["slug"]}.html">
@@ -1097,6 +1128,7 @@ def render_cap_page(cap, prev_cap, next_cap, index, total):
   </div>
 </section>
 
+{gallery_html}
 <section class="cap-markets">
   <div class="wrap">
     <h2>Markets served</h2>
