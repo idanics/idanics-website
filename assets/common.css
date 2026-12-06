@@ -912,59 +912,43 @@ img { max-width: 100%; display: block; }
 }
 
 /* ================================================================
-   HERO-SATMAP — unified opening page with satellite + 10 callouts
+   HERO-SATMAP — full-viewport satellite + 10 clickable capabilities
+   Nothing else on the first screen: the diagram IS the opening.
    ================================================================ */
-.hero-satmap { min-height: auto; padding-bottom: 2.5rem; }
-.hero-satmap .hero-inner {
-  padding-top: 2.5rem;
+.hero-satmap {
+  min-height: calc(100vh - 68px);   /* fill viewport minus top nav */
   padding-bottom: 0;
-  gap: 1.75rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-satmap .hero-inner {
+  width: 100%;
+  max-width: 1600px;
+  padding: 1rem max(16px, env(safe-area-inset-left, 0px));
+  margin: 0 auto;
+  display: block;
   position: relative;
   z-index: 2;
 }
-.hero-satmap .hero-head {
-  text-align: center;
-  max-width: 920px;
-  margin: 0 auto;
+.hero-satmap .sat-map-wrap {
+  margin: 0;
+  width: 100%;
+  max-width: 1600px;
 }
-.hero-satmap .hero-head .section-label { justify-content: center; margin-bottom: 1rem; }
-.hero-satmap .hero-head h1 {
-  font-family: var(--font-display, "Space Grotesk", "Inter", sans-serif);
-  font-size: clamp(2rem, 4.5vw, 3.1rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.08;
-  color: #FFFFFF;
-  margin: 0 0 1rem;
+.hero-satmap .sat-map-wrap svg {
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 100px);
+  display: block;
 }
-.hero-satmap .hero-head h1 em {
-  font-style: normal;
-  color: var(--cyan-400, #2AB0E6);
-  background: linear-gradient(90deg, #2AB0E6 0%, #7ED4FF 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.hero-satmap .hero-head p.sub {
-  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
-  line-height: 1.65;
-  color: var(--blue-tint, #9FC3E6);
-  max-width: 780px;
-  margin: 0 auto;
-}
-.hero-satmap .hero-head p.sub strong {
-  color: #E6EEF8;
-  font-weight: 500;
-}
-.hero-satmap .sat-map-wrap { margin-top: 0.5rem; }
-.hero-satmap .hero-cta {
-  display: flex;
-  gap: 0.75rem;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 0.75rem;
-}
+/* Bigger callout text on every size */
+.hero-satmap .sat-map-wrap svg text { font-family: "Inter", -apple-system, system-ui, sans-serif; }
+
 @media (max-width: 760px) {
-  .hero-satmap .hero-inner { padding-top: 1.5rem; gap: 1.25rem; }
-  .hero-satmap .hero-head h1 { font-size: 1.75rem; }
+  .hero-satmap { min-height: auto; padding: 1rem 0 1.5rem; }
+  .hero-satmap .sat-map-wrap svg { max-height: none; }
+  /* On phone the diagram is narrower, boost text further so callouts stay legible */
+  .hero-satmap .sat-map-wrap svg text[font-size="18"] { font-size: 22px; }
+  .hero-satmap .sat-map-wrap svg text[font-size="14"] { font-size: 17px; }
 }
