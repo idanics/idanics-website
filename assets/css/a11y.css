@@ -56,7 +56,9 @@
 .a11y-panel ul { list-style: none; padding: 0; margin: 0 0 12px; }
 .a11y-panel li { margin: 6px 0; }
 .a11y-panel .a11y-opt {
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   width: 100%;
   text-align: right;
   padding: 10px 12px;
@@ -67,6 +69,27 @@
   font-size: 14px;
   cursor: pointer;
   transition: background 0.15s;
+}
+.a11y-panel .a11y-lbl { flex: 1; text-align: right; }
+.a11y-panel .a11y-kbd {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+  background: rgba(14, 107, 176, 0.12);
+  color: #0E6BB0;
+  border-radius: 3px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.a11y-panel .a11y-opt[data-on="true"] .a11y-kbd {
+  background: rgba(255,255,255,0.22);
+  color: #FFFFFF;
+}
+.a11y-panel .a11y-reset .a11y-kbd {
+  background: rgba(255,255,255,0.22);
+  color: #FFFFFF;
+  margin-right: 8px;
+  margin-left: 0;
 }
 .a11y-panel .a11y-opt:hover { background: #E3EDF7; }
 .a11y-panel .a11y-opt:focus-visible { outline: 3px solid #2AB0E6; outline-offset: 2px; }

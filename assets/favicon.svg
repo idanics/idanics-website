@@ -1,16 +1,20 @@
 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="fg" x1="12" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+    <linearGradient id="fg" x1="10" y1="56" x2="56" y2="10" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
     </linearGradient>
+    <radialGradient id="shade" cx="35%" cy="25%" r="70%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <rect width="64" height="64" rx="12" fill="#0A1E3A"/>
-  <g transform="translate(6 4)">
-    <!-- Gömböc back (white, smaller) -->
-    <path d="M 18 52 C 10 50, 4 45, 4 37 C 4 27, 12 18, 23 13 C 32 10, 40 13, 40 22 C 40 30, 33 37, 27 43 C 23 46, 20 49, 18 52 Z" fill="#FFFFFF" opacity="0.88"/>
-    <!-- Gömböc front (gradient, larger, offset) -->
-    <path d="M 31 56 C 21 55, 13 49, 12 40 C 11 29, 19 18, 32 13 C 45 8, 55 12, 56 22 C 57 31, 49 39, 40 45 C 36 49, 33 53, 31 56 Z" fill="url(#fg)"/>
-    <!-- highlight -->
-    <path d="M 32 13 C 45 8, 55 12, 56 22 C 56 25, 54 28, 50 30 C 46 23, 40 18, 32 13 Z" fill="#FFFFFF" opacity="0.2"/>
-  </g>
+  <!-- ground line -->
+  <line x1="12" y1="56" x2="52" y2="56" stroke="#2AB0E6" stroke-width="0.4" opacity="0.4" stroke-dasharray="1 1.5"/>
+  <!-- Gömböc: asymmetric mono-monostatic profile, standing on stable point -->
+  <path d="M 32 56 C 16 55, 6 46, 5 32 C 4 16, 15 4, 32 2 C 48 1, 58 8, 59 20 C 60 32, 51 42, 42 48 C 37 52, 34 55, 32 56 Z" fill="url(#fg)"/>
+  <!-- Specular highlight tracing the ridge -->
+  <path d="M 32 2 C 48 1, 58 8, 59 20 C 59 25, 56 29, 52 31 C 48 20, 40 10, 32 2 Z" fill="url(#shade)"/>
+  <!-- stable-point marker at bottom -->
+  <circle cx="32" cy="56" r="1.8" fill="#FFFFFF" opacity="0.7"/>
 </svg>
