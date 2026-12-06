@@ -87,15 +87,46 @@ FOOTER = '''<footer class="footer">
 '''
 
 
+SITE_URL = "https://idanics.github.io/idanics-website"
+OG_IMAGE = f"{SITE_URL}/assets/img/og-default.jpg"
+
+
 def head(title, description, canonical_slug):
+    canonical = f"{SITE_URL}/{canonical_slug}"
+    full_title = f"{title} · IDANICS Capabilities"
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{title} &middot; IDANICS Capabilities</title>
+<title>{full_title}</title>
 <meta name="description" content="{description}">
-<link rel="canonical" href="https://idanics.github.io/idanics-website/{canonical_slug}">
+<meta name="author" content="IDANICS Ltd.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="{canonical}">
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="IDANICS / ITPC">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{title} — IDANICS">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title} — IDANICS">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{OG_IMAGE}">
+
+<!-- Icons -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1E3A">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">

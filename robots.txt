@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://idanics.github.io/idanics-website/sitemap.xml

@@ -9,7 +9,16 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def head(title, description, canonical_page):
+SITE_URL = "https://idanics.github.io/idanics-website"
+OG_IMAGE = f"{SITE_URL}/assets/img/og-default.jpg"
+
+
+def head(title, description, canonical_page, og_title=None, og_description=None, og_image=None):
+    """Build an SEO + OG + Twitter meta block."""
+    canonical = f"{SITE_URL}/{canonical_page}"
+    og_t = (og_title or title)
+    og_d = (og_description or description)
+    og_i = og_image or OG_IMAGE
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -17,11 +26,57 @@ def head(title, description, canonical_page):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{description}">
-<link rel="canonical" href="https://idanics.github.io/idanics-website/{canonical_page}">
+<meta name="author" content="IDANICS Ltd.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="{canonical}">
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="IDANICS / ITPC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{og_t}">
+<meta property="og:description" content="{og_d}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{og_i}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{og_t}">
+<meta name="twitter:description" content="{og_d}">
+<meta name="twitter:image" content="{og_i}">
+
+<!-- Icons -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1E3A">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/common.css">
+
+<!-- JSON-LD: Organization -->
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "IDANICS Ltd.",
+  "alternateName": "ITPC (Israel Taiwan Production Center)",
+  "url": "{SITE_URL}/",
+  "logo": "{SITE_URL}/assets/img/og-default.jpg",
+  "email": "tal@idanics.com",
+  "telephone": "+972-9-773-7753",
+  "address": {{
+    "@type": "PostalAddress",
+    "streetAddress": "HaTaasia 25",
+    "addressLocality": "Ra'anana",
+    "addressCountry": "IL"
+  }},
+  "description": "End-to-end engineering house delivering RF antennas, optical interconnects, phased arrays, custom motors, power and thermal systems, and PCBA for satellites, defense, and AI data centers."
+}}
+</script>
 </head>
 <body>
 '''
