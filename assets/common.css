@@ -952,3 +952,34 @@ img { max-width: 100%; display: block; }
   .hero-satmap .sat-map-wrap svg text[font-size="18"] { font-size: 22px; }
   .hero-satmap .sat-map-wrap svg text[font-size="14"] { font-size: 17px; }
 }
+
+/* Clickable capability tile — inherits .tile but is an <a> so it becomes a link */
+a.tile-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+}
+a.tile-link:hover {
+  background: var(--paper-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(10, 30, 58, 0.08);
+  border-color: var(--blue-600, #0E6BB0);
+}
+a.tile-link:focus-visible {
+  outline: 3px solid var(--cyan-400, #2AB0E6);
+  outline-offset: 2px;
+}
+a.tile-link::after {
+  content: "→";
+  position: absolute;
+  bottom: 1rem;
+  right: 1.25rem;
+  font-size: 1.1rem;
+  color: var(--blue-600, #0E6BB0);
+  opacity: 0;
+  transition: opacity .18s ease, transform .18s ease;
+}
+a.tile-link:hover::after { opacity: 1; transform: translateX(3px); }

@@ -230,7 +230,7 @@ HOME_BODY = '''<!-- HERO with satellite animation -->
 <section class="section-paper">
   <div class="wrap">
     <div class="section-label">What we do</div>
-    <h2 class="section-head">Four disciplines, one house, one point of contact.</h2>
+    <h2 class="section-head">Four service pillars, one house, one point of contact.</h2>
     <div class="grid-4">
       <article class="card">
         <div class="num">01</div>
@@ -278,10 +278,11 @@ HOME_BODY = '''<!-- HERO with satellite animation -->
 <section class="section-soft">
   <div class="wrap">
     <div class="section-label">Capabilities</div>
-    <h2 class="section-head">Six disciplines. From RF antennas to 800G optical interconnects.</h2>
+    <h2 class="section-head">Ten disciplines. From solar panels to 800G optical crosslinks.</h2>
     <p class="section-lead">
-      We design and manufacture the interconnect and electro-mechanical systems that modern programs depend on.
-      Each of our six disciplines has its own standards, its own suppliers, and its own quality cadence.
+      We design and manufacture every discipline on a modern satellite &mdash; and their ground-side equivalents
+      for data centers and defense. Ten disciplines, each with its own standards, suppliers and quality cadence,
+      all run through one house.
     </p>
     <div style="display:flex;gap:1rem;flex-wrap:wrap">
       <a href="capabilities.html" class="btn btn-ghost-dark">
@@ -311,10 +312,11 @@ HOME_BODY = '''<!-- HERO with satellite animation -->
 CAPABILITIES_BODY = '''<section class="page-hero">
   <div class="page-hero-inner">
     <div class="eyebrow">Capabilities</div>
-    <h1>Six disciplines, one point of contact.</h1>
+    <h1>Ten disciplines, one point of contact.</h1>
     <p class="lead">
-      Antennas, cables, optics, electro-mechanics, data center hardware, and custom engineering.
-      Every discipline has its own standards and its own supply chain. We own all of them.
+      Optical and RF cables, mmWave antennas, phased arrays, custom solar panels, cooling and thermal systems,
+      backup power and batteries, BLDC motors and their drivers, quantum-grade PCBAs, and SOFC-based generators.
+      Every discipline has its own standards and its own supply chain &mdash; we own all of them.
     </p>
   </div>
 </section>
@@ -322,64 +324,120 @@ CAPABILITIES_BODY = '''<section class="page-hero">
 <section class="section-paper">
   <div class="wrap">
     <div class="grid-6">
-      <article class="tile">
+
+      <a class="tile tile-link" href="cap-optical-cables.html">
+        <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="6" y1="10" x2="34" y2="10"/><line x1="6" y1="20" x2="34" y2="20"/><line x1="6" y1="30" x2="34" y2="30"/>
+          <circle cx="12" cy="10" r="1.6" fill="currentColor"/><circle cx="22" cy="20" r="1.6" fill="currentColor"/><circle cx="30" cy="30" r="1.6" fill="currentColor"/>
+        </svg>
+        <h3>Optical communication cables</h3>
+        <p>Short- and long-reach fiber, DAC, AOC, up to 800G coherent at 1550 nm. QSFP, OSFP form factors, LPO roadmap. Transceivers built on photonic integrated circuits through our supply partner.</p>
+        <span class="tile-foot">1550 nm &middot; 800G OISL</span>
+      </a>
+
+      <a class="tile tile-link" href="cap-mmwave-antennas.html">
         <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 8 L30 24 L10 24 Z"/><line x1="20" y1="24" x2="20" y2="34"/>
           <circle cx="20" cy="8" r="1.2" fill="currentColor"/>
           <path d="M14 14 Q20 11, 26 14"/><path d="M11 18 Q20 13, 29 18"/>
         </svg>
-        <h3>RF &amp; SatCom antennas</h3>
+        <h3>Ka / Ku &amp; mmWave antennas</h3>
         <p>mmWave arrays, SatCom terminals, dish and patch designs from concept to flight hardware. 2&ndash;110 GHz coverage. In-house R&amp;D on antenna arrays for drone detection, SatCom ground segment and mobile backhaul.</p>
-        <span class="tile-foot">Internal R&amp;D</span>
-      </article>
-      <article class="tile">
+        <span class="tile-foot">In-house RF R&amp;D</span>
+      </a>
+
+      <a class="tile tile-link" href="cap-solar-panels.html">
+        <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="8" width="28" height="24" rx="1"/>
+          <line x1="13" y1="8" x2="13" y2="32"/><line x1="20" y1="8" x2="20" y2="32"/><line x1="27" y1="8" x2="27" y2="32"/>
+          <line x1="6" y1="20" x2="34" y2="20"/>
+        </svg>
+        <h3>Custom solar panels</h3>
+        <p>Solar arrays sized and laid out per mission &mdash; satellite body-mounted, deployable wings, and rooftop industrial / hotel installs. Power budget to spec, thermal and radiation hardening for LEO.</p>
+        <span class="tile-foot">Sized per mission</span>
+      </a>
+
+      <a class="tile tile-link" href="cap-rf-cables.html">
         <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="6" y="18" width="6" height="4" rx="1"/><rect x="28" y="18" width="6" height="4" rx="1"/>
           <path d="M12 20 Q20 10, 28 20"/><path d="M12 20 Q20 30, 28 20"/><path d="M12 20 Q20 15, 28 20" stroke-dasharray="1 1.5"/>
         </svg>
-        <h3>Cable &amp; harness assemblies</h3>
-        <p>MIL-spec harnesses, test cables, custom interconnects. Serial production to IPC/WHMA-A-620 Rev D, EN 45545-2 for rail, MIL-DTL-38999 connectors. Full first-article documentation on every program.</p>
-        <span class="tile-foot">Serial production</span>
-      </article>
-      <article class="tile">
+        <h3>Flexible &amp; rigid RF cables</h3>
+        <p>Coax, waveguide and hybrid interconnects for satellite, airborne and defense RF chains. MIL-DTL-38999 connectors, phase-matched sets, low-loss assemblies up to 110 GHz.</p>
+        <span class="tile-foot">Coax &middot; waveguide &middot; hybrids</span>
+      </a>
+
+      <a class="tile tile-link" href="cap-quantum-pcba.html">
         <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="6" y1="10" x2="34" y2="10"/><line x1="6" y1="20" x2="34" y2="20"/><line x1="6" y1="30" x2="34" y2="30"/>
-          <circle cx="12" cy="10" r="1.6" fill="currentColor"/><circle cx="22" cy="20" r="1.6" fill="currentColor"/><circle cx="30" cy="30" r="1.6" fill="currentColor"/>
+          <rect x="6" y="6" width="28" height="28" rx="1"/>
+          <circle cx="14" cy="14" r="1.6"/><circle cx="26" cy="14" r="1.6"/>
+          <circle cx="14" cy="26" r="1.6"/><circle cx="26" cy="26" r="1.6"/>
+          <line x1="14" y1="16" x2="14" y2="24"/><line x1="26" y1="16" x2="26" y2="24"/>
+          <line x1="16" y1="14" x2="24" y2="14"/><line x1="16" y1="26" x2="24" y2="26"/>
+          <line x1="20" y1="14" x2="20" y2="26"/>
         </svg>
-        <h3>Optical interconnects</h3>
-        <p>Short- and long-reach fiber, DAC, AOC, up to 800G coherent at 1550 nm. QSFP, OSFP form factors, LPO roadmap. Transceivers built on photonic integrated circuits through our supply partner.</p>
-        <span class="tile-foot">Up to 800G</span>
-      </article>
-      <article class="tile">
+        <h3>Quantum PCBA capabilities</h3>
+        <p>High-density boards for quantum-era payloads &mdash; cryo-compatible stack-ups, controlled impedance to 110 GHz, mixed-signal with on-board analog front-ends. Prototype through qualified serial production.</p>
+        <span class="tile-foot">Cryo &middot; mixed-signal</span>
+      </a>
+
+      <a class="tile tile-link" href="cap-cooling-thermal.html">
         <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="8" y="10" width="24" height="20" rx="1"/><line x1="8" y1="16" x2="32" y2="16"/>
-          <circle cx="13" cy="23" r="1.5"/><circle cx="20" cy="23" r="1.5"/><circle cx="27" cy="23" r="1.5"/>
-          <path d="M14 4 L14 10 M26 4 L26 10"/>
+          <path d="M20 4 L20 36"/><path d="M20 10 L14 14 M20 10 L26 14"/><path d="M20 20 L14 24 M20 20 L26 24"/>
+          <circle cx="20" cy="30" r="4"/>
         </svg>
-        <h3>Electro-mechanical assemblies</h3>
-        <p>Enclosures, chassis, panel-level integration. Custom metalwork, machining and 3D-printed tooling supported. Serial production or one-off builds. Integration with our cable and electronics scope.</p>
-        <span class="tile-foot">Prototype to serial</span>
-      </article>
-      <article class="tile">
+        <h3>Cooling &amp; thermal systems</h3>
+        <p>Liquid and two-phase cooling loops for satellite payloads, AI server racks (CDU, sidecar, rear-door) and defense electronics. Heat-pipe and cold-plate design, loop qualification, serial manufacture.</p>
+        <span class="tile-foot">Liquid &middot; two-phase</span>
+      </a>
+
+      <a class="tile tile-link" href="cap-backup-power.html">
         <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="10" y="6" width="20" height="28" rx="1"/>
-          <line x1="14" y1="11" x2="26" y2="11"/><line x1="14" y1="15" x2="26" y2="15"/>
-          <line x1="14" y1="19" x2="26" y2="19"/><line x1="14" y1="23" x2="26" y2="23"/>
-          <circle cx="16" cy="30" r="1" fill="currentColor"/><circle cx="24" cy="30" r="1" fill="currentColor"/>
+          <rect x="8" y="10" width="24" height="20" rx="1"/>
+          <rect x="4" y="16" width="4" height="8"/>
+          <line x1="14" y1="16" x2="14" y2="24"/><line x1="18" y1="16" x2="18" y2="24"/>
+          <line x1="22" y1="16" x2="22" y2="24"/><line x1="26" y1="16" x2="26" y2="24"/>
         </svg>
-        <h3>Data center products</h3>
-        <p>AI-ready server racks, liquid cooling (CDU, sidecar, rear-door), optical interconnect, containerized deployment. For AI hyperscalers, universities and national programs.</p>
-        <span class="tile-foot">IDANICS.AIDC</span>
-      </article>
-      <article class="tile">
+        <h3>Backup power &amp; batteries</h3>
+        <p>Battery pack integration and BMS for satellite, rail and industrial storage. Cell selection, thermal design, safety and abuse testing, qualification to the program's standards.</p>
+        <span class="tile-foot">Pack &middot; BMS</span>
+      </a>
+
+      <a class="tile tile-link" href="cap-phased-array.html">
         <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 6 L28 12 L28 24 L20 34 L12 24 L12 12 Z"/><circle cx="20" cy="20" r="4"/>
-          <line x1="20" y1="16" x2="20" y2="12"/><line x1="20" y1="24" x2="20" y2="28"/>
+          <circle cx="12" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="28" cy="12" r="1.6"/>
+          <circle cx="12" cy="20" r="1.6"/><circle cx="20" cy="20" r="1.6"/><circle cx="28" cy="20" r="1.6"/>
+          <circle cx="12" cy="28" r="1.6"/><circle cx="20" cy="28" r="1.6"/><circle cx="28" cy="28" r="1.6"/>
+          <rect x="6" y="6" width="28" height="28" rx="1"/>
         </svg>
-        <h3>Custom engineering</h3>
-        <p>Projects that don't fit a catalog: special motors, actuators, bespoke test fixtures, drone-detection radar, SOFC power modules. We take the problem, own the design, and deliver.</p>
-        <span class="tile-foot">Case-by-case</span>
-      </article>
+        <h3>Phased array</h3>
+        <p>Beam-steered downlink and uplink arrays for satellite, ground segment and defense radar. Element design, calibration, beam-forming firmware and tested array integration.</p>
+        <span class="tile-foot">Beam-steered downlink</span>
+      </a>
+
+      <a class="tile tile-link" href="cap-motors.html">
+        <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="20" cy="20" r="11"/><circle cx="20" cy="20" r="4"/>
+          <line x1="20" y1="4" x2="20" y2="9"/><line x1="20" y1="31" x2="20" y2="36"/>
+          <line x1="4" y1="20" x2="9" y2="20"/><line x1="31" y1="20" x2="36" y2="20"/>
+        </svg>
+        <h3>Custom motors, drivers &amp; electromagnets</h3>
+        <p>BLDC motors and their matched FOC drivers designed as one set. Gimbals, solenoids, latching valves, reaction wheels. GL40-class program in prototype &mdash; motor and driver firmware together.</p>
+        <span class="tile-foot">BLDC + matched drivers</span>
+      </a>
+
+      <a class="tile tile-link" href="cap-sofc-generators.html">
+        <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="12" width="24" height="20" rx="1"/>
+          <line x1="8" y1="18" x2="32" y2="18"/><line x1="8" y1="24" x2="32" y2="24"/>
+          <path d="M14 12 L14 6 L26 6 L26 12"/>
+          <circle cx="20" cy="9" r="1.2" fill="currentColor"/>
+        </svg>
+        <h3>SOFC-based generators</h3>
+        <p>Solid-oxide fuel cell systems for industrial, data-center and remote power. Gas-to-electricity with cogeneration; ~60% electrical efficiency. Partnership with Delta Electronics (Taiwan).</p>
+        <span class="tile-foot">Ground power &middot; cogen</span>
+      </a>
+
     </div>
   </div>
 </section>
@@ -746,11 +804,11 @@ CONTACT_BODY = '''<section class="page-hero">
 pages = [
     ("index.html", "home",
      "IDANICS &middot; End-to-end engineering for the systems that connect tomorrow",
-     "Antennas, cables, optics and electro-mechanics designed in Israel and manufactured with our partners in Taiwan and Europe.",
+     "Ten engineering disciplines designed in Israel and manufactured with our partners in Taiwan and Europe: RF antennas, phased arrays, optical and RF cables, solar panels, quantum PCBAs, motors with matched drivers, cooling, backup power, SOFC generators.",
      None),  # home uses a custom body (built separately — see below)
     ("capabilities.html", "capabilities",
      "Capabilities &middot; IDANICS",
-     "Six engineering disciplines under one roof: RF antennas, cable harness, optical interconnects up to 800G, electro-mechanics, data center hardware, custom engineering.",
+     "Ten engineering disciplines under one roof: optical cables, Ka/Ku/mmWave antennas, custom solar panels, RF cables, quantum PCBAs, cooling and thermal, backup power, phased arrays, custom motors with matched FOC drivers, and SOFC generators.",
      CAPABILITIES_BODY),
     ("markets.html", "markets",
      "Markets &middot; IDANICS",
