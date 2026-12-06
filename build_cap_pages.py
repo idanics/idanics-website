@@ -933,7 +933,7 @@ CAPS = [
             ("Monitoring", "SNMP / Modbus / cloud"),
         ],
         "markets": ["AI data centers", "LEO satellites", "Hotel / industrial", "Off-grid solar"],
-        "photos": ["battery-01.jpg", "battery-02.jpg", "battery-03.jpg"],
+        "photos": ["battery-01.jpg", "battery-02.jpg", "battery-03.jpg", "battery-04.jpg"],
     },
     {
         "slug": "cap-phased-array",
