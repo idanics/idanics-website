@@ -66,14 +66,17 @@ def head(title, description, canonical_page, og_title=None, og_description=None,
   "alternateName": "ITPC (Israel Taiwan Production Center)",
   "url": "{SITE_URL}/",
   "logo": "{SITE_URL}/assets/img/og-default.jpg",
-  "email": "tal@idanics.com",
+  "email": "lior@idanics.com",
   "telephone": "+972-9-773-7753",
   "address": {{
     "@type": "PostalAddress",
     "streetAddress": "HaTaasia 25",
     "addressLocality": "Ra'anana",
+    "postalCode": "4365413",
+    "postOfficeBoxNumber": "2554",
     "addressCountry": "IL"
   }},
+  "faxNumber": "+972-77-470-1062",
   "description": "End-to-end engineering house delivering RF antennas, optical interconnects, phased arrays, custom motors, power and thermal systems, and PCBA for satellites, defense, and AI data centers."
 }}
 </script>
@@ -150,10 +153,10 @@ FOOTER = '''<section class="cta-band">
 
     <div class="foot-col">
       <h5>Contact</h5>
-      <p><a href="mailto:tal@idanics.com">tal@idanics.com</a></p>
-      <p><a href="tel:+972544419981">+972 54 441 9981</a> &middot; mobile</p>
+      <p><a href="mailto:lior@idanics.com">lior@idanics.com</a></p>
+      <p><a href="tel:+972545339113">+972 54 533 9113</a> &middot; mobile</p>
       <p><a href="tel:+97297737753">+972 9 773 7753</a> &middot; office</p>
-      <p>HaTaasia 25, Ra'anana, Israel</p>
+      <p>HaTaasia 25, Ra'anana 4365413, Israel</p>
     </div>
 
     <div class="foot-col">
@@ -615,20 +618,24 @@ CONTACT_BODY = '''<section class="page-hero">
 
         <div style="display:grid;gap:2rem;margin-top:1.5rem">
           <div>
-            <h3 style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 .4rem">Email</h3>
+            <h3 style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 .4rem">Your point of contact</h3>
+            <p style="font-size:1.05rem;margin:0 0 .15rem;font-weight:600;color:var(--ink)">Lior Asherian</p>
+            <p style="font-size:.9rem;margin:0 0 .5rem;color:var(--ink-muted)">VP Operations, IDANICS / ITPC</p>
             <p style="font-size:1.1rem;margin:0"><a href="mailto:lior@idanics.com" style="color:var(--blue-600);text-decoration:none">lior@idanics.com</a></p>
           </div>
           <div>
             <h3 style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 .4rem">Phone</h3>
-            <p style="font-size:1rem;margin:0 0 .3rem"><a href="tel:+972544419981" style="color:var(--ink);text-decoration:none">+972 54 441 9981</a> &middot; <span style="color:var(--ink-muted)">mobile</span></p>
-            <p style="font-size:1rem;margin:0"><a href="tel:+97297737753" style="color:var(--ink);text-decoration:none">+972 9 773 7753</a> &middot; <span style="color:var(--ink-muted)">office</span></p>
+            <p style="font-size:1rem;margin:0 0 .3rem"><a href="tel:+972545339113" style="color:var(--ink);text-decoration:none">+972 54 533 9113</a> &middot; <span style="color:var(--ink-muted)">mobile</span></p>
+            <p style="font-size:1rem;margin:0 0 .3rem"><a href="tel:+97297737753" style="color:var(--ink);text-decoration:none">+972 9 773 7753</a> &middot; <span style="color:var(--ink-muted)">office</span></p>
+            <p style="font-size:.95rem;margin:0;color:var(--ink-muted)">+972 77 470 1062 &middot; fax</p>
           </div>
           <div>
             <h3 style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 .4rem">Office</h3>
             <p style="font-size:1rem;margin:0;line-height:1.6">
               IDANICS Ltd.<br>
               HaTaasia 25<br>
-              Ra'anana, Israel
+              Ra'anana 4365413, Israel<br>
+              <span style="color:var(--ink-muted);font-size:.9rem">P.O. Box 2554</span>
             </p>
           </div>
           <div>
@@ -738,7 +745,7 @@ pages = [
      ABOUT_BODY),
     ("contact.html", "contact",
      "Contact &middot; IDANICS",
-     "Contact IDANICS. lior@idanics.com, +972 54 441 9981, HaTaasia 25, Ra'anana, Israel.",
+     "Contact IDANICS. Lior Asherian, VP Operations. lior@idanics.com, +972 54 533 9113, HaTaasia 25, Ra'anana 4365413, Israel.",
      CONTACT_BODY),
 ]
 
