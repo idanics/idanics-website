@@ -1,0 +1,1132 @@
+#!/usr/bin/env python3
+"""Generate the 10 capability detail pages linked from the satellite callouts."""
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# ---------- shared blocks ----------
+
+NAV = '''<nav class="topnav" aria-label="Primary navigation">
+  <div class="topnav-inner">
+    <div class="topnav-logo">
+      <a href="index.html" aria-label="IDANICS home">
+        <svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="navgrad" x1="0" y1="50" x2="42" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(0 4)">
+            <path d="M24.5 3 L5.6 42 Q6.5 41 8 40 Q12 36 17 33 Q23 30 30 27 Q35 25 40 23 Z" fill="#FFFFFF"/>
+            <path d="M47 50 L26 18 Q22 20 19 22 Q15 25 12 28 Q8 32 5 36 Q3 39 1 42 Q3 44 5 46 Q9 49 13 50 Z" fill="url(#navgrad)"/>
+          </g>
+          <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
+          <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
+        </svg>
+      </a>
+    </div>
+    <div class="topnav-links">
+      <a href="capabilities.html">Capabilities</a>
+      <a href="markets.html">Markets</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="cta-mini">Contact</a>
+    </div>
+  </div>
+</nav>
+'''
+
+FOOTER = '''<footer class="footer">
+  <div class="foot-wrap">
+    <div class="foot-brand">
+      <svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg" aria-label="IDANICS" class="foot-logo">
+        <defs>
+          <linearGradient id="fgrad" x1="0" y1="50" x2="42" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(0 4)">
+          <path d="M24.5 3 L5.6 42 Q6.5 41 8 40 Q12 36 17 33 Q23 30 30 27 Q35 25 40 23 Z" fill="#FFFFFF"/>
+          <path d="M47 50 L26 18 Q22 20 19 22 Q15 25 12 28 Q8 32 5 36 Q3 39 1 42 Q3 44 5 46 Q9 49 13 50 Z" fill="url(#fgrad)"/>
+        </g>
+        <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
+        <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
+      </svg>
+      <p class="foot-tag">End-to-end engineering for the systems that connect tomorrow.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Contact</h5>
+      <p><a href="mailto:tal@idanics.com">tal@idanics.com</a></p>
+      <p><a href="tel:+972544419981">+972 54 441 9981</a> &middot; mobile</p>
+      <p><a href="tel:+97297737753">+972 9 773 7753</a> &middot; office</p>
+      <p>HaTaasia 25, Ra'anana, Israel</p>
+    </div>
+    <div class="foot-col">
+      <h5>Explore</h5>
+      <p><a href="capabilities.html">Capabilities</a></p>
+      <p><a href="markets.html">Markets</a></p>
+      <p><a href="about.html">About &amp; the ITPC model</a></p>
+      <p><a href="how-we-build-it.html">How we build it</a></p>
+      <p><a href="contact.html">Contact</a></p>
+    </div>
+    <div class="foot-col">
+      <h5>Standards</h5>
+      <p>ISO 9001</p>
+      <p>IPC/WHMA-A-620</p>
+      <p>MIL-DTL-38999</p>
+      <p>EN 45545-2</p>
+      <p>ITAR-aware</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>IDANICS Ltd. &middot; C.N. 514743319 &middot; &copy; 2026</span>
+    <span class="foot-standards">Facilities in Taiwan &middot; Europe &middot; Israel</span>
+  </div>
+</footer>
+</body>
+</html>
+'''
+
+
+def head(title, description, canonical_slug):
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title} &middot; IDANICS Capabilities</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="https://idanics.github.io/idanics-website/{canonical_slug}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/common.css">
+</head>
+<body>
+'''
+
+
+# ---------- illustration SVGs per capability ----------
+# Each is a schematic / technical diagram in the site's cyan-on-navy style.
+
+ILL_OPTICAL = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="opSat" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#F5D373"/><stop offset="1" stop-color="#3A2614"/>
+    </radialGradient>
+  </defs>
+  <!-- stars -->
+  <g fill="#B8C8E0" opacity="0.5">
+    <circle cx="60" cy="60" r="0.8"/><circle cx="920" cy="80" r="0.8"/>
+    <circle cx="200" cy="360" r="0.6"/><circle cx="800" cy="340" r="0.6"/>
+  </g>
+  <!-- Satellite A (left) -->
+  <g transform="translate(220,200)">
+    <rect x="-16" y="-40" width="32" height="80" fill="#0A1222" stroke="#5C7BA5" stroke-width="0.8"/>
+    <rect x="-56" y="-18" width="40" height="34" fill="#1B3458" stroke="#5C7BA5" stroke-width="0.5"/>
+    <rect x="16" y="-18" width="40" height="34" fill="#1B3458" stroke="#5C7BA5" stroke-width="0.5"/>
+    <circle cx="0" cy="-54" r="10" fill="url(#opSat)"/>
+    <circle cx="0" cy="-54" r="3" fill="#2AB0E6"/>
+  </g>
+  <!-- Satellite B (right) -->
+  <g transform="translate(760,210)">
+    <rect x="-16" y="-40" width="32" height="80" fill="#0A1222" stroke="#5C7BA5" stroke-width="0.8"/>
+    <rect x="-56" y="-18" width="40" height="34" fill="#1B3458" stroke="#5C7BA5" stroke-width="0.5"/>
+    <rect x="16" y="-18" width="40" height="34" fill="#1B3458" stroke="#5C7BA5" stroke-width="0.5"/>
+    <circle cx="0" cy="-54" r="10" fill="url(#opSat)"/>
+    <circle cx="0" cy="-54" r="3" fill="#2AB0E6"/>
+  </g>
+  <!-- OISL laser beam -->
+  <line x1="230" y1="146" x2="750" y2="156" stroke="#2AB0E6" stroke-width="1.2" opacity="0.9"/>
+  <line x1="230" y1="146" x2="750" y2="156" stroke="#9EE6FF" stroke-width="2.6" opacity="0.25"/>
+  <!-- beam label -->
+  <text x="490" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9EE6FF" letter-spacing="2">1550 nm &#183; 800 Gbps OISL</text>
+  <!-- bitstream dots (data flowing) -->
+  <g fill="#9EE6FF">
+    <circle cx="340" cy="149" r="2"/><circle cx="430" cy="151" r="2"/>
+    <circle cx="520" cy="152" r="2"/><circle cx="610" cy="154" r="2"/>
+  </g>
+  <!-- Cross-section callout (bottom) -->
+  <g transform="translate(490,320)">
+    <text x="0" y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">FIBER OPTIC HARNESS &#183; CROSS SECTION</text>
+    <g transform="translate(-220,0)">
+      <circle r="38" fill="#1B3458" stroke="#2AB0E6" stroke-width="1"/>
+      <g fill="#9EE6FF">
+        <circle cx="-14" cy="-10" r="3"/><circle cx="0" cy="-15" r="3"/><circle cx="14" cy="-10" r="3"/>
+        <circle cx="-18" cy="6" r="3"/><circle cx="0" cy="4" r="3"/><circle cx="18" cy="6" r="3"/>
+        <circle cx="-10" cy="18" r="3"/><circle cx="10" cy="18" r="3"/>
+      </g>
+      <text x="0" y="60" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">8-channel SM fiber</text>
+    </g>
+    <g transform="translate(0,0)">
+      <rect x="-40" y="-26" width="80" height="52" fill="#0A1222" stroke="#5C7BA5" stroke-width="0.8" rx="3"/>
+      <rect x="-32" y="-18" width="16" height="36" fill="#2AB0E6" opacity="0.5"/>
+      <rect x="-10" y="-18" width="16" height="36" fill="#2AB0E6" opacity="0.7"/>
+      <rect x="12" y="-18" width="16" height="36" fill="#2AB0E6" opacity="0.9"/>
+      <text x="0" y="48" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">MT/MPO connector</text>
+    </g>
+    <g transform="translate(220,0)">
+      <rect x="-40" y="-26" width="80" height="52" fill="#0A1222" stroke="#5C7BA5" stroke-width="0.8" rx="3"/>
+      <rect x="-30" y="-16" width="60" height="4" fill="#2AB0E6" opacity="0.8"/>
+      <rect x="-30" y="-8" width="60" height="4" fill="#2AB0E6" opacity="0.6"/>
+      <rect x="-30" y="0" width="60" height="4" fill="#2AB0E6" opacity="0.4"/>
+      <rect x="-30" y="8" width="60" height="4" fill="#2AB0E6" opacity="0.6"/>
+      <text x="0" y="48" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">800G CPO module</text>
+    </g>
+  </g>
+</svg>'''
+
+ILL_MMWAVE = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <g fill="#B8C8E0" opacity="0.4">
+    <circle cx="80" cy="60" r="0.7"/><circle cx="900" cy="80" r="0.7"/>
+  </g>
+  <!-- Horn antenna -->
+  <g transform="translate(180,210)">
+    <text x="0" y="-150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">CONICAL HORN &#183; KA-BAND</text>
+    <polygon points="-70,-80 70,-80 30,30 -30,30" fill="#17304F" stroke="#2AB0E6" stroke-width="1"/>
+    <polygon points="-70,-80 70,-80 65,-72 -65,-72" fill="#2AB0E6" opacity="0.4"/>
+    <rect x="-22" y="30" width="44" height="18" fill="#0A1222" stroke="#5C7BA5" stroke-width="0.8"/>
+    <rect x="-14" y="48" width="28" height="36" fill="#1B3458" stroke="#5C7BA5" stroke-width="0.5"/>
+    <!-- waves -->
+    <g stroke="#2AB0E6" fill="none" stroke-width="0.9" opacity="0.6">
+      <path d="M -90 -100 Q 0 -140 90 -100"/>
+      <path d="M -100 -120 Q 0 -168 100 -120"/>
+      <path d="M -110 -140 Q 0 -196 110 -140"/>
+    </g>
+  </g>
+  <!-- Patch array -->
+  <g transform="translate(500,210)">
+    <text x="0" y="-150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">PATCH ARRAY &#183; MMWAVE</text>
+    <rect x="-70" y="-80" width="140" height="140" fill="#0A1222" stroke="#5C7BA5" stroke-width="0.8" rx="2"/>
+    <g fill="#2AB0E6">
+      <rect x="-56" y="-66" width="20" height="20" rx="2"/><rect x="-30" y="-66" width="20" height="20" rx="2"/>
+      <rect x="-4" y="-66" width="20" height="20" rx="2"/><rect x="22" y="-66" width="20" height="20" rx="2"/>
+      <rect x="48" y="-66" width="20" height="20" rx="2"/>
+      <rect x="-56" y="-40" width="20" height="20" rx="2"/><rect x="-30" y="-40" width="20" height="20" rx="2"/>
+      <rect x="-4" y="-40" width="20" height="20" rx="2"/><rect x="22" y="-40" width="20" height="20" rx="2"/>
+      <rect x="48" y="-40" width="20" height="20" rx="2"/>
+      <rect x="-56" y="-14" width="20" height="20" rx="2"/><rect x="-30" y="-14" width="20" height="20" rx="2"/>
+      <rect x="-4" y="-14" width="20" height="20" rx="2"/><rect x="22" y="-14" width="20" height="20" rx="2"/>
+      <rect x="48" y="-14" width="20" height="20" rx="2"/>
+      <rect x="-56" y="12" width="20" height="20" rx="2"/><rect x="-30" y="12" width="20" height="20" rx="2"/>
+      <rect x="-4" y="12" width="20" height="20" rx="2"/><rect x="22" y="12" width="20" height="20" rx="2"/>
+      <rect x="48" y="12" width="20" height="20" rx="2"/>
+    </g>
+  </g>
+  <!-- Dish -->
+  <g transform="translate(820,210)">
+    <text x="0" y="-150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">OFFSET REFLECTOR &#183; KU</text>
+    <path d="M -70 60 Q -90 -40 0 -90 Q 90 -40 70 60 Z" fill="#17304F" stroke="#2AB0E6" stroke-width="1"/>
+    <ellipse cx="0" cy="-75" rx="75" ry="14" fill="#0A1222" opacity="0.6"/>
+    <line x1="0" y1="-75" x2="0" y2="-30" stroke="#8B96A8" stroke-width="2"/>
+    <circle cx="0" cy="-30" r="8" fill="#2AB0E6"/>
+  </g>
+</svg>'''
+
+ILL_SOLAR = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="spSolar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B3458"/><stop offset="1" stop-color="#0E2240"/>
+    </linearGradient>
+    <radialGradient id="spSun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE499"/><stop offset="1" stop-color="#FFB64A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Sun -->
+  <circle cx="100" cy="90" r="70" fill="url(#spSun)"/>
+  <circle cx="100" cy="90" r="22" fill="#FFE499"/>
+  <!-- Sun rays -->
+  <g stroke="#2AB0E6" stroke-width="0.8" opacity="0.5">
+    <line x1="200" y1="100" x2="340" y2="170"/>
+    <line x1="210" y1="120" x2="340" y2="190"/>
+    <line x1="220" y1="140" x2="340" y2="210"/>
+    <line x1="200" y1="160" x2="340" y2="240"/>
+  </g>
+  <!-- Solar panel array -->
+  <g transform="translate(360,100)">
+    <text x="300" y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">MONOCRYSTALLINE / TRIPLE-JUNCTION ARRAY</text>
+    <rect x="0" y="0" width="600" height="220" fill="url(#spSolar)" stroke="#5C7BA5" stroke-width="1"/>
+    <!-- grid of cells 8 x 4 -->
+    <g stroke="#5C7BA5" stroke-width="0.6" fill="none">
+      <line x1="75" y1="0" x2="75" y2="220"/><line x1="150" y1="0" x2="150" y2="220"/>
+      <line x1="225" y1="0" x2="225" y2="220"/><line x1="300" y1="0" x2="300" y2="220"/>
+      <line x1="375" y1="0" x2="375" y2="220"/><line x1="450" y1="0" x2="450" y2="220"/>
+      <line x1="525" y1="0" x2="525" y2="220"/>
+      <line x1="0" y1="55" x2="600" y2="55"/><line x1="0" y1="110" x2="600" y2="110"/>
+      <line x1="0" y1="165" x2="600" y2="165"/>
+    </g>
+    <!-- highlight -->
+    <rect x="0" y="0" width="600" height="20" fill="#FFF" opacity="0.07"/>
+    <!-- busbar -->
+    <line x1="0" y1="110" x2="600" y2="110" stroke="#C0C7D4" stroke-width="2" opacity="0.6"/>
+    <!-- current flow dots -->
+    <g fill="#9EE6FF">
+      <circle cx="80" cy="110" r="3"/><circle cx="180" cy="110" r="3"/>
+      <circle cx="280" cy="110" r="3"/><circle cx="380" cy="110" r="3"/>
+      <circle cx="480" cy="110" r="3"/>
+    </g>
+  </g>
+  <!-- Spec footer -->
+  <text x="490" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#E5E9F0">Sized per mission profile &#183; redundant string routing &#183; coupon-tested in orbit-equivalent UV</text>
+</svg>'''
+
+ILL_RF_CABLES = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <!-- Flexible coax -->
+  <g transform="translate(180,210)">
+    <text x="0" y="-150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">FLEXIBLE COAX &#183; CROSS SECTION</text>
+    <circle r="100" fill="#17304F" stroke="#5C7BA5" stroke-width="0.8"/>
+    <circle r="86" fill="#0A1222"/>
+    <circle r="72" fill="#17304F" stroke="#2AB0E6" stroke-width="0.6" opacity="0.6"/>
+    <circle r="56" fill="#0A1222"/>
+    <circle r="40" fill="#3A2614" stroke="#C98F2F" stroke-width="1"/>
+    <circle r="24" fill="#0A1222"/>
+    <circle r="8" fill="#C98F2F"/>
+    <!-- labels -->
+    <text x="112" y="-78" font-size="10" fill="#95B0D0" font-family="Inter, sans-serif">Jacket</text>
+    <line x1="88" y1="-55" x2="105" y2="-70" stroke="#95B0D0" stroke-width="0.6"/>
+    <text x="112" y="-38" font-size="10" fill="#95B0D0" font-family="Inter, sans-serif">Braided shield</text>
+    <line x1="68" y1="-30" x2="105" y2="-40" stroke="#95B0D0" stroke-width="0.6"/>
+    <text x="112" y="2" font-size="10" fill="#95B0D0" font-family="Inter, sans-serif">Dielectric (PTFE)</text>
+    <line x1="48" y1="0" x2="105" y2="0" stroke="#95B0D0" stroke-width="0.6"/>
+    <text x="112" y="42" font-size="10" fill="#95B0D0" font-family="Inter, sans-serif">Silver center</text>
+    <line x1="18" y1="18" x2="105" y2="38" stroke="#95B0D0" stroke-width="0.6"/>
+  </g>
+  <!-- Rigid waveguide -->
+  <g transform="translate(560,210)">
+    <text x="0" y="-150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">RECTANGULAR WAVEGUIDE &#183; WR-28</text>
+    <!-- isometric view -->
+    <polygon points="-80,-90 80,-90 120,-60 120,50 80,80 -80,80 -120,50 -120,-60" fill="#17304F" stroke="#C0C7D4" stroke-width="1"/>
+    <polygon points="-80,-90 80,-90 120,-60 -40,-60" fill="#0A1222" stroke="#C0C7D4" stroke-width="0.6"/>
+    <polygon points="80,-90 120,-60 120,50 80,80" fill="#0E2240" stroke="#C0C7D4" stroke-width="0.6"/>
+    <!-- bolt flanges -->
+    <g fill="#8B96A8">
+      <circle cx="-66" cy="-76" r="3"/><circle cx="-66" cy="66" r="3"/>
+      <circle cx="66" cy="-76" r="3"/><circle cx="66" cy="66" r="3"/>
+      <circle cx="0" cy="-76" r="3"/><circle cx="0" cy="66" r="3"/>
+    </g>
+    <!-- E-field arrows inside -->
+    <g stroke="#2AB0E6" stroke-width="1.2" opacity="0.7" fill="none">
+      <path d="M -40 -40 L -40 20" marker-end="url(#arrow)"/>
+      <path d="M 0 -40 L 0 20" marker-end="url(#arrow)"/>
+      <path d="M 40 -40 L 40 20" marker-end="url(#arrow)"/>
+    </g>
+  </g>
+  <!-- Hybrid micro-coax bundle -->
+  <g transform="translate(850,210)">
+    <text x="0" y="-150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">HYBRID BUNDLE</text>
+    <circle r="78" fill="#17304F" stroke="#5C7BA5" stroke-width="0.8"/>
+    <g>
+      <circle cx="-30" cy="-30" r="14" fill="#3A2614" stroke="#C98F2F" stroke-width="0.8"/>
+      <circle cx="-30" cy="-30" r="4" fill="#C98F2F"/>
+      <circle cx="30" cy="-30" r="14" fill="#3A2614" stroke="#C98F2F" stroke-width="0.8"/>
+      <circle cx="30" cy="-30" r="4" fill="#C98F2F"/>
+      <circle cx="-30" cy="30" r="14" fill="#1B3458" stroke="#2AB0E6" stroke-width="0.8"/>
+      <circle cx="-30" cy="30" r="5" fill="#2AB0E6"/>
+      <circle cx="30" cy="30" r="14" fill="#1B3458" stroke="#2AB0E6" stroke-width="0.8"/>
+      <circle cx="30" cy="30" r="5" fill="#2AB0E6"/>
+    </g>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2AB0E6"/>
+    </marker>
+  </defs>
+</svg>'''
+
+ILL_PCBA = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <!-- Isometric PCB stack -->
+  <g transform="translate(260,230)">
+    <text x="0" y="-180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">MULTI-LAYER HDI STACK &#183; 24 LAYERS</text>
+    <!-- 6 stacked layers isometric -->
+    <g>
+      <polygon points="-180,100 100,100 180,70 -100,70" fill="#1F4F2E" stroke="#2AB0E6" stroke-width="0.8"/>
+      <polygon points="-180,80 100,80 180,50 -100,50" fill="#1F4F2E" stroke="#2AB0E6" stroke-width="0.8"/>
+      <polygon points="-180,60 100,60 180,30 -100,30" fill="#1F4F2E" stroke="#2AB0E6" stroke-width="0.8"/>
+      <polygon points="-180,40 100,40 180,10 -100,10" fill="#1F4F2E" stroke="#2AB0E6" stroke-width="0.8"/>
+      <polygon points="-180,20 100,20 180,-10 -100,-10" fill="#1F4F2E" stroke="#2AB0E6" stroke-width="0.8"/>
+      <polygon points="-180,0 100,0 180,-30 -100,-30" fill="#1F4F2E" stroke="#2AB0E6" stroke-width="0.8"/>
+    </g>
+    <!-- Traces on top -->
+    <g stroke="#C98F2F" stroke-width="0.6" fill="none">
+      <path d="M -150 -40 L -50 -40 L -50 -20 L 50 -20"/>
+      <path d="M -120 -48 L -20 -48 L -20 -28 L 80 -28"/>
+      <path d="M 10 -40 L 90 -40"/>
+    </g>
+    <!-- Microvia dots -->
+    <g fill="#C98F2F">
+      <circle cx="-50" cy="-40" r="2"/><circle cx="50" cy="-20" r="2"/>
+      <circle cx="-20" cy="-48" r="2"/><circle cx="80" cy="-28" r="2"/>
+    </g>
+    <!-- Chip on top -->
+    <rect x="-40" y="-78" width="60" height="30" fill="#0A1222" stroke="#C0C7D4" stroke-width="0.6"/>
+    <g fill="#2AB0E6">
+      <rect x="-36" y="-76" width="4" height="4"/><rect x="-28" y="-76" width="4" height="4"/>
+      <rect x="-20" y="-76" width="4" height="4"/><rect x="-12" y="-76" width="4" height="4"/>
+      <rect x="-4" y="-76" width="4" height="4"/><rect x="4" y="-76" width="4" height="4"/>
+      <rect x="12" y="-76" width="4" height="4"/>
+    </g>
+  </g>
+  <!-- Quantum chip zoom (right) -->
+  <g transform="translate(760,210)">
+    <text x="0" y="-150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">QUANTUM-ERA PAYLOAD BOARD</text>
+    <rect x="-100" y="-100" width="200" height="200" fill="#1F4F2E" stroke="#2AB0E6" stroke-width="1"/>
+    <!-- Qubit control lines (resonators) -->
+    <g stroke="#2AB0E6" stroke-width="0.8" fill="none" opacity="0.7">
+      <path d="M -90 -80 Q -60 -80 -60 -50 Q -60 -20 -30 -20"/>
+      <path d="M -90 -50 Q -40 -50 -40 0"/>
+      <path d="M -90 -20 Q -30 -20 -30 20"/>
+      <path d="M -90 10 Q -50 10 -50 50"/>
+    </g>
+    <!-- Qubits -->
+    <g fill="#9EE6FF">
+      <circle cx="-30" cy="-20" r="5"/><circle cx="20" cy="-20" r="5"/>
+      <circle cx="-40" cy="0" r="5"/><circle cx="10" cy="0" r="5"/>
+      <circle cx="-30" cy="20" r="5"/><circle cx="20" cy="20" r="5"/>
+      <circle cx="-50" cy="50" r="5"/><circle cx="0" cy="50" r="5"/>
+    </g>
+    <!-- Ground pour -->
+    <g stroke="#2AB0E6" stroke-width="0.4" opacity="0.3" fill="none">
+      <rect x="-90" y="-90" width="180" height="180"/>
+      <line x1="-90" y1="-70" x2="90" y2="-70"/>
+      <line x1="-90" y1="-50" x2="90" y2="-50"/>
+      <line x1="-90" y1="70" x2="90" y2="70"/>
+    </g>
+  </g>
+</svg>'''
+
+ILL_COOLING = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <text x="490" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#95B0D0" letter-spacing="2">TWO-PHASE COOLING LOOP</text>
+  <!-- Cold plate -->
+  <g transform="translate(220,230)">
+    <rect x="-80" y="-30" width="160" height="60" fill="#17304F" stroke="#2AB0E6" stroke-width="1" rx="4"/>
+    <!-- fins -->
+    <g stroke="#2AB0E6" stroke-width="0.5" opacity="0.6">
+      <line x1="-70" y1="-25" x2="-70" y2="25"/><line x1="-60" y1="-25" x2="-60" y2="25"/>
+      <line x1="-50" y1="-25" x2="-50" y2="25"/><line x1="-40" y1="-25" x2="-40" y2="25"/>
+      <line x1="-30" y1="-25" x2="-30" y2="25"/><line x1="-20" y1="-25" x2="-20" y2="25"/>
+      <line x1="-10" y1="-25" x2="-10" y2="25"/><line x1="0" y1="-25" x2="0" y2="25"/>
+      <line x1="10" y1="-25" x2="10" y2="25"/><line x1="20" y1="-25" x2="20" y2="25"/>
+      <line x1="30" y1="-25" x2="30" y2="25"/><line x1="40" y1="-25" x2="40" y2="25"/>
+      <line x1="50" y1="-25" x2="50" y2="25"/><line x1="60" y1="-25" x2="60" y2="25"/>
+      <line x1="70" y1="-25" x2="70" y2="25"/>
+    </g>
+    <!-- GPU/heat source on top -->
+    <rect x="-40" y="-55" width="80" height="20" fill="#A14545" stroke="#F0A0A0" stroke-width="0.6"/>
+    <text x="0" y="-62" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">Payload (hot)</text>
+    <text x="0" y="48" text-anchor="middle" font-size="10" fill="#9EE6FF" font-family="Inter, sans-serif">Cold plate</text>
+  </g>
+  <!-- Pump -->
+  <g transform="translate(500,230)">
+    <circle r="40" fill="#0A1222" stroke="#2AB0E6" stroke-width="1"/>
+    <path d="M -22 0 A 22 22 0 0 1 22 0 A 22 22 0 0 1 -22 0" fill="none" stroke="#2AB0E6" stroke-width="1.5"/>
+    <circle r="6" fill="#2AB0E6"/>
+    <text x="0" y="60" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">Pump</text>
+  </g>
+  <!-- Radiator -->
+  <g transform="translate(780,230)">
+    <rect x="-70" y="-50" width="140" height="100" fill="#17304F" stroke="#9EE6FF" stroke-width="1" rx="2"/>
+    <g stroke="#9EE6FF" stroke-width="0.5" opacity="0.5">
+      <line x1="-65" y1="-40" x2="65" y2="-40"/><line x1="-65" y1="-25" x2="65" y2="-25"/>
+      <line x1="-65" y1="-10" x2="65" y2="-10"/><line x1="-65" y1="5" x2="65" y2="5"/>
+      <line x1="-65" y1="20" x2="65" y2="20"/><line x1="-65" y1="35" x2="65" y2="35"/>
+    </g>
+    <text x="0" y="68" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">Radiator (heat → space)</text>
+  </g>
+  <!-- Loop pipes -->
+  <g stroke="#2AB0E6" stroke-width="2.4" fill="none" opacity="0.85">
+    <!-- Hot side (cold plate → pump) top -->
+    <path d="M 300 215 L 460 215"/>
+    <!-- Hot side continues to radiator -->
+    <path d="M 540 215 L 710 215"/>
+    <!-- Return (cold) -->
+    <path d="M 710 250 L 540 250 L 300 250" stroke="#9EE6FF"/>
+  </g>
+  <!-- Flow arrows -->
+  <g fill="#9EE6FF">
+    <polygon points="380,215 376,210 376,220"/>
+    <polygon points="620,215 616,210 616,220"/>
+    <polygon points="420,250 424,245 424,255"/>
+    <polygon points="620,250 624,245 624,255"/>
+  </g>
+  <text x="490" y="340" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#E5E9F0">Single-phase water glycol &#183; two-phase pumped &#183; capillary loop heat pipes</text>
+</svg>'''
+
+ILL_BACKUP = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <text x="490" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#95B0D0" letter-spacing="2">BATTERY PACK + BMS</text>
+  <!-- Battery cells -->
+  <g transform="translate(260,220)">
+    <!-- 4 x 3 cells grid -->
+    <g>
+      <g transform="translate(-120,-90)">
+        <g fill="#17304F" stroke="#2AB0E6" stroke-width="0.8">
+          <rect x="0" y="0" width="30" height="60" rx="3"/><rect x="40" y="0" width="30" height="60" rx="3"/>
+          <rect x="80" y="0" width="30" height="60" rx="3"/><rect x="120" y="0" width="30" height="60" rx="3"/>
+          <rect x="160" y="0" width="30" height="60" rx="3"/><rect x="200" y="0" width="30" height="60" rx="3"/>
+        </g>
+        <g fill="#C98F2F">
+          <rect x="12" y="-4" width="6" height="4"/><rect x="52" y="-4" width="6" height="4"/>
+          <rect x="92" y="-4" width="6" height="4"/><rect x="132" y="-4" width="6" height="4"/>
+          <rect x="172" y="-4" width="6" height="4"/><rect x="212" y="-4" width="6" height="4"/>
+        </g>
+      </g>
+      <g transform="translate(-120,-10)">
+        <g fill="#17304F" stroke="#2AB0E6" stroke-width="0.8">
+          <rect x="0" y="0" width="30" height="60" rx="3"/><rect x="40" y="0" width="30" height="60" rx="3"/>
+          <rect x="80" y="0" width="30" height="60" rx="3"/><rect x="120" y="0" width="30" height="60" rx="3"/>
+          <rect x="160" y="0" width="30" height="60" rx="3"/><rect x="200" y="0" width="30" height="60" rx="3"/>
+        </g>
+        <g fill="#C98F2F">
+          <rect x="12" y="-4" width="6" height="4"/><rect x="52" y="-4" width="6" height="4"/>
+          <rect x="92" y="-4" width="6" height="4"/><rect x="132" y="-4" width="6" height="4"/>
+          <rect x="172" y="-4" width="6" height="4"/><rect x="212" y="-4" width="6" height="4"/>
+        </g>
+      </g>
+    </g>
+    <text x="0" y="90" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">12s2p Li-ion / LFP cell stack</text>
+  </g>
+  <!-- BMS board -->
+  <g transform="translate(680,220)">
+    <rect x="-100" y="-80" width="200" height="160" fill="#1F4F2E" stroke="#2AB0E6" stroke-width="1" rx="3"/>
+    <!-- IC -->
+    <rect x="-40" y="-30" width="80" height="40" fill="#0A1222" stroke="#C0C7D4" stroke-width="0.6"/>
+    <text x="0" y="-5" text-anchor="middle" font-size="9" fill="#9EE6FF" font-family="JetBrains Mono, monospace">BMS IC</text>
+    <text x="0" y="10" text-anchor="middle" font-size="7" fill="#95B0D0" font-family="JetBrains Mono, monospace">CELL MONITOR</text>
+    <!-- Connectors -->
+    <g fill="#C0C7D4">
+      <rect x="-90" y="-50" width="30" height="8"/><rect x="60" y="-50" width="30" height="8"/>
+      <rect x="-90" y="42" width="30" height="8"/><rect x="60" y="42" width="30" height="8"/>
+    </g>
+    <!-- Traces -->
+    <g stroke="#C98F2F" stroke-width="0.5" fill="none" opacity="0.8">
+      <path d="M -60 -46 L -40 -20"/><path d="M -60 -34 L -40 -10"/>
+      <path d="M 60 -46 L 40 -20"/><path d="M 60 -34 L 40 -10"/>
+      <path d="M -60 46 L -40 10"/><path d="M 60 46 L 40 10"/>
+    </g>
+    <text x="0" y="110" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">Battery management system</text>
+  </g>
+  <!-- Connection between pack and BMS -->
+  <g stroke="#2AB0E6" stroke-width="1.5" opacity="0.6" fill="none">
+    <path d="M 410 220 L 580 220"/>
+  </g>
+  <polygon points="520,220 514,215 514,225" fill="#2AB0E6"/>
+</svg>'''
+
+ILL_PHASED = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <text x="490" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#95B0D0" letter-spacing="2">PHASED-ARRAY BEAM STEERING</text>
+  <!-- Array -->
+  <g transform="translate(490,320)">
+    <rect x="-220" y="-20" width="440" height="40" fill="#0A1222" stroke="#5C7BA5" stroke-width="0.8"/>
+    <g fill="#2AB0E6">
+      <circle cx="-200" cy="0" r="4"/><circle cx="-170" cy="0" r="4"/>
+      <circle cx="-140" cy="0" r="4"/><circle cx="-110" cy="0" r="4"/>
+      <circle cx="-80" cy="0" r="4"/><circle cx="-50" cy="0" r="4"/>
+      <circle cx="-20" cy="0" r="4"/><circle cx="10" cy="0" r="4"/>
+      <circle cx="40" cy="0" r="4"/><circle cx="70" cy="0" r="4"/>
+      <circle cx="100" cy="0" r="4"/><circle cx="130" cy="0" r="4"/>
+      <circle cx="160" cy="0" r="4"/><circle cx="190" cy="0" r="4"/>
+    </g>
+    <text x="0" y="40" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">14-element active phased array</text>
+  </g>
+  <!-- Beam 1 (steered left) -->
+  <g opacity="0.5">
+    <path d="M 250 300 L 80 100 L 360 100 Z" fill="#2AB0E6" opacity="0.15"/>
+    <line x1="250" y1="300" x2="220" y2="100" stroke="#2AB0E6" stroke-width="1"/>
+    <line x1="250" y1="300" x2="180" y2="100" stroke="#2AB0E6" stroke-width="0.6" stroke-dasharray="4 3"/>
+    <line x1="250" y1="300" x2="260" y2="100" stroke="#2AB0E6" stroke-width="0.6" stroke-dasharray="4 3"/>
+  </g>
+  <!-- Beam 2 (center) -->
+  <g>
+    <path d="M 490 300 L 390 90 L 590 90 Z" fill="#9EE6FF" opacity="0.2"/>
+    <line x1="490" y1="300" x2="490" y2="90" stroke="#9EE6FF" stroke-width="1.5"/>
+    <line x1="490" y1="300" x2="430" y2="90" stroke="#9EE6FF" stroke-width="0.6" stroke-dasharray="4 3"/>
+    <line x1="490" y1="300" x2="550" y2="90" stroke="#9EE6FF" stroke-width="0.6" stroke-dasharray="4 3"/>
+  </g>
+  <!-- Beam 3 (steered right) -->
+  <g opacity="0.5">
+    <path d="M 730 300 L 620 100 L 900 100 Z" fill="#2AB0E6" opacity="0.15"/>
+    <line x1="730" y1="300" x2="760" y2="100" stroke="#2AB0E6" stroke-width="1"/>
+    <line x1="730" y1="300" x2="700" y2="100" stroke="#2AB0E6" stroke-width="0.6" stroke-dasharray="4 3"/>
+    <line x1="730" y1="300" x2="820" y2="100" stroke="#2AB0E6" stroke-width="0.6" stroke-dasharray="4 3"/>
+  </g>
+  <!-- Target markers -->
+  <g fill="#FFE499">
+    <circle cx="220" cy="100" r="5"/><circle cx="490" cy="90" r="6"/><circle cx="760" cy="100" r="5"/>
+  </g>
+  <text x="220" y="80" text-anchor="middle" font-size="10" fill="#FFE499" font-family="Inter, sans-serif">Target A</text>
+  <text x="490" y="70" text-anchor="middle" font-size="10" fill="#FFE499" font-family="Inter, sans-serif">Target B</text>
+  <text x="760" y="80" text-anchor="middle" font-size="10" fill="#FFE499" font-family="Inter, sans-serif">Target C</text>
+</svg>'''
+
+ILL_MOTORS = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <text x="490" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#95B0D0" letter-spacing="2">BLDC MOTOR &#183; CROSS SECTION</text>
+  <!-- Motor cross section (left) -->
+  <g transform="translate(260,230)">
+    <circle r="130" fill="#17304F" stroke="#C0C7D4" stroke-width="1"/>
+    <circle r="110" fill="#0A1222"/>
+    <!-- Stator poles (6 coils) -->
+    <g>
+      <g transform="rotate(0)">
+        <rect x="-18" y="-105" width="36" height="34" fill="#C98F2F" stroke="#0A1222" stroke-width="0.8"/>
+        <text x="0" y="-85" text-anchor="middle" font-size="7" fill="#0A1222" font-family="monospace">A+</text>
+      </g>
+      <g transform="rotate(60)">
+        <rect x="-18" y="-105" width="36" height="34" fill="#9B7338" stroke="#0A1222" stroke-width="0.8"/>
+        <text x="0" y="-85" text-anchor="middle" font-size="7" fill="#0A1222" font-family="monospace">B-</text>
+      </g>
+      <g transform="rotate(120)">
+        <rect x="-18" y="-105" width="36" height="34" fill="#C98F2F" stroke="#0A1222" stroke-width="0.8"/>
+        <text x="0" y="-85" text-anchor="middle" font-size="7" fill="#0A1222" font-family="monospace">C+</text>
+      </g>
+      <g transform="rotate(180)">
+        <rect x="-18" y="-105" width="36" height="34" fill="#9B7338" stroke="#0A1222" stroke-width="0.8"/>
+        <text x="0" y="-85" text-anchor="middle" font-size="7" fill="#0A1222" font-family="monospace">A-</text>
+      </g>
+      <g transform="rotate(240)">
+        <rect x="-18" y="-105" width="36" height="34" fill="#C98F2F" stroke="#0A1222" stroke-width="0.8"/>
+        <text x="0" y="-85" text-anchor="middle" font-size="7" fill="#0A1222" font-family="monospace">B+</text>
+      </g>
+      <g transform="rotate(300)">
+        <rect x="-18" y="-105" width="36" height="34" fill="#9B7338" stroke="#0A1222" stroke-width="0.8"/>
+        <text x="0" y="-85" text-anchor="middle" font-size="7" fill="#0A1222" font-family="monospace">C-</text>
+      </g>
+    </g>
+    <!-- Rotor -->
+    <circle r="56" fill="#1B3458" stroke="#2AB0E6" stroke-width="1"/>
+    <!-- Magnets -->
+    <g fill="#2AB0E6">
+      <path d="M -30 -45 L 30 -45 L 20 -28 L -20 -28 Z"/>
+      <path d="M -30 45 L 30 45 L 20 28 L -20 28 Z"/>
+    </g>
+    <g fill="#FF8080">
+      <path d="M -45 -30 L -45 30 L -28 20 L -28 -20 Z"/>
+      <path d="M 45 -30 L 45 30 L 28 20 L 28 -20 Z"/>
+    </g>
+    <circle r="12" fill="#0A1222"/>
+    <circle r="4" fill="#C0C7D4"/>
+    <text x="0" y="160" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">3-phase outer-rotor BLDC</text>
+  </g>
+  <!-- Electromagnet (right) -->
+  <g transform="translate(720,230)">
+    <text x="0" y="-150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">SOLENOID / ELECTROMAGNET</text>
+    <!-- Core -->
+    <rect x="-10" y="-70" width="20" height="140" fill="#C0C7D4" stroke="#8B96A8" stroke-width="0.8"/>
+    <!-- Coil windings -->
+    <g stroke="#C98F2F" stroke-width="3" fill="none">
+      <ellipse cx="0" cy="-60" rx="42" ry="10"/>
+      <ellipse cx="0" cy="-40" rx="42" ry="10"/>
+      <ellipse cx="0" cy="-20" rx="42" ry="10"/>
+      <ellipse cx="0" cy="0" rx="42" ry="10"/>
+      <ellipse cx="0" cy="20" rx="42" ry="10"/>
+      <ellipse cx="0" cy="40" rx="42" ry="10"/>
+      <ellipse cx="0" cy="60" rx="42" ry="10"/>
+    </g>
+    <!-- Magnetic field lines -->
+    <g stroke="#2AB0E6" stroke-width="0.6" opacity="0.5" fill="none">
+      <path d="M 0 -90 Q 70 -60 70 0 Q 70 60 0 90"/>
+      <path d="M 0 -90 Q -70 -60 -70 0 Q -70 60 0 90"/>
+      <path d="M 0 -90 Q 100 -40 100 0 Q 100 40 0 90"/>
+      <path d="M 0 -90 Q -100 -40 -100 0 Q -100 40 0 90"/>
+    </g>
+    <text x="0" y="110" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">Custom solenoids &#183; latching valves</text>
+  </g>
+</svg>'''
+
+ILL_SOFC = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <text x="490" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#95B0D0" letter-spacing="2">SOLID-OXIDE FUEL CELL &#183; GAS TO ELECTRICITY</text>
+  <!-- Gas inlet -->
+  <g transform="translate(140,230)">
+    <text x="0" y="-70" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">Natural gas /</text>
+    <text x="0" y="-55" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">biogas inlet</text>
+    <circle r="40" fill="#1F4F2E" stroke="#2AB0E6" stroke-width="1"/>
+    <text x="0" y="5" text-anchor="middle" font-size="11" fill="#9EE6FF" font-family="JetBrains Mono, monospace">CH4</text>
+    <g fill="#9EE6FF">
+      <circle cx="-14" cy="-10" r="1.5"/><circle cx="14" cy="-10" r="1.5"/>
+      <circle cx="0" cy="20" r="1.5"/>
+    </g>
+  </g>
+  <!-- Reformer -->
+  <g transform="translate(300,230)">
+    <rect x="-50" y="-60" width="100" height="120" fill="#17304F" stroke="#2AB0E6" stroke-width="1"/>
+    <text x="0" y="-70" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">Reformer</text>
+    <g stroke="#2AB0E6" stroke-width="0.4" opacity="0.5" fill="none">
+      <line x1="-40" y1="-40" x2="40" y2="-40"/><line x1="-40" y1="-20" x2="40" y2="-20"/>
+      <line x1="-40" y1="0" x2="40" y2="0"/><line x1="-40" y1="20" x2="40" y2="20"/>
+      <line x1="-40" y1="40" x2="40" y2="40"/>
+    </g>
+    <text x="0" y="5" text-anchor="middle" font-size="9" fill="#9EE6FF" font-family="JetBrains Mono, monospace">H2 + CO</text>
+  </g>
+  <!-- SOFC stack -->
+  <g transform="translate(500,230)">
+    <text x="0" y="-100" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">SOFC stack (700-850&deg;C)</text>
+    <!-- Multi-cell stack -->
+    <g>
+      <rect x="-70" y="-80" width="140" height="18" fill="#C98F2F" stroke="#0A1222" stroke-width="0.6"/>
+      <rect x="-70" y="-60" width="140" height="18" fill="#1B3458" stroke="#2AB0E6" stroke-width="0.6"/>
+      <rect x="-70" y="-40" width="140" height="18" fill="#C98F2F" stroke="#0A1222" stroke-width="0.6"/>
+      <rect x="-70" y="-20" width="140" height="18" fill="#1B3458" stroke="#2AB0E6" stroke-width="0.6"/>
+      <rect x="-70" y="0" width="140" height="18" fill="#C98F2F" stroke="#0A1222" stroke-width="0.6"/>
+      <rect x="-70" y="20" width="140" height="18" fill="#1B3458" stroke="#2AB0E6" stroke-width="0.6"/>
+      <rect x="-70" y="40" width="140" height="18" fill="#C98F2F" stroke="#0A1222" stroke-width="0.6"/>
+      <rect x="-70" y="60" width="140" height="18" fill="#1B3458" stroke="#2AB0E6" stroke-width="0.6"/>
+    </g>
+    <!-- Electron flow arrows -->
+    <g stroke="#9EE6FF" stroke-width="1" fill="none">
+      <path d="M 80 -30 L 110 -30" marker-end="url(#arr2)"/>
+      <path d="M 80 10 L 110 10" marker-end="url(#arr2)"/>
+      <path d="M 80 50 L 110 50" marker-end="url(#arr2)"/>
+    </g>
+    <text x="95" y="90" text-anchor="middle" font-size="10" fill="#9EE6FF" font-family="Inter, sans-serif">e&minus;</text>
+  </g>
+  <!-- Power output -->
+  <g transform="translate(760,230)">
+    <text x="0" y="-70" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">DC power</text>
+    <text x="0" y="-55" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">+ heat (CHP)</text>
+    <polygon points="-40,-30 40,-30 40,30 -40,30" fill="#17304F" stroke="#FFE499" stroke-width="1.2"/>
+    <text x="0" y="-5" text-anchor="middle" font-size="18" fill="#FFE499" font-family="JetBrains Mono, monospace" font-weight="700">~60%</text>
+    <text x="0" y="15" text-anchor="middle" font-size="8" fill="#FFE499" font-family="Inter, sans-serif" letter-spacing="1">ELECTRICAL</text>
+  </g>
+  <!-- Gas flow lines -->
+  <g stroke="#2AB0E6" stroke-width="1.5" fill="none">
+    <path d="M 180 230 L 250 230"/><polygon points="240,230 234,225 234,235" fill="#2AB0E6"/>
+    <path d="M 350 230 L 430 230"/><polygon points="420,230 414,225 414,235" fill="#2AB0E6"/>
+    <path d="M 570 230 L 720 230"/><polygon points="710,230 704,225 704,235" fill="#2AB0E6"/>
+  </g>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9EE6FF"/>
+    </marker>
+  </defs>
+</svg>'''
+
+
+# ---------- the 10 capabilities (ordered: traversal order around the satellite) ----------
+
+CAPS = [
+    {
+        "slug": "cap-optical-cables",
+        "title": "Optical communication cables",
+        "subtitle": "1550 nm space-grade OISL harnesses, up to 800 Gbps per link.",
+        "meta_description": "Space and ground optical communication cables from IDANICS: 1550 nm single-mode fiber harnesses, MT/MPO connectors, and 800 Gbps OISL / CPO modules.",
+        "illustration": ILL_OPTICAL,
+        "overview": [
+            "Optical crosslinks have taken over the space between satellites. A new LEO constellation that would have been limited to tens of gigabits per second over RF ten years ago can now move 800 Gbps per link at 1550 nm — the same wavelength data centers push through fiber today.",
+            "IDANICS designs, builds and qualifies the physical harness that carries those links: the single-mode fiber bundle, the MT/MPO or custom connectors, the strain relief, and the boards that house the CPO / pluggable modules at each end. We own the full stack, from drawing to flight-qualified cable assembly."
+        ],
+        "what_we_build": [
+            "Single-mode fiber harnesses, 4 – 48 channels, with full bend-radius control",
+            "MT, MPO, SC/APC and bespoke flight connectors with controlled loss budgets",
+            "In-line splice enclosures and vibration-tolerant strain relief",
+            "CPO / 800G transceiver carrier boards built with our PRIME partner in China",
+            "Ground optical harness for inter-rack and inter-building data-center links"
+        ],
+        "why": [
+            "Optical is the only way to push beyond 100 Gbps without blowing the power budget on an RF front end.",
+            "Modern constellations (Starlink, Kuiper, government mesh programs) depend on OISL crosslinks for in-orbit routing — no ground station in between.",
+            "The 1550 nm band benefits from decades of telecom optics, so the component cost keeps falling while the data rate keeps climbing."
+        ],
+        "specs": [
+            ("Wavelength", "1550 nm (C-band)"),
+            ("Channels", "up to 48 SMF"),
+            ("Rate per link", "100 G – 800 G"),
+            ("Connector", "MT / MPO / custom"),
+            ("Qualification", "space + ground"),
+            ("Standards", "IPC/WHMA-A-620, Telcordia GR-20"),
+        ],
+        "markets": ["LEO constellations", "Government SatCom", "AI data centers", "5G backhaul"],
+    },
+    {
+        "slug": "cap-mmwave-antennas",
+        "title": "Ka / Ku &amp; mmWave antennas",
+        "subtitle": "In-house RF antenna design from 2 GHz through 110 GHz.",
+        "meta_description": "Antennas by IDANICS: horn, patch array, offset reflector designs for Ka, Ku and mmWave satcom, radar and backhaul. In-house RF design, simulation and tuning.",
+        "illustration": ILL_MMWAVE,
+        "overview": [
+            "Our antenna team covers the whole stack from concept to flight: substrate choice, radiating element design, EM simulation (HFSS / CST), near-field measurement and chamber-level characterization. We run internal R&amp;D on antenna arrays for SatCom ground segment, counter-UAS radar, and mobile backhaul.",
+            "On the ground side we design patch arrays and horn feeds for SatCom VSATs and gateway earth stations. On the orbital side we deliver reflector and phased-array assemblies qualified to vibration, radiation and thermal cycling."
+        ],
+        "what_we_build": [
+            "Ka-band and Ku-band horn antennas with precision-milled flare profiles",
+            "Patch array panels, 4&times;4 to 16&times;16 elements, mmWave through W-band",
+            "Offset parabolic reflectors and feed assemblies for Ku and Ka SatCom",
+            "Counter-UAS radar front-ends (in R&amp;D collaboration with TMYTEK)",
+            "mmWave mobile backhaul and 5G small-cell antennas"
+        ],
+        "why": [
+            "Antenna performance is set at design, not integration. The customers who get this right have an RF team from day one — and most don't.",
+            "ITPC lets a program consume our RF team instead of hiring one. The deliverable is a measured, simulated-matching antenna with a dataset the systems integrator can hand to their regulator.",
+            "mmWave and phased-array are where space meets 5G. Both demand the same RF discipline."
+        ],
+        "specs": [
+            ("Frequency", "2 – 110 GHz"),
+            ("Polarization", "LP / RHCP / LHCP / dual"),
+            ("Gain", "15 – 45 dBi"),
+            ("Topologies", "horn, patch, reflector, PAA"),
+            ("Simulation", "HFSS / CST"),
+            ("Measurement", "near-field + chamber"),
+        ],
+        "markets": ["SatCom ground", "LEO payloads", "Counter-UAS", "5G / mobile backhaul"],
+    },
+    {
+        "slug": "cap-solar-panels",
+        "title": "Custom solar panels",
+        "subtitle": "Sized, laid out and qualified for each mission profile.",
+        "meta_description": "Custom solar panel assemblies for small satellites, UAVs and remote installations. Mono-crystalline and triple-junction cells, redundant string routing, ITPC-qualified.",
+        "illustration": ILL_SOLAR,
+        "overview": [
+            "A solar panel is not a commodity when you are flying it. Cell choice (silicon vs. GaAs vs. triple-junction InGaP/GaAs/Ge), cover-glass selection, UV resistance, and the layout of the series/parallel strings all have to match the mission's power profile and radiation environment.",
+            "IDANICS sizes the panel to the duty cycle, lays out the cell matrix with redundant string routing so a single failure never dark-starves the bus, and qualifies the finished panel against a representative orbit — thermal cycling, UV, humidity, and vibration."
+        ],
+        "what_we_build": [
+            "Rigid substrate panels (CFRP or honeycomb) with bonded triple-junction cells",
+            "Flexible roll-out array segments for small-sat deployable wings",
+            "Terrestrial industrial / hotel rooftop PV with automatic grid-backup transfer (see our Dominican Republic project)",
+            "Dedicated redundant blocking-diode and bypass-diode harness",
+            "Full characterization dataset: IV curves, string isolation, UV-aged coupon tests"
+        ],
+        "why": [
+            "On a satellite, every watt saved on the solar side is a watt that can go to the payload. Over-sizing kills mass; under-sizing kills the mission.",
+            "On the ground, the same engineering rigor lets us deliver turnkey industrial PV with automatic grid/backup transfer — the kind of installation a hotel or factory can actually trust during a blackout.",
+            "Cell choice is a trade-off: Si is cheap but needs 2&times; the area; triple-junction is 2&times; as efficient but demands a different cover-glass and glue system."
+        ],
+        "specs": [
+            ("Cell types", "Si mono / GaAs / triple-junction"),
+            ("Efficiency", "22 – 32% (cell-level)"),
+            ("Panel size", "custom to mission"),
+            ("String topology", "redundant + bypass"),
+            ("Qualification", "thermal cycle, UV, vibe"),
+            ("Terrestrial", "with grid/backup ATS"),
+        ],
+        "markets": ["LEO satellites", "UAV / HAPS", "Remote ground stations", "Industrial rooftop PV"],
+    },
+    {
+        "slug": "cap-rf-cables",
+        "title": "Flexible &amp; rigid RF cables",
+        "subtitle": "Coax, waveguide, hybrid bundles — from DC to W-band.",
+        "meta_description": "RF cable assemblies by IDANICS: flexible coax, rigid waveguide (WR series), hybrid power+signal bundles. MIL-DTL-38999 connectors, IPC/WHMA-A-620 Rev D.",
+        "illustration": ILL_RF_CABLES,
+        "overview": [
+            "RF cables are the circulatory system of any radio-based platform. A badly routed waveguide drops gain; a coax with marginal shielding leaks signal into adjacent channels; a hybrid bundle without proper strain relief fails exactly when vibration is highest.",
+            "IDANICS manufactures the full set: flexible silver-plated coax, semi-rigid conformable coax, rectangular waveguide (WR-28 through WR-10), and hybrid cables that carry RF, DC power and digital on the same jacket. Everything is built to IPC/WHMA-A-620 Rev D with MIL-DTL-38999 connectors and full first-article documentation."
+        ],
+        "what_we_build": [
+            "Flexible coax harnesses, DC – 40 GHz, silver-plated center, PTFE dielectric",
+            "Semi-rigid / conformable assemblies for internal RF routing",
+            "WR-28 / WR-22 / WR-15 / WR-10 waveguide runs and twists with precision-milled flanges",
+            "Hybrid bundles: RF + power + Ethernet + optical in a single IP-rated jacket",
+            "MIL-DTL-38999 and custom connectors with phase-matched pair sets"
+        ],
+        "why": [
+            "Phase stability over temperature is what separates a cable that passes acceptance from one that passes qualification. We measure every assembly.",
+            "Hybrid bundles save mass and installation hours on a satellite or a vehicle — one connector instead of four.",
+            "Waveguide is still unbeatable at mmWave: it has no dielectric losses and handles the power levels coax simply cannot."
+        ],
+        "specs": [
+            ("Frequency", "DC – 110 GHz"),
+            ("Topologies", "coax, semi-rigid, waveguide, hybrid"),
+            ("Connectors", "MIL-38999, SMA, 2.92, 1.85 mm"),
+            ("Workmanship", "IPC/WHMA-A-620 Rev D"),
+            ("Phase match", "&plusmn; 1&deg; / assembly"),
+            ("First article", "full doc package"),
+        ],
+        "markets": ["Defense radar", "SatCom", "Rail (EN 45545-2)", "5G / backhaul"],
+    },
+    {
+        "slug": "cap-quantum-pcba",
+        "title": "Quantum PCBA capabilities",
+        "subtitle": "High-density boards for quantum payloads and quantum-era data pipes.",
+        "meta_description": "Printed circuit board assembly (PCBA) by IDANICS for quantum computing and quantum-era payloads: 24-layer HDI, microvia stackups, 50-ohm controlled impedance, cryogenic-compatible solders.",
+        "illustration": ILL_PCBA,
+        "overview": [
+            "A quantum computer is, physically, a stack of PCBAs. The qubits themselves live on a chip, but every control line, every readout resonator, every bias and clock has to reach them through a board. That board carries extreme constraints: controlled impedance well under 1% tolerance, microwave routing clean enough for single-photon work, and often cryogenic-compatible solders because the lower stages hit millikelvin territory.",
+            "IDANICS works with PRIME (our Chinese PCB partner) to deliver quantum-era payload boards — the high-density interconnect (HDI) stacks that sit above the dilution refrigerator, between it and the room-temperature electronics, and inside quantum-link transceivers in orbit."
+        ],
+        "what_we_build": [
+            "24-layer HDI PCBAs with microvia / blind-via stackups",
+            "Controlled 50 &#8486; impedance routing, &plusmn; 5% guaranteed, &plusmn; 2% typical",
+            "Low-outgassing, radiation-tolerant substrates for space payloads",
+            "Cryogenic-compatible soldering for stages below 4 K",
+            "RF-tight ground pours, controlled coupling, and simulated crosstalk budgets",
+            "Full X-ray inspection, impedance coupon measurement, and first-article dataset"
+        ],
+        "why": [
+            "Quantum is no longer a research curiosity — Israel, Taiwan and the United States all have quantum roadmaps backed by real funding. The physical hardware those roadmaps need has to come from somewhere.",
+            "A board designed for quantum work tends to also be a great board for mmWave radar and high-end AI accelerators. The same tolerances apply.",
+            "PRIME's shift toward quantum-era PCBA is why we chose to work with them — their line is one of the few in Asia already set up for this kind of density."
+        ],
+        "specs": [
+            ("Layer count", "up to 24"),
+            ("Via technology", "microvia, buried, blind"),
+            ("Impedance control", "&plusmn; 5% (typ &plusmn; 2%)"),
+            ("Substrates", "Rogers, Megtron, PTFE"),
+            ("Minimum feature", "50 &micro;m line / space"),
+            ("Qualification", "X-ray + impedance coupon"),
+        ],
+        "markets": ["Quantum computing", "AI accelerators", "Space payloads", "Defense radar"],
+    },
+    {
+        "slug": "cap-cooling-thermal",
+        "title": "Cooling &amp; thermal systems",
+        "subtitle": "Liquid and two-phase loops for AI racks, satellites and power electronics.",
+        "meta_description": "Thermal management by IDANICS: single-phase liquid loops, two-phase pumped systems, capillary loop heat pipes, cold plates. For AI data centers, LEO satellites and power electronics.",
+        "illustration": ILL_COOLING,
+        "overview": [
+            "Thermal is where every modern electronics program lives or dies. An AI GPU dissipates 700 W and climbs; a payload transmitter in orbit has to dump 150 W into vacuum with no air to help. The solution in both cases is a liquid loop — but the plumbing, the pump, the cold plate and the radiator are all different.",
+            "Through our partnership with KENTEC / KENMEC, IDANICS delivers the full thermal stack: single-phase water-glycol loops for data centers, two-phase pumped loops for high heat flux, and capillary loop heat pipes for orbit. Each design starts from the heat map of the payload and works outward."
+        ],
+        "what_we_build": [
+            "Cold plates with milled or additive-manufactured fin arrays",
+            "Single-phase water-glycol loops with redundant pumps and leak detection",
+            "Two-phase pumped loops for high-flux GPU and transmitter cooling",
+            "Capillary loop heat pipes (LHPs) for spacecraft thermal control",
+            "Radiator panels with high-emissivity surface treatment for orbit",
+            "Rear-door and in-row liquid cooling for AI data centers (via KENTEC)"
+        ],
+        "why": [
+            "A 150 kW AI rack cannot be cooled with air. The arithmetic simply does not work: the fan power alone would blow the PUE.",
+            "On a satellite, every watt of payload heat has to leave through the radiator. If the loop isn't optimal, the payload throttles.",
+            "KENTEC / KENMEC is one of the three vendors globally who can deliver liquid-cooling at data-center scale with proper warranty support in Israel and Europe."
+        ],
+        "specs": [
+            ("Loop types", "single-phase, two-phase, LHP"),
+            ("Working fluid", "water-glycol, R-134a, ammonia"),
+            ("Max heat flux", "> 300 W/cm&sup2;"),
+            ("Pumps", "magnetic coupled, redundant"),
+            ("Monitoring", "leak, flow, delta-T"),
+            ("Scale", "100 W payload &rarr; 10 MW hall"),
+        ],
+        "markets": ["AI data centers", "LEO satellites", "Power electronics", "HPC"],
+    },
+    {
+        "slug": "cap-backup-power",
+        "title": "Backup power &amp; batteries",
+        "subtitle": "Pack integration, BMS, and automatic grid-backup transfer.",
+        "meta_description": "Backup power systems by IDANICS: Li-ion / LFP pack integration, battery management systems (BMS), automatic transfer switching, UPS for AI data centers and remote installations.",
+        "illustration": ILL_BACKUP,
+        "overview": [
+            "Backup power is unglamorous until the grid drops. Then it is the only thing that matters. IDANICS designs, builds and installs the full backup chain: the battery pack, the BMS that keeps it alive through 3000+ cycles, the automatic transfer switch that decides when to cut over, and the monitoring that tells the operator everything is healthy.",
+            "For space we deliver Li-ion and LFP packs qualified to charge/discharge over 2000 orbital cycles. For data centers and remote industrial installations we deliver racks of battery-backed UPS with automatic grid transfer and remote monitoring. Both use the same engineering discipline."
+        ],
+        "what_we_build": [
+            "Li-ion and LFP pack assemblies, 12s – 240s configurations",
+            "Battery management systems (BMS) with per-cell monitoring and balancing",
+            "Automatic grid-to-backup transfer switches (fast and standard)",
+            "Rack-scale UPS integration for AI data centers",
+            "Remote and hybrid solar + battery systems for off-grid sites",
+            "Full electrical safety and thermal runaway protection packages"
+        ],
+        "why": [
+            "In orbit the battery is the only thing between the payload and shutdown every time the satellite passes into eclipse. It has to last the whole mission with no maintenance.",
+            "In an AI data center the battery is what gives the diesel generator time to start. If the transfer is slow or the pack is tired, the whole hall drops.",
+            "On a remote installation (hotel, factory, agricultural site) the battery is what makes solar + grid a viable combination."
+        ],
+        "specs": [
+            ("Chemistry", "Li-ion, LFP"),
+            ("Pack config", "12s – 240s"),
+            ("Cycle life", "> 3000 at 80% DoD"),
+            ("BMS", "per-cell monitor + balance"),
+            ("Transfer", "static and electro-mechanical"),
+            ("Monitoring", "SNMP / Modbus / cloud"),
+        ],
+        "markets": ["AI data centers", "LEO satellites", "Hotel / industrial", "Off-grid solar"],
+    },
+    {
+        "slug": "cap-phased-array",
+        "title": "Phased-array antennas",
+        "subtitle": "Beam-steered downlink and multi-target tracking for satcom and radar.",
+        "meta_description": "Phased-array antennas by IDANICS: active beam-steered arrays for LEO downlink, SatCom gateway and counter-UAS radar. From antenna element design through full array integration.",
+        "illustration": ILL_PHASED,
+        "overview": [
+            "A phased array is an antenna that points without moving. By adjusting the phase and amplitude of each element, the array forms a beam in any direction — and can split into several beams at once. For a LEO satellite tracking multiple ground users, or a counter-UAS radar watching a stadium, this is the only antenna architecture that scales.",
+            "IDANICS designs active phased arrays from the element outward: the radiating patch, the T/R module behind it, the beamforming network, the digital front end, and the calibration loop. Through our R&amp;D collaboration with TMYTEK we have access to a Ka-band / W-band mmWave front-end library that would otherwise take years to develop."
+        ],
+        "what_we_build": [
+            "Active phased arrays for LEO Ku / Ka downlink",
+            "Hybrid analog + digital beamforming architectures",
+            "Counter-UAS mmWave radar front-ends (with TMYTEK collaboration)",
+            "T/R module boards with controlled thermal management",
+            "Full calibration loop and self-test routines",
+            "Phased-array ground terminals (flat-panel user terminals)"
+        ],
+        "why": [
+            "Phased array is what makes modern LEO constellations economically viable — one array can track every visible satellite in the sky without a single moving part.",
+            "In radar it lets a single aperture serve search and track simultaneously, which used to require two separate antennas.",
+            "This is where the antenna world is going. Mechanical pointing is being phased out of new designs."
+        ],
+        "specs": [
+            ("Frequency", "Ku / Ka / W-band"),
+            ("Elements", "16 to 1024"),
+            ("Beamforming", "analog, digital, hybrid"),
+            ("Scan range", "&plusmn; 60&deg; from boresight"),
+            ("EIRP", "up to 65 dBW (array-level)"),
+            ("Beams", "simultaneous multi-beam"),
+        ],
+        "markets": ["LEO SatCom", "Counter-UAS radar", "Flat-panel user terminals", "Defense"],
+    },
+    {
+        "slug": "cap-motors",
+        "title": "Custom motors &amp; electromagnets",
+        "subtitle": "BLDC motors, gimbals, solenoids — designed and manufactured to spec.",
+        "meta_description": "Custom motor and electromagnet design by IDANICS: BLDC motors, gimbal motors (GL40-class), solenoids, latching valves. From electromagnetic design through qualified serial production.",
+        "illustration": ILL_MOTORS,
+        "overview": [
+            "A motor from a catalog costs less. A motor designed to spec costs more but weighs less, draws less, lasts longer, and fits where the catalog motor does not. For gimbals, actuators, pumps and reaction wheels on a satellite or a UAV, this difference is what decides whether the system closes its budget.",
+            "IDANICS runs an internal motor design program (currently prototyping our own GL40 KV70-class gimbal motor) and manufactures custom BLDC motors, solenoids and electromagnets. Each design starts from the torque-speed point the application actually needs — not the point the catalog happens to offer."
+        ],
+        "what_we_build": [
+            "Three-phase outer-rotor BLDC motors (gimbal class)",
+            "Inner-rotor BLDC motors for pumps and high-speed applications",
+            "Custom solenoids and latching valves for fluid and power switching",
+            "Reaction wheel assemblies and control-moment gyros (CMG) for small sats",
+            "Flux-controlled electromagnets for test, hold and release",
+            "Driver boards matched to each motor (sensored or sensor-less FOC)"
+        ],
+        "why": [
+            "A satellite gimbal has to point to arc-second accuracy, survive launch vibration, and still work after 10 years in orbit. Catalog motors rarely clear all three.",
+            "The GL40-class motor we are prototyping fits a slot that currently depends on a single imported supplier. Local manufacture removes the single point of failure.",
+            "Solenoids and electromagnets are often the quiet single-point-of-failure in a mechanism. Designing them in-house means we can specify duty cycle, holding force and temperature derating that match the system."
+        ],
+        "specs": [
+            ("Topology", "BLDC outer / inner rotor"),
+            ("Torque", "0.01 – 50 N&middot;m"),
+            ("Speed", "up to 30 000 rpm"),
+            ("Winding", "Litz for high frequency"),
+            ("Driver", "sensored / sensor-less FOC"),
+            ("Qualification", "vibration, vacuum, thermal"),
+        ],
+        "markets": ["Gimbals &amp; actuators", "LEO reaction wheels", "Industrial pumps", "Precision valves"],
+    },
+    {
+        "slug": "cap-sofc-generators",
+        "title": "SOFC-based generators",
+        "subtitle": "Solid-oxide fuel cells for grid-independent industrial and data-center power.",
+        "meta_description": "SOFC-based generators from IDANICS, in partnership with Delta Electronics: solid-oxide fuel cell systems for industrial, data-center and remote power. ~60% electrical efficiency, combined heat and power.",
+        "illustration": ILL_SOFC,
+        "overview": [
+            "A solid-oxide fuel cell (SOFC) converts natural gas or biogas directly into electricity at the ceramic membrane, without a combustion cycle. The result is ~60% electrical efficiency — nearly double a gas turbine of the same size — plus high-grade heat that can be used for process steam or absorption cooling (CHP, combined heat and power).",
+            "Through our partnership with Delta Electronics (Taiwan) and our Chemo Aharon construction team, IDANICS delivers turnkey SOFC installations: siting, permitting, gas interface, SOFC stack, heat exchanger, and grid interconnection. For an AI data center or an industrial site that wants to be independent of the national grid, this is the cleanest way to get there without diesel."
+        ],
+        "what_we_build": [
+            "Full-turnkey SOFC installations, 50 kW – 10 MW class",
+            "Gas reformer and cleanup train (sulfur removal, pre-reforming)",
+            "SOFC stack integration with inverter and grid interconnect",
+            "Heat recovery for process steam, absorption cooling, or district heating",
+            "Microgrid controls for grid-parallel and islanded operation",
+            "Remote monitoring and preventive maintenance contracts"
+        ],
+        "why": [
+            "AI data centers are starting to size at 200 MW and above. The local grid often cannot deliver, and diesel is a non-starter on emissions. SOFC is the only mature technology that fills the gap.",
+            "At ~60% electrical efficiency, the fuel cost per kWh is roughly half of what a gas turbine would cost for the same output. The extra CapEx pays back inside 3 – 5 years.",
+            "Delta Electronics has shipped multi-megawatt SOFC installations in Taiwan and Japan. Bringing that into Israel and Europe is a direct extension of the existing ITPC partnership."
+        ],
+        "specs": [
+            ("Power range", "50 kW – 10 MW"),
+            ("Electrical efficiency", "~60%"),
+            ("Overall efficiency (CHP)", "up to 90%"),
+            ("Fuel", "natural gas, biogas, H&#8322;"),
+            ("Operating temp", "700 – 850 &deg;C"),
+            ("Modes", "grid-parallel + islanded"),
+        ],
+        "markets": ["AI data centers", "Industrial", "District energy", "Remote / off-grid"],
+    },
+]
+
+
+def render_cap_page(cap, prev_cap, next_cap, index, total):
+    # content sections
+    overview_html = "\n".join(f"      <p>{p}</p>" for p in cap["overview"])
+    what_items = "\n".join(f"        <li>{x}</li>" for x in cap["what_we_build"])
+    why_items = "\n".join(f"        <li>{x}</li>" for x in cap["why"])
+    specs_html = "\n".join(
+        f"          <dt>{k}</dt><dd>{v}</dd>" for k, v in cap["specs"]
+    )
+    markets_html = "\n".join(
+        f'      <span class="market-chip">{m}</span>' for m in cap["markets"]
+    )
+    title_plain = cap["title"].replace("&amp;", "&")
+
+    prev_block = (
+        f'''    <a href="{prev_cap["slug"]}.html">
+      <span class="cap-nav-dir">&larr; Previous discipline</span>
+      <span class="cap-nav-title">{prev_cap["title"]}</span>
+    </a>'''
+        if prev_cap else "<span></span>"
+    )
+    next_block = (
+        f'''    <a href="{next_cap["slug"]}.html" class="cap-nav-next">
+      <span class="cap-nav-dir">Next discipline &rarr;</span>
+      <span class="cap-nav-title">{next_cap["title"]}</span>
+    </a>'''
+        if next_cap else "<span></span>"
+    )
+
+    return f'''{head(title_plain, cap["meta_description"], cap["slug"] + ".html")}{NAV}
+<section class="cap-hero">
+  <div class="wrap">
+    <a href="index.html#spacecraft" class="cap-back">&larr; Back to the spacecraft</a>
+    <div class="cap-counter">Discipline {index:02d} of {total:02d}</div>
+    <h1 class="cap-title">{cap["title"]}</h1>
+    <p class="cap-lead">{cap["subtitle"]}</p>
+  </div>
+</section>
+
+<section class="cap-visual">
+  <div class="wrap">
+    {cap["illustration"]}
+  </div>
+</section>
+
+<section class="cap-content">
+  <div class="cap-grid">
+    <div class="cap-prose">
+      <h2>Overview</h2>
+{overview_html}
+      <h2>What we build</h2>
+      <ul>
+{what_items}
+      </ul>
+      <h2>Why it matters</h2>
+      <ul>
+{why_items}
+      </ul>
+    </div>
+    <aside class="cap-specs">
+      <h3>Specifications</h3>
+      <dl>
+{specs_html}
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="cap-markets">
+  <div class="wrap">
+    <h2>Markets served</h2>
+    <div class="markets-row">
+{markets_html}
+    </div>
+  </div>
+</section>
+
+<section class="cap-nav">
+  <div class="cap-nav-inner">
+{prev_block}
+{next_block}
+  </div>
+</section>
+
+{FOOTER}'''
+
+
+def main():
+    total = len(CAPS)
+    for i, cap in enumerate(CAPS):
+        prev_cap = CAPS[i - 1] if i > 0 else None
+        next_cap = CAPS[i + 1] if i < total - 1 else None
+        html = render_cap_page(cap, prev_cap, next_cap, i + 1, total)
+        path = os.path.join(HERE, cap["slug"] + ".html")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(html)
+        print(f"wrote {cap['slug']}.html ({len(html):,} bytes)")
+
+
+if __name__ == "__main__":
+    main()

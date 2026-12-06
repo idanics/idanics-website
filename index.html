@@ -589,7 +589,7 @@
   </div>
 </section>
 
-<section class="section-navy sat-map">
+<section class="section-navy sat-map" id="spacecraft">
   <div class="wrap">
     <div class="section-label light">Across one spacecraft</div>
     <h2 class="section-head">Ten disciplines. One platform. All built in‑house.</h2>
@@ -713,82 +713,90 @@
           <circle cx="-13" cy="-28" r="1" fill="#2AB0E6" opacity="0.7"/>
         </g>
 
-        <!-- ============ CALLOUTS ============ -->
-        <!-- stroke style for leaders -->
-        <g stroke="#2AB0E6" stroke-width="0.9" fill="none" opacity="0.7">
-          <!-- 1. Optical comms cables → OISL sphere -->
-          <path d="M 230 125 L 420 125 L 540 215"/>
-          <!-- 2. Ka/Ku + mmWave antennas → left horn -->
-          <path d="M 230 230 L 450 230 L 495 295"/>
-          <!-- 3. Custom solar panels → left solar panel -->
-          <path d="M 230 365 L 300 365"/>
-          <!-- 4. Flexible & rigid RF cables → body left mid -->
-          <path d="M 230 490 L 420 490 L 507 425"/>
-          <!-- 4b. Quantum PCBA capabilities → body lower (quantum tier) -->
-          <path d="M 230 605 L 410 605 L 510 445"/>
-          <!-- 5. Cooling & thermal systems → body top center -->
-          <path d="M 870 170 L 700 170 L 555 275"/>
-          <!-- 6. Backup power & batteries → body right -->
-          <path d="M 870 320 L 720 320 L 593 370"/>
-          <!-- 7. Phased array → bottom antenna -->
-          <path d="M 870 455 L 700 455 L 585 450"/>
-          <!-- 8. Custom motors & electromagnets → right thruster -->
-          <path d="M 870 560 L 700 560 L 587 460"/>
-          <!-- 9. SOFC-based generators → ground station -->
-          <path d="M 870 680 L 700 680 L 560 638"/>
-        </g>
+        <!-- ============ CLICKABLE CALLOUTS ============ -->
+        <g font-family="Inter, -apple-system, system-ui, sans-serif" class="callouts">
 
-        <!-- Marker dots at component ends -->
-        <g fill="#2AB0E6">
-          <circle cx="550" cy="218" r="3"/>
-          <circle cx="495" cy="295" r="3"/>
-          <circle cx="300" cy="365" r="3"/>
-          <circle cx="507" cy="425" r="3"/>
-          <circle cx="510" cy="445" r="3"/>
-          <circle cx="555" cy="275" r="3"/>
-          <circle cx="593" cy="370" r="3"/>
-          <circle cx="585" cy="450" r="3"/>
-          <circle cx="587" cy="460" r="3"/>
-          <circle cx="560" cy="638" r="3"/>
-        </g>
+          <!-- LEFT callouts -->
+          <a href="cap-optical-cables.html" class="sat-callout">
+            <rect x="10" y="100" width="222" height="42" fill="transparent"/>
+            <path d="M 230 125 L 420 125 L 540 215" stroke="#2AB0E6" stroke-width="0.9" fill="none" class="leader"/>
+            <circle cx="550" cy="218" r="3" fill="#2AB0E6" class="marker"/>
+            <text x="220" y="120" text-anchor="end" font-size="14" font-weight="600" fill="#E5E9F0" class="co-title">Optical communication cables</text>
+            <text x="220" y="134" text-anchor="end" font-size="11" fill="#95B0D0" font-weight="400">1550 nm · 800 Gbps OISL</text>
+          </a>
 
-        <!-- Label badges -->
-        <g font-family="Inter, -apple-system, system-ui, sans-serif">
-          <!-- LEFT labels (right-aligned, anchor right edge) -->
-          <g text-anchor="end" fill="#E5E9F0">
-            <text x="220" y="120" font-size="14" font-weight="600">Optical communication cables</text>
-            <text x="220" y="134" font-size="11" fill="#95B0D0" font-weight="400">1550 nm · 800 Gbps OISL</text>
+          <a href="cap-mmwave-antennas.html" class="sat-callout">
+            <rect x="10" y="205" width="222" height="42" fill="transparent"/>
+            <path d="M 230 230 L 450 230 L 495 295" stroke="#2AB0E6" stroke-width="0.9" fill="none" class="leader"/>
+            <circle cx="495" cy="295" r="3" fill="#2AB0E6" class="marker"/>
+            <text x="220" y="225" text-anchor="end" font-size="14" font-weight="600" fill="#E5E9F0" class="co-title">Ka / Ku &amp; mmWave antennas</text>
+            <text x="220" y="239" text-anchor="end" font-size="11" fill="#95B0D0" font-weight="400">In‑house RF design &amp; tuning</text>
+          </a>
 
-            <text x="220" y="225" font-size="14" font-weight="600">Ka / Ku &amp; mmWave antennas</text>
-            <text x="220" y="239" font-size="11" fill="#95B0D0" font-weight="400">In-house RF design &amp; tuning</text>
+          <a href="cap-solar-panels.html" class="sat-callout">
+            <rect x="10" y="340" width="222" height="42" fill="transparent"/>
+            <path d="M 230 365 L 300 365" stroke="#2AB0E6" stroke-width="0.9" fill="none" class="leader"/>
+            <circle cx="300" cy="365" r="3" fill="#2AB0E6" class="marker"/>
+            <text x="220" y="360" text-anchor="end" font-size="14" font-weight="600" fill="#E5E9F0" class="co-title">Custom solar panels</text>
+            <text x="220" y="374" text-anchor="end" font-size="11" fill="#95B0D0" font-weight="400">Sized and laid out per mission</text>
+          </a>
 
-            <text x="220" y="360" font-size="14" font-weight="600">Custom solar panels</text>
-            <text x="220" y="374" font-size="11" fill="#95B0D0" font-weight="400">Sized and laid out per mission</text>
+          <a href="cap-rf-cables.html" class="sat-callout">
+            <rect x="10" y="465" width="222" height="42" fill="transparent"/>
+            <path d="M 230 490 L 420 490 L 507 425" stroke="#2AB0E6" stroke-width="0.9" fill="none" class="leader"/>
+            <circle cx="507" cy="425" r="3" fill="#2AB0E6" class="marker"/>
+            <text x="220" y="485" text-anchor="end" font-size="14" font-weight="600" fill="#E5E9F0" class="co-title">Flexible &amp; rigid RF cables</text>
+            <text x="220" y="499" text-anchor="end" font-size="11" fill="#95B0D0" font-weight="400">Coax, waveguide, hybrids</text>
+          </a>
 
-            <text x="220" y="485" font-size="14" font-weight="600">Flexible &amp; rigid RF cables</text>
-            <text x="220" y="499" font-size="11" fill="#95B0D0" font-weight="400">Coax, waveguide, hybrids</text>
+          <a href="cap-quantum-pcba.html" class="sat-callout">
+            <rect x="10" y="580" width="222" height="42" fill="transparent"/>
+            <path d="M 230 605 L 410 605 L 510 445" stroke="#2AB0E6" stroke-width="0.9" fill="none" class="leader"/>
+            <circle cx="510" cy="445" r="3" fill="#2AB0E6" class="marker"/>
+            <text x="220" y="600" text-anchor="end" font-size="14" font-weight="600" fill="#E5E9F0" class="co-title">Quantum PCBA capabilities</text>
+            <text x="220" y="614" text-anchor="end" font-size="11" fill="#95B0D0" font-weight="400">High‑density boards for quantum payloads</text>
+          </a>
 
-            <text x="220" y="600" font-size="14" font-weight="600">Quantum PCBA capabilities</text>
-            <text x="220" y="614" font-size="11" fill="#95B0D0" font-weight="400">High‑density boards for quantum payloads</text>
-          </g>
+          <!-- RIGHT callouts -->
+          <a href="cap-cooling-thermal.html" class="sat-callout">
+            <rect x="870" y="145" width="320" height="42" fill="transparent"/>
+            <path d="M 870 170 L 700 170 L 555 275" stroke="#2AB0E6" stroke-width="0.9" fill="none" class="leader"/>
+            <circle cx="555" cy="275" r="3" fill="#2AB0E6" class="marker"/>
+            <text x="880" y="165" text-anchor="start" font-size="14" font-weight="600" fill="#E5E9F0" class="co-title">Cooling &amp; thermal systems</text>
+            <text x="880" y="179" text-anchor="start" font-size="11" fill="#95B0D0" font-weight="400">Liquid &amp; two‑phase loops</text>
+          </a>
 
-          <!-- RIGHT labels (left-aligned) -->
-          <g text-anchor="start" fill="#E5E9F0">
-            <text x="880" y="165" font-size="14" font-weight="600">Cooling &amp; thermal systems</text>
-            <text x="880" y="179" font-size="11" fill="#95B0D0" font-weight="400">Liquid &amp; two‑phase loops</text>
+          <a href="cap-backup-power.html" class="sat-callout">
+            <rect x="870" y="295" width="320" height="42" fill="transparent"/>
+            <path d="M 870 320 L 720 320 L 593 370" stroke="#2AB0E6" stroke-width="0.9" fill="none" class="leader"/>
+            <circle cx="593" cy="370" r="3" fill="#2AB0E6" class="marker"/>
+            <text x="880" y="315" text-anchor="start" font-size="14" font-weight="600" fill="#E5E9F0" class="co-title">Backup power &amp; batteries</text>
+            <text x="880" y="329" text-anchor="start" font-size="11" fill="#95B0D0" font-weight="400">Pack integration &amp; BMS</text>
+          </a>
 
-            <text x="880" y="315" font-size="14" font-weight="600">Backup power &amp; batteries</text>
-            <text x="880" y="329" font-size="11" fill="#95B0D0" font-weight="400">Pack integration &amp; BMS</text>
+          <a href="cap-phased-array.html" class="sat-callout">
+            <rect x="870" y="430" width="320" height="42" fill="transparent"/>
+            <path d="M 870 455 L 700 455 L 585 450" stroke="#2AB0E6" stroke-width="0.9" fill="none" class="leader"/>
+            <circle cx="585" cy="450" r="3" fill="#2AB0E6" class="marker"/>
+            <text x="880" y="450" text-anchor="start" font-size="14" font-weight="600" fill="#E5E9F0" class="co-title">Phased array</text>
+            <text x="880" y="464" text-anchor="start" font-size="11" fill="#95B0D0" font-weight="400">Beam‑steered downlink</text>
+          </a>
 
-            <text x="880" y="450" font-size="14" font-weight="600">Phased array</text>
-            <text x="880" y="464" font-size="11" fill="#95B0D0" font-weight="400">Beam‑steered downlink</text>
+          <a href="cap-motors.html" class="sat-callout">
+            <rect x="870" y="535" width="320" height="42" fill="transparent"/>
+            <path d="M 870 560 L 700 560 L 587 460" stroke="#2AB0E6" stroke-width="0.9" fill="none" class="leader"/>
+            <circle cx="587" cy="460" r="3" fill="#2AB0E6" class="marker"/>
+            <text x="880" y="555" text-anchor="start" font-size="14" font-weight="600" fill="#E5E9F0" class="co-title">Custom motors &amp; electromagnets</text>
+            <text x="880" y="569" text-anchor="start" font-size="11" fill="#95B0D0" font-weight="400">BLDC, gimbals, solenoids</text>
+          </a>
 
-            <text x="880" y="555" font-size="14" font-weight="600">Custom motors &amp; electromagnets</text>
-            <text x="880" y="569" font-size="11" fill="#95B0D0" font-weight="400">BLDC, gimbals, solenoids</text>
-
-            <text x="880" y="675" font-size="14" font-weight="600">SOFC‑based generators</text>
-            <text x="880" y="689" font-size="11" fill="#95B0D0" font-weight="400">Ground power, gas‑to‑electricity</text>
-          </g>
+          <a href="cap-sofc-generators.html" class="sat-callout">
+            <rect x="870" y="655" width="320" height="42" fill="transparent"/>
+            <path d="M 870 680 L 700 680 L 560 638" stroke="#2AB0E6" stroke-width="0.9" fill="none" class="leader"/>
+            <circle cx="560" cy="638" r="3" fill="#2AB0E6" class="marker"/>
+            <text x="880" y="675" text-anchor="start" font-size="14" font-weight="600" fill="#E5E9F0" class="co-title">SOFC‑based generators</text>
+            <text x="880" y="689" text-anchor="start" font-size="11" fill="#95B0D0" font-weight="400">Ground power, gas‑to‑electricity</text>
+          </a>
         </g>
       </svg>
     </div>

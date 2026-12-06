@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phased-array antennas &middot; IDANICS Capabilities</title>
+<meta name="description" content="Phased-array antennas by IDANICS: active beam-steered arrays for LEO downlink, SatCom gateway and counter-UAS radar. From antenna element design through full array integration.">
+<link rel="canonical" href="https://idanics.github.io/idanics-website/cap-phased-array.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/common.css">
+</head>
+<body>
+<nav class="topnav" aria-label="Primary navigation">
+  <div class="topnav-inner">
+    <div class="topnav-logo">
+      <a href="index.html" aria-label="IDANICS home">
+        <svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="navgrad" x1="0" y1="50" x2="42" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(0 4)">
+            <path d="M24.5 3 L5.6 42 Q6.5 41 8 40 Q12 36 17 33 Q23 30 30 27 Q35 25 40 23 Z" fill="#FFFFFF"/>
+            <path d="M47 50 L26 18 Q22 20 19 22 Q15 25 12 28 Q8 32 5 36 Q3 39 1 42 Q3 44 5 46 Q9 49 13 50 Z" fill="url(#navgrad)"/>
+          </g>
+          <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
+          <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
+        </svg>
+      </a>
+    </div>
+    <div class="topnav-links">
+      <a href="capabilities.html">Capabilities</a>
+      <a href="markets.html">Markets</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="cta-mini">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="cap-hero">
+  <div class="wrap">
+    <a href="index.html#spacecraft" class="cap-back">&larr; Back to the spacecraft</a>
+    <div class="cap-counter">Discipline 08 of 10</div>
+    <h1 class="cap-title">Phased-array antennas</h1>
+    <p class="cap-lead">Beam-steered downlink and multi-target tracking for satcom and radar.</p>
+  </div>
+</section>
+
+<section class="cap-visual">
+  <div class="wrap">
+    <svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <text x="490" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#95B0D0" letter-spacing="2">PHASED-ARRAY BEAM STEERING</text>
+  <!-- Array -->
+  <g transform="translate(490,320)">
+    <rect x="-220" y="-20" width="440" height="40" fill="#0A1222" stroke="#5C7BA5" stroke-width="0.8"/>
+    <g fill="#2AB0E6">
+      <circle cx="-200" cy="0" r="4"/><circle cx="-170" cy="0" r="4"/>
+      <circle cx="-140" cy="0" r="4"/><circle cx="-110" cy="0" r="4"/>
+      <circle cx="-80" cy="0" r="4"/><circle cx="-50" cy="0" r="4"/>
+      <circle cx="-20" cy="0" r="4"/><circle cx="10" cy="0" r="4"/>
+      <circle cx="40" cy="0" r="4"/><circle cx="70" cy="0" r="4"/>
+      <circle cx="100" cy="0" r="4"/><circle cx="130" cy="0" r="4"/>
+      <circle cx="160" cy="0" r="4"/><circle cx="190" cy="0" r="4"/>
+    </g>
+    <text x="0" y="40" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">14-element active phased array</text>
+  </g>
+  <!-- Beam 1 (steered left) -->
+  <g opacity="0.5">
+    <path d="M 250 300 L 80 100 L 360 100 Z" fill="#2AB0E6" opacity="0.15"/>
+    <line x1="250" y1="300" x2="220" y2="100" stroke="#2AB0E6" stroke-width="1"/>
+    <line x1="250" y1="300" x2="180" y2="100" stroke="#2AB0E6" stroke-width="0.6" stroke-dasharray="4 3"/>
+    <line x1="250" y1="300" x2="260" y2="100" stroke="#2AB0E6" stroke-width="0.6" stroke-dasharray="4 3"/>
+  </g>
+  <!-- Beam 2 (center) -->
+  <g>
+    <path d="M 490 300 L 390 90 L 590 90 Z" fill="#9EE6FF" opacity="0.2"/>
+    <line x1="490" y1="300" x2="490" y2="90" stroke="#9EE6FF" stroke-width="1.5"/>
+    <line x1="490" y1="300" x2="430" y2="90" stroke="#9EE6FF" stroke-width="0.6" stroke-dasharray="4 3"/>
+    <line x1="490" y1="300" x2="550" y2="90" stroke="#9EE6FF" stroke-width="0.6" stroke-dasharray="4 3"/>
+  </g>
+  <!-- Beam 3 (steered right) -->
+  <g opacity="0.5">
+    <path d="M 730 300 L 620 100 L 900 100 Z" fill="#2AB0E6" opacity="0.15"/>
+    <line x1="730" y1="300" x2="760" y2="100" stroke="#2AB0E6" stroke-width="1"/>
+    <line x1="730" y1="300" x2="700" y2="100" stroke="#2AB0E6" stroke-width="0.6" stroke-dasharray="4 3"/>
+    <line x1="730" y1="300" x2="820" y2="100" stroke="#2AB0E6" stroke-width="0.6" stroke-dasharray="4 3"/>
+  </g>
+  <!-- Target markers -->
+  <g fill="#FFE499">
+    <circle cx="220" cy="100" r="5"/><circle cx="490" cy="90" r="6"/><circle cx="760" cy="100" r="5"/>
+  </g>
+  <text x="220" y="80" text-anchor="middle" font-size="10" fill="#FFE499" font-family="Inter, sans-serif">Target A</text>
+  <text x="490" y="70" text-anchor="middle" font-size="10" fill="#FFE499" font-family="Inter, sans-serif">Target B</text>
+  <text x="760" y="80" text-anchor="middle" font-size="10" fill="#FFE499" font-family="Inter, sans-serif">Target C</text>
+</svg>
+  </div>
+</section>
+
+<section class="cap-content">
+  <div class="cap-grid">
+    <div class="cap-prose">
+      <h2>Overview</h2>
+      <p>A phased array is an antenna that points without moving. By adjusting the phase and amplitude of each element, the array forms a beam in any direction — and can split into several beams at once. For a LEO satellite tracking multiple ground users, or a counter-UAS radar watching a stadium, this is the only antenna architecture that scales.</p>
+      <p>IDANICS designs active phased arrays from the element outward: the radiating patch, the T/R module behind it, the beamforming network, the digital front end, and the calibration loop. Through our R&amp;D collaboration with TMYTEK we have access to a Ka-band / W-band mmWave front-end library that would otherwise take years to develop.</p>
+      <h2>What we build</h2>
+      <ul>
+        <li>Active phased arrays for LEO Ku / Ka downlink</li>
+        <li>Hybrid analog + digital beamforming architectures</li>
+        <li>Counter-UAS mmWave radar front-ends (with TMYTEK collaboration)</li>
+        <li>T/R module boards with controlled thermal management</li>
+        <li>Full calibration loop and self-test routines</li>
+        <li>Phased-array ground terminals (flat-panel user terminals)</li>
+      </ul>
+      <h2>Why it matters</h2>
+      <ul>
+        <li>Phased array is what makes modern LEO constellations economically viable — one array can track every visible satellite in the sky without a single moving part.</li>
+        <li>In radar it lets a single aperture serve search and track simultaneously, which used to require two separate antennas.</li>
+        <li>This is where the antenna world is going. Mechanical pointing is being phased out of new designs.</li>
+      </ul>
+    </div>
+    <aside class="cap-specs">
+      <h3>Specifications</h3>
+      <dl>
+          <dt>Frequency</dt><dd>Ku / Ka / W-band</dd>
+          <dt>Elements</dt><dd>16 to 1024</dd>
+          <dt>Beamforming</dt><dd>analog, digital, hybrid</dd>
+          <dt>Scan range</dt><dd>&plusmn; 60&deg; from boresight</dd>
+          <dt>EIRP</dt><dd>up to 65 dBW (array-level)</dd>
+          <dt>Beams</dt><dd>simultaneous multi-beam</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="cap-markets">
+  <div class="wrap">
+    <h2>Markets served</h2>
+    <div class="markets-row">
+      <span class="market-chip">LEO SatCom</span>
+      <span class="market-chip">Counter-UAS radar</span>
+      <span class="market-chip">Flat-panel user terminals</span>
+      <span class="market-chip">Defense</span>
+    </div>
+  </div>
+</section>
+
+<section class="cap-nav">
+  <div class="cap-nav-inner">
+    <a href="cap-backup-power.html">
+      <span class="cap-nav-dir">&larr; Previous discipline</span>
+      <span class="cap-nav-title">Backup power &amp; batteries</span>
+    </a>
+    <a href="cap-motors.html" class="cap-nav-next">
+      <span class="cap-nav-dir">Next discipline &rarr;</span>
+      <span class="cap-nav-title">Custom motors &amp; electromagnets</span>
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="foot-wrap">
+    <div class="foot-brand">
+      <svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg" aria-label="IDANICS" class="foot-logo">
+        <defs>
+          <linearGradient id="fgrad" x1="0" y1="50" x2="42" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(0 4)">
+          <path d="M24.5 3 L5.6 42 Q6.5 41 8 40 Q12 36 17 33 Q23 30 30 27 Q35 25 40 23 Z" fill="#FFFFFF"/>
+          <path d="M47 50 L26 18 Q22 20 19 22 Q15 25 12 28 Q8 32 5 36 Q3 39 1 42 Q3 44 5 46 Q9 49 13 50 Z" fill="url(#fgrad)"/>
+        </g>
+        <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
+        <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
+      </svg>
+      <p class="foot-tag">End-to-end engineering for the systems that connect tomorrow.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Contact</h5>
+      <p><a href="mailto:tal@idanics.com">tal@idanics.com</a></p>
+      <p><a href="tel:+972544419981">+972 54 441 9981</a> &middot; mobile</p>
+      <p><a href="tel:+97297737753">+972 9 773 7753</a> &middot; office</p>
+      <p>HaTaasia 25, Ra'anana, Israel</p>
+    </div>
+    <div class="foot-col">
+      <h5>Explore</h5>
+      <p><a href="capabilities.html">Capabilities</a></p>
+      <p><a href="markets.html">Markets</a></p>
+      <p><a href="about.html">About &amp; the ITPC model</a></p>
+      <p><a href="how-we-build-it.html">How we build it</a></p>
+      <p><a href="contact.html">Contact</a></p>
+    </div>
+    <div class="foot-col">
+      <h5>Standards</h5>
+      <p>ISO 9001</p>
+      <p>IPC/WHMA-A-620</p>
+      <p>MIL-DTL-38999</p>
+      <p>EN 45545-2</p>
+      <p>ITAR-aware</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>IDANICS Ltd. &middot; C.N. 514743319 &middot; &copy; 2026</span>
+    <span class="foot-standards">Facilities in Taiwan &middot; Europe &middot; Israel</span>
+  </div>
+</footer>
+</body>
+</html>
