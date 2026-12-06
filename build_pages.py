@@ -616,7 +616,7 @@ CONTACT_BODY = '''<section class="page-hero">
         <div style="display:grid;gap:2rem;margin-top:1.5rem">
           <div>
             <h3 style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 .4rem">Email</h3>
-            <p style="font-size:1.1rem;margin:0"><a href="mailto:tal@idanics.com" style="color:var(--blue-600);text-decoration:none">tal@idanics.com</a></p>
+            <p style="font-size:1.1rem;margin:0"><a href="mailto:lior@idanics.com" style="color:var(--blue-600);text-decoration:none">lior@idanics.com</a></p>
           </div>
           <div>
             <h3 style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 .4rem">Phone</h3>
@@ -645,20 +645,38 @@ CONTACT_BODY = '''<section class="page-hero">
         <div class="section-label">Send a message</div>
         <h2 class="section-head" style="font-size:1.8rem">Or use this form.</h2>
 
-        <form id="contact-form" style="margin-top:1.5rem;display:grid;gap:1.1rem" onsubmit="return handleContactSubmit(event)">
+        <!-- Success banner shown after Formsubmit redirects with ?sent=1 -->
+        <div id="contact-sent" style="display:none;margin-top:1.5rem;padding:1.4rem 1.6rem;background:#E8F4EC;border-left:3px solid #1B8A5A;color:#0F3D28;font-size:.98rem;line-height:1.55">
+          <strong style="display:block;margin-bottom:.35rem;font-size:1.05rem">Thank you &mdash; your message is on its way.</strong>
+          We reply to every inquiry within one business day. If it&rsquo;s urgent, email
+          <a href="mailto:lior@idanics.com" style="color:#0E6BB0">lior@idanics.com</a> directly.
+        </div>
+
+        <form id="contact-form" method="POST" action="https://formsubmit.co/tal@idanics.com"
+              style="margin-top:1.5rem;display:grid;gap:1.1rem">
+
+          <!-- Formsubmit.co configuration (hidden) -->
+          <input type="hidden" name="_subject" value="Website inquiry — IDANICS">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://idanics.github.io/idanics-website/contact.html?sent=1">
+          <input type="hidden" name="_autoresponse" value="Thank you for contacting IDANICS. We have received your message and will reply within one business day. — The IDANICS team">
+          <!-- Honeypot anti-spam (bots fill this, humans leave it empty) -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
           <label style="display:grid;gap:.35rem">
             <span style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)">Your name</span>
-            <input type="text" name="name" required
+            <input type="text" name="name" required autocomplete="name"
               style="padding:.75rem;border:1px solid var(--stroke-strong);border-radius:2px;font:inherit;background:var(--paper)">
           </label>
           <label style="display:grid;gap:.35rem">
             <span style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)">Company</span>
-            <input type="text" name="company"
+            <input type="text" name="company" autocomplete="organization"
               style="padding:.75rem;border:1px solid var(--stroke-strong);border-radius:2px;font:inherit;background:var(--paper)">
           </label>
           <label style="display:grid;gap:.35rem">
             <span style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)">Email</span>
-            <input type="email" name="email" required
+            <input type="email" name="email" required autocomplete="email"
               style="padding:.75rem;border:1px solid var(--stroke-strong);border-radius:2px;font:inherit;background:var(--paper)">
           </label>
           <label style="display:grid;gap:.35rem">
@@ -670,25 +688,24 @@ CONTACT_BODY = '''<section class="page-hero">
             Send message <span class="arrow">→</span>
           </button>
           <p style="font-size:.8rem;color:var(--ink-muted);margin:0;line-height:1.5">
-            This form will be connected to our mail system soon. For now, please email us directly at <a href="mailto:tal@idanics.com" style="color:var(--blue-600)">tal@idanics.com</a>.
+            We never share your details. Prefer email? Write to <a href="mailto:lior@idanics.com" style="color:var(--blue-600)">lior@idanics.com</a>.
           </p>
         </form>
 
         <script>
-          function handleContactSubmit(e){
-            e.preventDefault();
-            var f = e.target;
-            var name = encodeURIComponent(f.name.value);
-            var company = encodeURIComponent(f.company.value || "(not specified)");
-            var email = encodeURIComponent(f.email.value);
-            var msg = encodeURIComponent(f.message.value);
-            var body = "Name: " + decodeURIComponent(name)
-              + "%0D%0ACompany: " + decodeURIComponent(company)
-              + "%0D%0AEmail: " + decodeURIComponent(email)
-              + "%0D%0A%0D%0A" + decodeURIComponent(msg);
-            window.location.href = "mailto:tal@idanics.com?subject=Website inquiry from " + name + "&body=" + body;
-            return false;
-          }
+          // Show the success banner and hide the form when Formsubmit redirects back with ?sent=1.
+          (function(){
+            try {
+              var p = new URLSearchParams(window.location.search);
+              if (p.get("sent") === "1") {
+                var banner = document.getElementById("contact-sent");
+                var form = document.getElementById("contact-form");
+                if (banner) banner.style.display = "block";
+                if (form) form.style.display = "none";
+                if (banner) banner.scrollIntoView({behavior:"smooth", block:"center"});
+              }
+            } catch(e) {}
+          })();
         </script>
       </div>
 
@@ -721,7 +738,7 @@ pages = [
      ABOUT_BODY),
     ("contact.html", "contact",
      "Contact &middot; IDANICS",
-     "Contact IDANICS. tal@idanics.com, +972 54 441 9981, HaTaasia 25, Ra'anana, Israel.",
+     "Contact IDANICS. lior@idanics.com, +972 54 441 9981, HaTaasia 25, Ra'anana, Israel.",
      CONTACT_BODY),
 ]
 
