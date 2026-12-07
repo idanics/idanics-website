@@ -910,37 +910,46 @@ CAPS = [
     },
     {
         "slug": "cap-cooling-thermal",
-        "title": "Cooling &amp; thermal systems",
-        "subtitle": "Liquid and two-phase loops for AI racks, satellites and power electronics.",
-        "meta_description": "Thermal management by IDANICS: single-phase liquid loops, two-phase pumped systems, capillary loop heat pipes, cold plates. For AI data centers, LEO satellites and power electronics.",
+        "title": "Cooling &amp; thermal systems &mdash; CDU, cold plate, two-phase",
+        "subtitle": "Coolant Distribution Units, cold plates, liquid and two-phase loops for AI racks, satellites and power electronics.",
+        "meta_description": "Thermal management by IDANICS: Coolant Distribution Units (CDU) for AI racks, in-row and rear-door liquid cooling, single-phase and two-phase pumped loops, cold plates, capillary loop heat pipes. For AI data centers, LEO satellites and power electronics.",
         "illustration": ILL_COOLING,
         "overview": [
-            "Thermal is where every modern electronics program lives or dies. An AI GPU dissipates 700 W and climbs; a payload transmitter in orbit has to dump 150 W into vacuum with no air to help. The solution in both cases is a liquid loop &mdash; but the plumbing, the pump, the cold plate and the radiator are all different.",
-            "IDANICS delivers the full thermal stack, with qualified manufacturing partners in Taiwan and Europe: single-phase water-glycol loops for data centers, two-phase pumped loops for high heat flux, and capillary loop heat pipes for orbit. Each design starts from the heat map of the payload and works outward."
+            "Thermal is where every modern electronics program lives or dies. An NVIDIA H200 at the GPU dissipates 700 W; a Blackwell B200 dissipates over 1 kW; a GB200 NVL72 rack dissipates 120 kW continuous and the next generation will push past 200 kW. Air cooling has run out of runway &mdash; the fan power alone would collapse any reasonable PUE. From GB200 onward, liquid is not an option, it is the baseline.",
+            "The heart of a liquid-cooled AI hall is the <strong>CDU &mdash; Coolant Distribution Unit</strong>. It is the heat exchanger and pumping skid that isolates the facility water loop (FWS) from the technology cooling loop (TCS) that reaches the GPU cold plates. One CDU feeds tens of racks; a hyperscale hall uses hundreds. IDANICS delivers the full stack &mdash; CDUs, manifolds, cold plates, QD hoses and leak detection &mdash; with our qualified manufacturing partners in Taiwan and Europe."
         ],
         "what_we_build": [
-            "Cold plates with milled or additive-manufactured fin arrays",
+            "<strong>Coolant Distribution Units (CDU)</strong> &mdash; in-row (300&ndash;800 kW) and in-row-plus (1&ndash;2 MW) configurations, with brazed-plate heat exchanger, dual redundant pumps (N+1), reservoir, degasser, filtration, PLC controls, Modbus / BACnet / SNMP telemetry, and Class II leak detection",
+            "<strong>Rear-door heat exchangers (RDHx)</strong> &mdash; passive and active doors for up to 100 kW per rack, usable as a bridge during air-to-liquid transitions",
+            "<strong>In-row / sidecar CDU</strong> for row-level cooling in mixed air+liquid aisles",
+            "<strong>Cold plates</strong> with milled or additive-manufactured fin arrays, tuned to each chip's die shape and TDP",
+            "<strong>Manifolds, QD hoses and dripless couplings</strong> (CPC, Staubli-class) for hot-swap service without draining the loop",
+            "<strong>Facility-side piping, valves and dosing skids</strong> &mdash; closed secondary loop with corrosion inhibitor, biocide dosing, pH and conductivity monitoring",
             "Single-phase water-glycol loops with redundant pumps and leak detection",
             "Two-phase pumped loops for high-flux GPU and transmitter cooling",
             "Capillary loop heat pipes (LHPs) for spacecraft thermal control",
-            "Radiator panels with high-emissivity surface treatment for orbit",
-            "Rear-door and in-row liquid cooling (CDU, sidecar, rear-door) for AI data centers"
+            "Radiator panels with high-emissivity surface treatment for orbit"
         ],
         "why": [
-            "A 150 kW AI rack cannot be cooled with air. The arithmetic simply does not work: the fan power alone would blow the PUE.",
+            "A 120 kW GB200 rack &mdash; let alone a 200 kW next-gen rack &mdash; cannot be cooled with air. The arithmetic simply does not close: the fan power alone would blow the PUE past 1.6 before the GPU ever worked.",
+            "The CDU is the component that decides whether an AI hall scales. Oversized and the PUE suffers; undersized and the GPUs throttle under load. IDANICS sizes each CDU to the actual workload profile &mdash; training-heavy, inference-heavy, mixed &mdash; not to a generic kW/rack rule of thumb.",
             "On a satellite, every watt of payload heat has to leave through the radiator. If the loop isn't optimal, the payload throttles.",
             "Our manufacturing partnership gives IDANICS access to serial production of data-center-scale liquid-cooling hardware with proper warranty support in Israel and Europe &mdash; the full industrial chain, under one umbrella."
         ],
         "specs": [
+            ("CDU capacity", "300 kW &ndash; 2 MW per unit"),
+            ("Approach dT", "&le; 3 &deg;C at full load"),
+            ("Secondary loop temp (TCS)", "W32 / W40 / W45 (ASHRAE classes)"),
+            ("Pump redundancy", "N+1 magnetic-coupled"),
+            ("Working fluid", "water-glycol, PG25, dielectric for two-phase"),
+            ("Max heat flux (cold plate)", "&gt; 300 W/cm&sup2;"),
             ("Loop types", "single-phase, two-phase, LHP"),
-            ("Working fluid", "water-glycol, R-134a, ammonia"),
-            ("Max heat flux", "> 300 W/cm&sup2;"),
-            ("Pumps", "magnetic coupled, redundant"),
-            ("Monitoring", "leak, flow, delta-T"),
+            ("Monitoring", "leak (Class II), flow, delta-T, pH, conductivity"),
+            ("Telemetry", "Modbus TCP, BACnet/IP, SNMP, REST"),
             ("Scale", "100 W payload &rarr; 10 MW hall"),
         ],
-        "markets": ["AI data centers", "LEO satellites", "Power electronics", "HPC"],
-        "photos": ["cooling-01.jpg"],
+        "markets": ["AI data centers (NVIDIA GB200, Blackwell, Hopper)", "LEO satellites", "Power electronics", "HPC / research clusters"],
+        "photos": ["cooling-01.jpg", "cooling-02.jpg", "cooling-03.jpg", "cooling-04.jpg"],
     },
     {
         "slug": "cap-backup-power",

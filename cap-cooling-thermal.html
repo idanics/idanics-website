@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cooling & thermal systems · IDANICS Capabilities</title>
-<meta name="description" content="Thermal management by IDANICS: single-phase liquid loops, two-phase pumped systems, capillary loop heat pipes, cold plates. For AI data centers, LEO satellites and power electronics.">
+<title>Cooling & thermal systems &mdash; CDU, cold plate, two-phase · IDANICS Capabilities</title>
+<meta name="description" content="Thermal management by IDANICS: Coolant Distribution Units (CDU) for AI racks, in-row and rear-door liquid cooling, single-phase and two-phase pumped loops, cold plates, capillary loop heat pipes. For AI data centers, LEO satellites and power electronics.">
 <meta name="author" content="IDANICS Ltd.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://itpc.co.il/cap-cooling-thermal.html">
@@ -12,8 +12,8 @@
 <!-- Open Graph -->
 <meta property="og:site_name" content="IDANICS / ITPC">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Cooling & thermal systems — IDANICS">
-<meta property="og:description" content="Thermal management by IDANICS: single-phase liquid loops, two-phase pumped systems, capillary loop heat pipes, cold plates. For AI data centers, LEO satellites and power electronics.">
+<meta property="og:title" content="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — IDANICS">
+<meta property="og:description" content="Thermal management by IDANICS: Coolant Distribution Units (CDU) for AI racks, in-row and rear-door liquid cooling, single-phase and two-phase pumped loops, cold plates, capillary loop heat pipes. For AI data centers, LEO satellites and power electronics.">
 <meta property="og:url" content="https://itpc.co.il/cap-cooling-thermal.html">
 <meta property="og:image" content="https://itpc.co.il/assets/img/og-default.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cooling & thermal systems — IDANICS">
-<meta name="twitter:description" content="Thermal management by IDANICS: single-phase liquid loops, two-phase pumped systems, capillary loop heat pipes, cold plates. For AI data centers, LEO satellites and power electronics.">
+<meta name="twitter:title" content="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — IDANICS">
+<meta name="twitter:description" content="Thermal management by IDANICS: Coolant Distribution Units (CDU) for AI racks, in-row and rear-door liquid cooling, single-phase and two-phase pumped loops, cold plates, capillary loop heat pipes. For AI data centers, LEO satellites and power electronics.">
 <meta name="twitter:image" content="https://itpc.co.il/assets/img/og-default.jpg">
 
 <!-- Icons -->
@@ -75,8 +75,8 @@
   <div class="wrap">
     <a href="index.html#spacecraft" class="cap-back">&larr; Back to the spacecraft</a>
     <div class="cap-counter">Discipline 06 of 10</div>
-    <h1 class="cap-title">Cooling &amp; thermal systems</h1>
-    <p class="cap-lead">Liquid and two-phase loops for AI racks, satellites and power electronics.</p>
+    <h1 class="cap-title">Cooling &amp; thermal systems &mdash; CDU, cold plate, two-phase</h1>
+    <p class="cap-lead">Coolant Distribution Units, cold plates, liquid and two-phase loops for AI racks, satellites and power electronics.</p>
   </div>
 </section>
 
@@ -145,20 +145,25 @@
   <div class="cap-grid">
     <div class="cap-prose">
       <h2>Overview</h2>
-      <p>Thermal is where every modern electronics program lives or dies. An AI GPU dissipates 700 W and climbs; a payload transmitter in orbit has to dump 150 W into vacuum with no air to help. The solution in both cases is a liquid loop &mdash; but the plumbing, the pump, the cold plate and the radiator are all different.</p>
-      <p>IDANICS delivers the full thermal stack, with qualified manufacturing partners in Taiwan and Europe: single-phase water-glycol loops for data centers, two-phase pumped loops for high heat flux, and capillary loop heat pipes for orbit. Each design starts from the heat map of the payload and works outward.</p>
+      <p>Thermal is where every modern electronics program lives or dies. An NVIDIA H200 at the GPU dissipates 700 W; a Blackwell B200 dissipates over 1 kW; a GB200 NVL72 rack dissipates 120 kW continuous and the next generation will push past 200 kW. Air cooling has run out of runway &mdash; the fan power alone would collapse any reasonable PUE. From GB200 onward, liquid is not an option, it is the baseline.</p>
+      <p>The heart of a liquid-cooled AI hall is the <strong>CDU &mdash; Coolant Distribution Unit</strong>. It is the heat exchanger and pumping skid that isolates the facility water loop (FWS) from the technology cooling loop (TCS) that reaches the GPU cold plates. One CDU feeds tens of racks; a hyperscale hall uses hundreds. IDANICS delivers the full stack &mdash; CDUs, manifolds, cold plates, QD hoses and leak detection &mdash; with our qualified manufacturing partners in Taiwan and Europe.</p>
       <h2>What we build</h2>
       <ul>
-        <li>Cold plates with milled or additive-manufactured fin arrays</li>
+        <li><strong>Coolant Distribution Units (CDU)</strong> &mdash; in-row (300&ndash;800 kW) and in-row-plus (1&ndash;2 MW) configurations, with brazed-plate heat exchanger, dual redundant pumps (N+1), reservoir, degasser, filtration, PLC controls, Modbus / BACnet / SNMP telemetry, and Class II leak detection</li>
+        <li><strong>Rear-door heat exchangers (RDHx)</strong> &mdash; passive and active doors for up to 100 kW per rack, usable as a bridge during air-to-liquid transitions</li>
+        <li><strong>In-row / sidecar CDU</strong> for row-level cooling in mixed air+liquid aisles</li>
+        <li><strong>Cold plates</strong> with milled or additive-manufactured fin arrays, tuned to each chip's die shape and TDP</li>
+        <li><strong>Manifolds, QD hoses and dripless couplings</strong> (CPC, Staubli-class) for hot-swap service without draining the loop</li>
+        <li><strong>Facility-side piping, valves and dosing skids</strong> &mdash; closed secondary loop with corrosion inhibitor, biocide dosing, pH and conductivity monitoring</li>
         <li>Single-phase water-glycol loops with redundant pumps and leak detection</li>
         <li>Two-phase pumped loops for high-flux GPU and transmitter cooling</li>
         <li>Capillary loop heat pipes (LHPs) for spacecraft thermal control</li>
         <li>Radiator panels with high-emissivity surface treatment for orbit</li>
-        <li>Rear-door and in-row liquid cooling (CDU, sidecar, rear-door) for AI data centers</li>
       </ul>
       <h2>Why it matters</h2>
       <ul>
-        <li>A 150 kW AI rack cannot be cooled with air. The arithmetic simply does not work: the fan power alone would blow the PUE.</li>
+        <li>A 120 kW GB200 rack &mdash; let alone a 200 kW next-gen rack &mdash; cannot be cooled with air. The arithmetic simply does not close: the fan power alone would blow the PUE past 1.6 before the GPU ever worked.</li>
+        <li>The CDU is the component that decides whether an AI hall scales. Oversized and the PUE suffers; undersized and the GPUs throttle under load. IDANICS sizes each CDU to the actual workload profile &mdash; training-heavy, inference-heavy, mixed &mdash; not to a generic kW/rack rule of thumb.</li>
         <li>On a satellite, every watt of payload heat has to leave through the radiator. If the loop isn't optimal, the payload throttles.</li>
         <li>Our manufacturing partnership gives IDANICS access to serial production of data-center-scale liquid-cooling hardware with proper warranty support in Israel and Europe &mdash; the full industrial chain, under one umbrella.</li>
       </ul>
@@ -166,11 +171,15 @@
     <aside class="cap-specs">
       <h3>Specifications</h3>
       <dl>
+          <dt>CDU capacity</dt><dd>300 kW &ndash; 2 MW per unit</dd>
+          <dt>Approach dT</dt><dd>&le; 3 &deg;C at full load</dd>
+          <dt>Secondary loop temp (TCS)</dt><dd>W32 / W40 / W45 (ASHRAE classes)</dd>
+          <dt>Pump redundancy</dt><dd>N+1 magnetic-coupled</dd>
+          <dt>Working fluid</dt><dd>water-glycol, PG25, dielectric for two-phase</dd>
+          <dt>Max heat flux (cold plate)</dt><dd>&gt; 300 W/cm&sup2;</dd>
           <dt>Loop types</dt><dd>single-phase, two-phase, LHP</dd>
-          <dt>Working fluid</dt><dd>water-glycol, R-134a, ammonia</dd>
-          <dt>Max heat flux</dt><dd>> 300 W/cm&sup2;</dd>
-          <dt>Pumps</dt><dd>magnetic coupled, redundant</dd>
-          <dt>Monitoring</dt><dd>leak, flow, delta-T</dd>
+          <dt>Monitoring</dt><dd>leak (Class II), flow, delta-T, pH, conductivity</dd>
+          <dt>Telemetry</dt><dd>Modbus TCP, BACnet/IP, SNMP, REST</dd>
           <dt>Scale</dt><dd>100 W payload &rarr; 10 MW hall</dd>
       </dl>
     </aside>
@@ -181,8 +190,11 @@
 <section class="cap-gallery">
   <div class="wrap">
     <div class="cap-gallery-label">From our production</div>
-    <div class="cap-gallery-grid cols-1">
-      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/cooling-01.jpg" alt="Cooling & thermal systems — production reference"></figure>
+    <div class="cap-gallery-grid cols-4">
+      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/cooling-01.jpg" alt="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — production reference"></figure>
+      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/cooling-02.jpg" alt="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — production reference"></figure>
+      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/cooling-03.jpg" alt="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — production reference"></figure>
+      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/cooling-04.jpg" alt="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — production reference"></figure>
     </div>
     <p class="cap-gallery-caption">Stylized reference photography from our shop floor and partner facilities. Product specifics and serial numbers removed.</p>
   </div>
@@ -192,10 +204,10 @@
   <div class="wrap">
     <h2>Markets served</h2>
     <div class="markets-row">
-      <span class="market-chip">AI data centers</span>
+      <span class="market-chip">AI data centers (NVIDIA GB200, Blackwell, Hopper)</span>
       <span class="market-chip">LEO satellites</span>
       <span class="market-chip">Power electronics</span>
-      <span class="market-chip">HPC</span>
+      <span class="market-chip">HPC / research clusters</span>
     </div>
   </div>
 </section>
