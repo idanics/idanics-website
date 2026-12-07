@@ -27,25 +27,8 @@ def build_nav(current_slug=None):
   <div class="topnav-inner">
     <div class="topnav-logo">
       <a href="index.html" aria-label="IDANICS home">
-        <svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg" height="44" width="235" style="display:block;height:44px;width:auto">
-          <defs>
-            <linearGradient id="navgrad" x1="0" y1="50" x2="42" y2="22" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
-            </linearGradient>
-          </defs>
-          <g transform="translate(0 4)">
-            <!-- Gömböc back (white, smaller) — mono-monostatic profile, apex shifted toward ridge -->
-            <path d="M 17 44 C 8 43, 3 38, 3 30 C 3 20, 10 10, 20 8 C 29 6, 35 9, 36 16 C 37 22, 34 28, 29 33 C 25 37, 21 41, 17 44 Z" fill="#FFFFFF" opacity="0.92"/>
-            <!-- Gömböc front (gradient, larger) — stable bottom, asymmetric ridge at upper-right -->
-            <path d="M 29 54 C 16 53, 7 46, 6 34 C 5 20, 15 8, 30 6 C 44 4, 52 10, 53 20 C 54 30, 47 38, 40 43 C 35 47, 32 51, 29 54 Z" fill="url(#navgrad)"/>
-            <!-- 3D highlight tracing the ridge -->
-            <path d="M 30 6 C 44 4, 52 10, 53 20 C 53 24, 51 27, 48 29 C 44 20, 37 12, 30 6 Z" fill="#FFFFFF" opacity="0.2"/>
-            <!-- subtle stable-point marker (the equilibrium contact) -->
-            <circle cx="29" cy="54" r="1.4" fill="#FFFFFF" opacity="0.65"/>
-          </g>
-          <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
-          <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
-        </svg>
+        <img src="assets/img/logo-main-white.svg" alt="IDANics Ltd">
+        <span class="brand-tag">ISRAEL TAIWAN<br>PRODUCTION CENTER</span>
       </a>
     </div>
     <div class="topnav-links">
@@ -68,25 +51,7 @@ def build_nav(current_slug=None):
 FOOTER = '''<footer class="footer">
   <div class="foot-wrap">
     <div class="foot-brand">
-      <svg viewBox="0 0 320 60" xmlns="http://www.w3.org/2000/svg" aria-label="IDANICS" class="foot-logo">
-        <defs>
-          <linearGradient id="fgrad" x1="0" y1="50" x2="42" y2="22" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#0E6BB0"/><stop offset="1" stop-color="#2AB0E6"/>
-          </linearGradient>
-        </defs>
-        <g transform="translate(0 4)">
-          <!-- Gömböc back (white, smaller) -->
-          <path d="M 17 44 C 8 43, 3 38, 3 30 C 3 20, 10 10, 20 8 C 29 6, 35 9, 36 16 C 37 22, 34 28, 29 33 C 25 37, 21 41, 17 44 Z" fill="#FFFFFF" opacity="0.92"/>
-          <!-- Gömböc front (gradient) -->
-          <path d="M 29 54 C 16 53, 7 46, 6 34 C 5 20, 15 8, 30 6 C 44 4, 52 10, 53 20 C 54 30, 47 38, 40 43 C 35 47, 32 51, 29 54 Z" fill="url(#fgrad)"/>
-          <!-- 3D highlight -->
-          <path d="M 30 6 C 44 4, 52 10, 53 20 C 53 24, 51 27, 48 29 C 44 20, 37 12, 30 6 Z" fill="#FFFFFF" opacity="0.2"/>
-          <!-- stable-point marker -->
-          <circle cx="29" cy="54" r="1.4" fill="#FFFFFF" opacity="0.65"/>
-        </g>
-        <text x="62" y="36" font-family="Space Grotesk, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">IDANICS</text>
-        <text x="62" y="52" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#9FC3E6" letter-spacing="2.5">ISRAEL TAIWAN PRODUCTION CENTER</text>
-      </svg>
+      <img src="assets/img/logo-main-white.svg" alt="IDANics Ltd" class="foot-logo">
       <p class="foot-tag">End-to-end engineering for the systems that connect tomorrow.</p>
     </div>
     <div class="foot-col">
