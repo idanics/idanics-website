@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://idanics.github.io/idanics-website/sitemap.xml
+Sitemap: https://itpc.co.il/sitemap.xml

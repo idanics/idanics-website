@@ -9,7 +9,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-SITE_URL = "https://idanics.github.io/idanics-website"
+SITE_URL = "https://itpc.co.il"
 OG_IMAGE = f"{SITE_URL}/assets/img/og-default.jpg"
 
 
@@ -734,7 +734,7 @@ CONTACT_BODY = '''<section class="page-hero">
           <input type="hidden" name="_subject" value="Website inquiry — IDANICS">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://idanics.github.io/idanics-website/contact.html?sent=1">
+          <input type="hidden" name="_next" value="https://itpc.co.il/contact.html?sent=1">
           <input type="hidden" name="_autoresponse" value="Thank you for contacting IDANICS. We have received your message and will reply within one business day. — The IDANICS team">
           <!-- Honeypot anti-spam (bots fill this, humans leave it empty) -->
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">

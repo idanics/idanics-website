@@ -90,7 +90,7 @@ FOOTER = '''<footer class="footer">
 '''
 
 
-SITE_URL = "https://idanics.github.io/idanics-website"
+SITE_URL = "https://itpc.co.il"
 OG_IMAGE = f"{SITE_URL}/assets/img/og-default.jpg"
 
 

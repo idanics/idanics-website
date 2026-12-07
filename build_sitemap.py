@@ -3,7 +3,7 @@
 import os, datetime, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE_URL = "https://idanics.github.io/idanics-website"
+SITE_URL = "https://itpc.co.il"
 TODAY = datetime.date.today().isoformat()
 
 # Priority mapping - homepage highest, then top-level, then cap-* details
