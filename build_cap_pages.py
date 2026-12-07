@@ -882,7 +882,7 @@ CAPS = [
         "illustration": ILL_PCBA,
         "overview": [
             "A quantum computer is, physically, a stack of PCBAs. The qubits themselves live on a chip, but every control line, every readout resonator, every bias and clock has to reach them through a board. That board carries extreme constraints: controlled impedance well under 1% tolerance, microwave routing clean enough for single-photon work, and often cryogenic-compatible solders because the lower stages hit millikelvin territory.",
-            "IDANICS works with PRIME (our Chinese PCB partner) to deliver quantum-era payload boards — the high-density interconnect (HDI) stacks that sit above the dilution refrigerator, between it and the room-temperature electronics, and inside quantum-link transceivers in orbit."
+            "IDANICS delivers quantum-era payload boards through our qualified PCB manufacturing partner &mdash; the high-density interconnect (HDI) stacks that sit above the dilution refrigerator, between it and the room-temperature electronics, and inside quantum-link transceivers in orbit."
         ],
         "what_we_build": [
             "24-layer HDI PCBAs with microvia / blind-via stackups",
@@ -895,7 +895,7 @@ CAPS = [
         "why": [
             "Quantum is no longer a research curiosity — Israel, Taiwan and the United States all have quantum roadmaps backed by real funding. The physical hardware those roadmaps need has to come from somewhere.",
             "A board designed for quantum work tends to also be a great board for mmWave radar and high-end AI accelerators. The same tolerances apply.",
-            "PRIME's shift toward quantum-era PCBA is why we chose to work with them — their line is one of the few in Asia already set up for this kind of density."
+            "Our PCB manufacturing partner's shift toward quantum-era PCBA is why we chose to work with them &mdash; their line is one of the few in Asia already set up for this kind of density."
         ],
         "specs": [
             ("Layer count", "up to 24"),
@@ -915,8 +915,8 @@ CAPS = [
         "meta_description": "Thermal management by IDANICS: single-phase liquid loops, two-phase pumped systems, capillary loop heat pipes, cold plates. For AI data centers, LEO satellites and power electronics.",
         "illustration": ILL_COOLING,
         "overview": [
-            "Thermal is where every modern electronics program lives or dies. An AI GPU dissipates 700 W and climbs; a payload transmitter in orbit has to dump 150 W into vacuum with no air to help. The solution in both cases is a liquid loop — but the plumbing, the pump, the cold plate and the radiator are all different.",
-            "Through our partnership with KENTEC / KENMEC, IDANICS delivers the full thermal stack: single-phase water-glycol loops for data centers, two-phase pumped loops for high heat flux, and capillary loop heat pipes for orbit. Each design starts from the heat map of the payload and works outward."
+            "Thermal is where every modern electronics program lives or dies. An AI GPU dissipates 700 W and climbs; a payload transmitter in orbit has to dump 150 W into vacuum with no air to help. The solution in both cases is a liquid loop &mdash; but the plumbing, the pump, the cold plate and the radiator are all different.",
+            "IDANICS delivers the full thermal stack, with qualified manufacturing partners in Taiwan and Europe: single-phase water-glycol loops for data centers, two-phase pumped loops for high heat flux, and capillary loop heat pipes for orbit. Each design starts from the heat map of the payload and works outward."
         ],
         "what_we_build": [
             "Cold plates with milled or additive-manufactured fin arrays",
@@ -924,12 +924,12 @@ CAPS = [
             "Two-phase pumped loops for high-flux GPU and transmitter cooling",
             "Capillary loop heat pipes (LHPs) for spacecraft thermal control",
             "Radiator panels with high-emissivity surface treatment for orbit",
-            "Rear-door and in-row liquid cooling for AI data centers (via KENTEC)"
+            "Rear-door and in-row liquid cooling (CDU, sidecar, rear-door) for AI data centers"
         ],
         "why": [
             "A 150 kW AI rack cannot be cooled with air. The arithmetic simply does not work: the fan power alone would blow the PUE.",
             "On a satellite, every watt of payload heat has to leave through the radiator. If the loop isn't optimal, the payload throttles.",
-            "KENTEC / KENMEC is one of the three vendors globally who can deliver liquid-cooling at data-center scale with proper warranty support in Israel and Europe."
+            "Our manufacturing partnership gives IDANICS access to serial production of data-center-scale liquid-cooling hardware with proper warranty support in Israel and Europe &mdash; the full industrial chain, under one umbrella."
         ],
         "specs": [
             ("Loop types", "single-phase, two-phase, LHP"),
@@ -1053,11 +1053,11 @@ CAPS = [
         "slug": "cap-sofc-generators",
         "title": "SOFC-based generators",
         "subtitle": "Solid-oxide fuel cells for grid-independent industrial and data-center power.",
-        "meta_description": "SOFC-based generators from IDANICS, in partnership with Delta Electronics: solid-oxide fuel cell systems for industrial, data-center and remote power. ~60% electrical efficiency, combined heat and power.",
+        "meta_description": "SOFC-based generators from IDANICS: solid-oxide fuel cell systems for industrial, data-center and remote power. ~60% electrical efficiency, combined heat and power.",
         "illustration": ILL_SOFC,
         "overview": [
-            "A solid-oxide fuel cell (SOFC) converts natural gas or biogas directly into electricity at the ceramic membrane, without a combustion cycle. The result is ~60% electrical efficiency — nearly double a gas turbine of the same size — plus high-grade heat that can be used for process steam or absorption cooling (CHP, combined heat and power).",
-            "Through our partnership with Delta Electronics (Taiwan) and our Chemo Aharon construction team, IDANICS delivers turnkey SOFC installations: siting, permitting, gas interface, SOFC stack, heat exchanger, and grid interconnection. For an AI data center or an industrial site that wants to be independent of the national grid, this is the cleanest way to get there without diesel."
+            "A solid-oxide fuel cell (SOFC) converts natural gas or biogas directly into electricity at the ceramic membrane, without a combustion cycle. The result is ~60% electrical efficiency &mdash; nearly double a gas turbine of the same size &mdash; plus high-grade heat that can be used for process steam or absorption cooling (CHP, combined heat and power).",
+            "IDANICS delivers turnkey SOFC installations with a qualified Taiwanese manufacturing partner and an Israeli construction partner: siting, permitting, gas interface, SOFC stack, heat exchanger, and grid interconnection. For an AI data center or an industrial site that wants to be independent of the national grid, this is the cleanest way to get there without diesel."
         ],
         "what_we_build": [
             "Full-turnkey SOFC installations, 50 kW – 10 MW class",
@@ -1070,7 +1070,7 @@ CAPS = [
         "why": [
             "AI data centers are starting to size at 200 MW and above. The local grid often cannot deliver, and diesel is a non-starter on emissions. SOFC is the only mature technology that fills the gap.",
             "At ~60% electrical efficiency, the fuel cost per kWh is roughly half of what a gas turbine would cost for the same output. The extra CapEx pays back inside 3 – 5 years.",
-            "Delta Electronics has shipped multi-megawatt SOFC installations in Taiwan and Japan. Bringing that into Israel and Europe is a direct extension of the existing ITPC partnership."
+            "Our manufacturing partner has shipped multi-megawatt SOFC installations in Taiwan and Japan. Bringing that capability into Israel and Europe is a direct extension of the ITPC value chain."
         ],
         "specs": [
             ("Power range", "50 kW – 10 MW"),

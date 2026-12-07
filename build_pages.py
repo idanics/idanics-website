@@ -425,7 +425,7 @@ CAPABILITIES_BODY = '''<section class="page-hero">
           <circle cx="20" cy="9" r="1.2" fill="currentColor"/>
         </svg>
         <h3>SOFC-based generators</h3>
-        <p>Solid-oxide fuel cell systems for industrial, data-center and remote power. Gas-to-electricity with cogeneration; ~60% electrical efficiency. Partnership with Delta Electronics (Taiwan).</p>
+        <p>Solid-oxide fuel cell systems for industrial, data-center and remote power. Gas-to-electricity with cogeneration; ~60% electrical efficiency. Delivered with our qualified Taiwanese manufacturing partner.</p>
         <span class="tile-foot">Ground power &middot; cogen</span>
       </a>
 
@@ -648,13 +648,15 @@ ABOUT_BODY = '''<section class="page-hero">
         <p style="font-size:.95rem;line-height:1.6;color:var(--ink-muted);margin:0">
           IDANICS Ltd. (<span lang="he">עידניקס בע״מ</span>)<br>
           Company number: 514743319<br>
-          HaTaasia 25, Ra'anana, Israel
+          HaTaasia 25, Ra'anana 4365413, Israel<br>
+          P.O. Box 2554
         </p>
       </div>
       <div>
         <h3 style="font-family:var(--font-display);font-weight:500;font-size:1.2rem;letter-spacing:-0.01em;margin:0 0 .75rem">Leadership</h3>
         <p style="font-size:.95rem;line-height:1.6;color:var(--ink-muted);margin:0">
           Tal Haliva &mdash; CEO<br>
+          Lior Asherian &mdash; VP Operations<br>
           Background: electronics manufacturing, Israeli-Taiwanese industrial partnerships, program management for defense and telecom primes.
         </p>
       </div>
