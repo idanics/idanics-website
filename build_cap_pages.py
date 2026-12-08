@@ -884,36 +884,41 @@ CAPS = [
     },
     {
         "slug": "cap-mmwave-antennas",
-        "title": "Ka / Ku &amp; mmWave antennas",
-        "subtitle": "In-house RF antenna design from 2 GHz through 110 GHz.",
-        "meta_description": "Antennas by IDANICS: horn, patch array, offset reflector designs for Ka, Ku and mmWave satcom, radar and backhaul. In-house RF design, simulation and tuning.",
+        "title": "Ka / Ku &amp; mmWave antennas, filters and BUC enclosures",
+        "subtitle": "In-house RF antenna, filter and front-end design from 2 GHz through 110 GHz.",
+        "meta_description": "Antennas, cavity filters and BUC/LNB enclosures by IDANICS: horn, patch array and offset reflector designs for Ka, Ku and mmWave satcom, radar and backhaul; precision-milled housings and cavity filters. In-house RF design, simulation and tuning.",
         "illustration": ILL_MMWAVE,
         "overview": [
             "Our antenna team covers the whole stack from concept to flight: substrate choice, radiating element design, EM simulation (HFSS / CST), near-field measurement and chamber-level characterization. We run internal R&amp;D on antenna arrays for SatCom ground segment, counter-UAS radar, and mobile backhaul.",
-            "On the ground side we design patch arrays and horn feeds for SatCom VSATs and gateway earth stations. On the orbital side we deliver reflector and phased-array assemblies qualified to vibration, radiation and thermal cycling."
+            "On the ground side we design patch arrays, horn feeds and Ka/Ku Block-Up-Converter (BUC) / LNB enclosures for SatCom VSATs and gateway earth stations. On the orbital side we deliver reflector and phased-array assemblies qualified to vibration, radiation and thermal cycling. All of it is paired with the matching mechanical work — CNC-milled cavity filters, diecast housings and IP-rated outdoor enclosures with integrated heat sinks."
         ],
         "what_we_build": [
             "Ka-band and Ku-band horn antennas with precision-milled flare profiles",
             "Patch array panels, 4&times;4 to 16&times;16 elements, mmWave through W-band",
             "Offset parabolic reflectors and feed assemblies for Ku and Ka SatCom",
+            "Cavity filters, diplexers and combline filters &mdash; CNC-milled aluminium, in-house tuning",
+            "Ka / Ku BUC and LNB outdoor housings with integrated heat sinks and IP-rated gaskets",
             "Counter-UAS radar front-ends (in R&amp;D collaboration with TMYTEK)",
             "mmWave mobile backhaul and 5G small-cell antennas"
         ],
         "why": [
             "Antenna performance is set at design, not integration. The customers who get this right have an RF team from day one — and most don't.",
-            "ITPC lets a program consume our RF team instead of hiring one. The deliverable is a measured, simulated-matching antenna with a dataset the systems integrator can hand to their regulator.",
-            "mmWave and phased-array are where space meets 5G. Both demand the same RF discipline."
+            "A good antenna without the matching filter and housing is a prototype, not a product. We ship the full mechanical stack &mdash; cavity filter, BUC housing, feed, radome &mdash; as one qualified assembly.",
+            "ITPC lets a program consume our RF team instead of hiring one. The deliverable is a measured, simulated-matching antenna with a dataset the systems integrator can hand to their regulator."
         ],
         "specs": [
             ("Frequency", "2 – 110 GHz"),
             ("Polarization", "LP / RHCP / LHCP / dual"),
             ("Gain", "15 – 45 dBi"),
             ("Topologies", "horn, patch, reflector, PAA"),
+            ("Filters", "cavity, combline, diplexer"),
+            ("Enclosures", "CNC Al, IP67 / IP68"),
             ("Simulation", "HFSS / CST"),
             ("Measurement", "near-field + chamber"),
         ],
         "markets": ["SatCom ground", "LEO payloads", "Counter-UAS", "5G / mobile backhaul"],
-        "photos": ["mmwave-01.jpg", "mmwave-02.jpg", "mmwave-03.jpg"],
+        "photos": ["mmwave-04.jpg", "mmwave-01.jpg", "mmwave-05.jpg", "mmwave-02.jpg",
+                   "mmwave-06.jpg", "mmwave-07.jpg", "mmwave-08.jpg", "mmwave-03.jpg"],
     },
     {
         "slug": "cap-solar-panels",
