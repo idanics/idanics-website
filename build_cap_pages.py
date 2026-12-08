@@ -913,7 +913,7 @@ CAPS = [
             ("Measurement", "near-field + chamber"),
         ],
         "markets": ["SatCom ground", "LEO payloads", "Counter-UAS", "5G / mobile backhaul"],
-        "photos": ["mmwave-04.jpg", "mmwave-01.jpg", "mmwave-02.jpg", "mmwave-03.jpg"],
+        "photos": ["mmwave-01.jpg", "mmwave-02.jpg", "mmwave-03.jpg"],
     },
     {
         "slug": "cap-solar-panels",
@@ -979,7 +979,7 @@ CAPS = [
             ("First article", "full doc package"),
         ],
         "markets": ["Defense radar", "SatCom", "Rail (EN 45545-2)", "5G / backhaul"],
-        "photos": ["rfcables-01.jpg", "rfcables-02.jpg", "rfcables-03.jpg"],
+        "photos": ["rfcables-01.jpg", "rfcables-02.jpg", "rfcables-03.jpg", "rfcables-04.jpg"],
     },
     {
         "slug": "cap-quantum-pcba",
