@@ -979,7 +979,7 @@ CAPS = [
             ("First article", "full doc package"),
         ],
         "markets": ["Defense radar", "SatCom", "Rail (EN 45545-2)", "5G / backhaul"],
-        "photos": ["rfcables-01.jpg", "rfcables-02.jpg"],
+        "photos": ["rfcables-01.jpg", "rfcables-02.jpg", "rfcables-03.jpg"],
     },
     {
         "slug": "cap-quantum-pcba",
