@@ -105,6 +105,7 @@ def topnav(active, cap_slug=None):
         pill("cap-solar-panels", "Solar"),
         pill("cap-rf-cables", "RF cables"),
         pill("cap-quantum-pcba", "Quantum PCBA"),
+        pill("cap-quantum-rf", "Quantum RF"),
         pill("cap-cooling-thermal", "Cooling"),
         pill("cap-backup-power", "Backup power"),
         pill("cap-phased-array", "Phased array"),
@@ -370,6 +371,22 @@ CAPABILITIES_BODY = '''<section class="page-hero">
         <h3>Quantum PCBA capabilities</h3>
         <p>High-density boards for quantum-era payloads &mdash; cryo-compatible stack-ups, controlled impedance to 110 GHz, mixed-signal with on-board analog front-ends. Prototype through qualified serial production.</p>
         <span class="tile-foot">Cryo &middot; mixed-signal</span>
+      </a>
+
+      <a class="tile tile-link" href="cap-quantum-rf.html">
+        <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="20" cy="20" r="14"/>
+          <circle cx="20" cy="20" r="3" fill="currentColor" stroke="none"/>
+          <line x1="20" y1="2" x2="20" y2="8"/>
+          <line x1="20" y1="32" x2="20" y2="38"/>
+          <line x1="2" y1="20" x2="8" y2="20"/>
+          <line x1="32" y1="20" x2="38" y2="20"/>
+          <path d="M8 8 L14 14"/><path d="M32 8 L26 14"/>
+          <path d="M8 32 L14 26"/><path d="M32 32 L26 26"/>
+        </svg>
+        <h3>Quantum &amp; cryo RF components</h3>
+        <p>RF/microwave connectors and components, including cryogenic and non-magnetic variants for quantum computing and MRI. SMA, MMCX, MCX, SMB, SMP, SMPM, SMPS, VITA67, BMA, BMMA, K. Permeability measured to ASTM A342 / EN 60404-15.</p>
+        <span class="tile-foot">Non-magnetic &middot; cryogenic</span>
       </a>
 
       <a class="tile tile-link" href="cap-cooling-thermal.html">

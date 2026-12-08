@@ -17,6 +17,7 @@ def build_nav(current_slug=None):
         pill("cap-solar-panels", "Solar"),
         pill("cap-rf-cables", "RF cables"),
         pill("cap-quantum-pcba", "Quantum PCBA"),
+        pill("cap-quantum-rf", "Quantum RF"),
         pill("cap-cooling-thermal", "Cooling"),
         pill("cap-backup-power", "Backup power"),
         pill("cap-phased-array", "Phased array"),
@@ -733,6 +734,112 @@ ILL_SOFC = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
 </svg>'''
 
 
+ILL_QUANTUM_RF = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <text x="490" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#95B0D0" letter-spacing="2">DILUTION REFRIGERATOR &#183; NON-MAGNETIC RF CHAIN</text>
+  <!-- Four temperature plates, top to bottom -->
+  <g font-family="JetBrains Mono, monospace" font-size="10" fill="#9EE6FF">
+    <!-- 300 K -->
+    <line x1="140" y1="80" x2="840" y2="80" stroke="#5C7BA5" stroke-width="1"/>
+    <text x="862" y="84">300 K</text>
+    <text x="118" y="84" text-anchor="end" fill="#95B0D0">ROOM</text>
+    <!-- 50 K -->
+    <line x1="200" y1="150" x2="780" y2="150" stroke="#5C7BA5" stroke-width="1"/>
+    <text x="802" y="154">50 K</text>
+    <!-- 4 K -->
+    <line x1="240" y1="220" x2="740" y2="220" stroke="#5C7BA5" stroke-width="1"/>
+    <text x="762" y="224">4 K</text>
+    <!-- Still (~0.8 K) -->
+    <line x1="280" y1="285" x2="700" y2="285" stroke="#5C7BA5" stroke-width="1"/>
+    <text x="722" y="289">0.8 K</text>
+    <!-- Mixing chamber (10 mK) -->
+    <line x1="320" y1="350" x2="660" y2="350" stroke="#9EE6FF" stroke-width="1.4"/>
+    <text x="682" y="354" fill="#FFE499">10 mK</text>
+    <text x="298" y="354" text-anchor="end" fill="#FFE499">QUBIT</text>
+  </g>
+
+  <!-- Vacuum can outline -->
+  <path d="M 140 80 L 200 150 L 240 220 L 280 285 L 320 350 L 660 350 L 700 285 L 740 220 L 780 150 L 840 80"
+        fill="none" stroke="#2AB0E6" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.6"/>
+
+  <!-- Input RF chain (left) -->
+  <g>
+    <!-- Connector at 300K -->
+    <g transform="translate(300,80)">
+      <circle r="8" fill="#17304F" stroke="#C98F2F" stroke-width="1.2"/>
+      <circle r="3" fill="#C98F2F"/>
+      <text x="-14" y="-12" text-anchor="end" font-family="Inter, sans-serif" font-size="9" fill="#95B0D0">SMA (non-mag)</text>
+    </g>
+    <!-- Semi-rigid coax going down, with attenuators -->
+    <line x1="300" y1="88" x2="300" y2="146" stroke="#C0C7D4" stroke-width="2"/>
+    <rect x="291" y="130" width="18" height="12" fill="#1B3458" stroke="#2AB0E6" stroke-width="0.8"/>
+    <text x="315" y="140" font-family="Inter, sans-serif" font-size="9" fill="#9EE6FF">-20 dB</text>
+
+    <line x1="300" y1="154" x2="300" y2="216" stroke="#C0C7D4" stroke-width="2"/>
+    <rect x="291" y="200" width="18" height="12" fill="#1B3458" stroke="#2AB0E6" stroke-width="0.8"/>
+    <text x="315" y="210" font-family="Inter, sans-serif" font-size="9" fill="#9EE6FF">-10 dB</text>
+
+    <line x1="300" y1="224" x2="300" y2="281" stroke="#C0C7D4" stroke-width="2"/>
+    <rect x="291" y="265" width="18" height="12" fill="#1B3458" stroke="#2AB0E6" stroke-width="0.8"/>
+    <text x="315" y="275" font-family="Inter, sans-serif" font-size="9" fill="#9EE6FF">-6 dB</text>
+
+    <line x1="300" y1="289" x2="300" y2="346" stroke="#C0C7D4" stroke-width="2"/>
+    <text x="300" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#E5E9F0">Control lines</text>
+  </g>
+
+  <!-- Readout chain (right) with circulator and LNA -->
+  <g>
+    <g transform="translate(680,80)">
+      <circle r="8" fill="#17304F" stroke="#C98F2F" stroke-width="1.2"/>
+      <circle r="3" fill="#C98F2F"/>
+      <text x="14" y="-12" font-family="Inter, sans-serif" font-size="9" fill="#95B0D0">SMA (non-mag)</text>
+    </g>
+    <line x1="680" y1="88" x2="680" y2="216" stroke="#C0C7D4" stroke-width="2"/>
+    <!-- HEMT LNA at 4K -->
+    <polygon points="668,208 692,208 680,224" fill="#1F4F2E" stroke="#9EE6FF" stroke-width="1"/>
+    <text x="700" y="222" font-family="Inter, sans-serif" font-size="9" fill="#9EE6FF">HEMT LNA</text>
+
+    <line x1="680" y1="224" x2="680" y2="281" stroke="#C0C7D4" stroke-width="2"/>
+    <!-- Circulator at Still -->
+    <circle cx="680" cy="286" r="10" fill="#17304F" stroke="#9EE6FF" stroke-width="1"/>
+    <path d="M 674 282 A 7 7 0 1 1 686 284" fill="none" stroke="#9EE6FF" stroke-width="1" marker-end="url(#rfarr)"/>
+    <text x="700" y="290" font-family="Inter, sans-serif" font-size="9" fill="#9EE6FF">Circulator</text>
+
+    <line x1="680" y1="296" x2="680" y2="346" stroke="#C0C7D4" stroke-width="2"/>
+    <text x="680" y="368" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#E5E9F0">Readout</text>
+  </g>
+
+  <!-- Qubit chip at mixing chamber -->
+  <g transform="translate(490,350)">
+    <rect x="-70" y="-14" width="140" height="22" fill="#0A1222" stroke="#C98F2F" stroke-width="1"/>
+    <g fill="#9EE6FF">
+      <circle cx="-50" cy="-3" r="2"/><circle cx="-30" cy="-3" r="2"/>
+      <circle cx="-10" cy="-3" r="2"/><circle cx="10" cy="-3" r="2"/>
+      <circle cx="30" cy="-3" r="2"/><circle cx="50" cy="-3" r="2"/>
+    </g>
+    <text x="0" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#FFE499">Qubit chip</text>
+  </g>
+
+  <!-- Side legend: non-mag note -->
+  <g transform="translate(60,220)">
+    <rect x="-40" y="-55" width="80" height="110" fill="#0A1222" stroke="#5C7BA5" stroke-width="0.6" opacity="0.6"/>
+    <text x="0" y="-40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#9EE6FF" letter-spacing="1">&#956;r = 1.001</text>
+    <text x="0" y="-26" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#95B0D0">non-magnetic</text>
+    <text x="0" y="-12" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#95B0D0">brass bodies,</text>
+    <text x="0" y="0" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#95B0D0">BeCu contacts,</text>
+    <text x="0" y="12" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#95B0D0">PTFE dielectric</text>
+    <line x1="-30" y1="22" x2="30" y2="22" stroke="#5C7BA5" stroke-width="0.4"/>
+    <text x="0" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#FFE499">4 &rarr; 0.01 K</text>
+    <text x="0" y="46" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#95B0D0">cryogenic rated</text>
+  </g>
+
+  <defs>
+    <marker id="rfarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9EE6FF"/>
+    </marker>
+  </defs>
+</svg>'''
+
+
 # ---------- the 10 capabilities (ordered: traversal order around the satellite) ----------
 
 CAPS = [
@@ -907,6 +1014,40 @@ CAPS = [
         ],
         "markets": ["Quantum computing", "AI accelerators", "Space payloads", "Defense radar"],
         "photos": ["pcba-01.jpg", "pcba-02.jpg"],
+    },
+    {
+        "slug": "cap-quantum-rf",
+        "title": "Quantum &amp; cryogenic RF components",
+        "subtitle": "RF/microwave connectors, cables and components &mdash; including cryogenic and non-magnetic variants for quantum computing and MRI.",
+        "meta_description": "RF/Microwave Connectors and RF Components by IDANICS, including Cryogenic and Non-Magnetic RF Connectors for Quantum Computing and MRI equipment. SMA, MMCX, MCX, SMB, SMP, SMPM, SMPS, VITA67, BMA, BMMA, K-Connector. Measured on a FERROMASTER permeability meter to ASTM A342 / EN 60404-15.",
+        "illustration": ILL_QUANTUM_RF,
+        "overview": [
+            "RF/Microwave Connectors and RF Components, including Cryogenic &amp; Non-Magnetic RF Connectors for Quantum Computing and MRI equipment. A quantum processor, an MRI gradient coil and an airborne SatCom head have more in common than they look: all three rely on RF interconnect that must behave perfectly in the presence of large magnetic fields, extreme temperature gradients, and tight phase and loss budgets.",
+            "IDANICS supplies the full family through a qualified manufacturing partner: standard RF/microwave connectors for defense and SatCom use, and the demanding cryogenic and non-magnetic variants for quantum computing and medical imaging. Every non-magnetic unit is measured on a FERROMASTER permeability meter and verified against ASTM A342 and EN 60404-15, with acceptance criteria set per customer application."
+        ],
+        "what_we_build": [
+            "Non-magnetic RF connectors: SMA, MMCX, MCX, SMB, SMP, SMPM, SMPS, VITA67, BMA, BMMA, K-Connector",
+            "Snap-on, push-on and threaded couplings; straight and right-angle, cabled and uncabled receptacles",
+            "Cryogenic cable assemblies for dilution-refrigerator stages from 300 K down to 10 mK",
+            "Semi-rigid, semi-flex and flexible coax harnesses with phase-matched pair sets",
+            "Custom non-magnetic contact and connector sets built to the system integrator's spec",
+            "Standard RF/microwave connectors and adapters for defense, SatCom and 5G applications"
+        ],
+        "why": [
+            "In quantum computing, every stray magnetic field is a decoherence source. A standard RF connector has nickel-plated contacts and ferromagnetic bodies &mdash; our non-magnetic range is built on non-magnetic brass bodies with beryllium-copper contacts (ASTM B196), PTFE dielectric (ASTM D1710), and silicone-rubber gaskets.",
+            "In MRI, the same rule applies for the opposite reason: a ferromagnetic connector moves under the scanner's gradient field. Our non-magnetic range passes the same &#956;r &le; 1.01 bar that quantum integrators demand.",
+            "In cryogenic use, differential thermal contraction kills ordinary assemblies. Our cryo cable assemblies are built with contraction-matched materials and verified from 4 K down to 10 mK."
+        ],
+        "specs": [
+            ("Impedance", "50 &#8486;"),
+            ("Frequency", "DC &ndash; 18 GHz (SMA), to 40 GHz (K)"),
+            ("Permeability", "&#956;r &le; 1.01, FERROMASTER measured"),
+            ("Test standards", "ASTM A342, EN 60404-15"),
+            ("Materials", "non-mag brass, BeCu (ASTM B196), PTFE"),
+            ("Temperature", "300 K down to 10 mK"),
+        ],
+        "markets": ["Quantum computing", "MRI / medical imaging", "Military communications", "Aerospace / satellites"],
+        "photos": ["quantum-rf-01.jpg", "quantum-rf-02.jpg", "quantum-rf-03.jpg"],
     },
     {
         "slug": "cap-cooling-thermal",
