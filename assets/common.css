@@ -62,7 +62,7 @@ img { max-width: 100%; display: block; }
 .topnav {
   background: var(--navy-900);
   color: #fff;
-  padding: 1.1rem 0;
+  padding: 0.85rem 0;
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 .topnav-inner {
@@ -77,7 +77,7 @@ img { max-width: 100%; display: block; }
 }
 .topnav-logo { display: flex; align-items: center; }
 .topnav-logo a { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
-.topnav-logo img, .topnav-logo svg { display: block; height: 36px; width: auto; }
+.topnav-logo img, .topnav-logo svg { display: block; height: 48px; width: auto; }
 .topnav-logo .brand-tag {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.6rem;
@@ -90,7 +90,7 @@ img { max-width: 100%; display: block; }
 }
 @media (max-width: 760px) {
   .topnav-logo .brand-tag { display: none; }
-  .topnav-logo img, .topnav-logo svg { height: 32px; }
+  .topnav-logo img, .topnav-logo svg { height: 40px; }
 }
 .topnav-links {
   display: flex;
@@ -531,7 +531,7 @@ img { max-width: 100%; display: block; }
 @media (max-width: 860px) { .foot-wrap { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
 @media (max-width: 480px) { .foot-wrap { grid-template-columns: 1fr; } }
 .foot-brand { min-width: 0; }
-img.foot-logo, .foot-logo { height: 40px; width: auto; display: block; margin-bottom: 1.25rem; max-width: 280px; }
+img.foot-logo, .foot-logo { height: 54px; width: auto; display: block; margin-bottom: 1.25rem; max-width: 320px; }
 .foot-tag { font-size: 0.925rem; line-height: 1.6; color: var(--blue-tint); margin: 0; max-width: 320px; }
 .foot-tag-sub { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.08em; color: #6B8CAD; margin-top: 0.5rem; }
 .foot-col h5 {
