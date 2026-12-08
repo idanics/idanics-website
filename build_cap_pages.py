@@ -22,6 +22,7 @@ def build_nav(current_slug=None):
         pill("cap-backup-power", "Backup power"),
         pill("cap-phased-array", "Phased array"),
         pill("cap-motors", "Motors"),
+        pill("cap-integrated-servos", "Integrated servos"),
         pill("cap-sofc-generators", "SOFC"),
     ])
     return f'''<nav class="topnav" aria-label="Primary navigation">
@@ -840,6 +841,106 @@ ILL_QUANTUM_RF = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg
 </svg>'''
 
 
+ILL_ISERVO = '''<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+  <text x="490" y="30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#95B0D0" letter-spacing="2">INTEGRATED SERVO &#183; MOTOR + DRIVE + ENCODER + FIELDBUS</text>
+
+  <!-- Motor housing silhouette (exploded view of integrated servo) -->
+  <g transform="translate(260,220)">
+    <!-- Motor body -->
+    <rect x="-100" y="-55" width="180" height="110" fill="#17304F" stroke="#5C7BA5" stroke-width="1.2" rx="4"/>
+    <text x="-10" y="-65" text-anchor="middle" font-size="10" fill="#E5E9F0" font-family="Inter, sans-serif">Servo motor (BLDC, FOC)</text>
+    <!-- Flange -->
+    <rect x="-110" y="-62" width="12" height="124" fill="#0A1222" stroke="#C0C7D4" stroke-width="0.8"/>
+    <g fill="#C0C7D4">
+      <circle cx="-104" cy="-50" r="2"/><circle cx="-104" cy="50" r="2"/>
+      <circle cx="-104" cy="0" r="2"/>
+    </g>
+    <!-- Shaft -->
+    <rect x="-128" y="-7" width="20" height="14" fill="#C0C7D4" stroke="#5C7BA5" stroke-width="0.6"/>
+    <!-- Internal winding hint -->
+    <g stroke="#2AB0E6" stroke-width="0.6" opacity="0.5" fill="none">
+      <circle cx="-20" cy="0" r="30"/>
+      <circle cx="-20" cy="0" r="20"/>
+      <circle cx="-20" cy="0" r="10"/>
+    </g>
+    <text x="-20" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#9EE6FF">3-phase</text>
+
+    <!-- Encoder section -->
+    <rect x="80" y="-45" width="35" height="90" fill="#1F4F2E" stroke="#2AB0E6" stroke-width="0.8" rx="2"/>
+    <text x="97" y="-55" text-anchor="middle" font-size="9" fill="#E5E9F0" font-family="Inter, sans-serif">Encoder</text>
+    <text x="97" y="-5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#9EE6FF">17-bit</text>
+    <text x="97" y="10" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#9EE6FF">multi-turn</text>
+
+    <!-- Drive electronics (behind encoder / on top) -->
+    <rect x="115" y="-45" width="55" height="90" fill="#3A2614" stroke="#C98F2F" stroke-width="0.8" rx="2"/>
+    <text x="142" y="-55" text-anchor="middle" font-size="9" fill="#E5E9F0" font-family="Inter, sans-serif">Drive</text>
+    <!-- MOSFET bank hint -->
+    <g fill="#C98F2F">
+      <rect x="123" y="-38" width="8" height="14"/>
+      <rect x="135" y="-38" width="8" height="14"/>
+      <rect x="147" y="-38" width="8" height="14"/>
+      <rect x="123" y="-20" width="8" height="14"/>
+      <rect x="135" y="-20" width="8" height="14"/>
+      <rect x="147" y="-20" width="8" height="14"/>
+    </g>
+    <text x="142" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#FFE499">FOC</text>
+    <text x="142" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#FFE499">SVPWM</text>
+  </g>
+
+  <!-- Fieldbus connectors on the right -->
+  <g transform="translate(560,220)">
+    <text x="0" y="-100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#95B0D0" letter-spacing="1.5">FIELDBUS INTERFACE</text>
+
+    <!-- Three M12 connector icons -->
+    <g>
+      <circle cx="0" cy="-60" r="18" fill="#17304F" stroke="#C0C7D4" stroke-width="1"/>
+      <g fill="#FFE499">
+        <circle cx="-5" cy="-63" r="2"/><circle cx="5" cy="-63" r="2"/>
+        <circle cx="-5" cy="-57" r="2"/><circle cx="5" cy="-57" r="2"/>
+      </g>
+      <text x="30" y="-57" font-family="Inter, sans-serif" font-size="10" fill="#9EE6FF">EtherCAT (CoE, CiA 402)</text>
+
+      <circle cx="0" cy="-10" r="18" fill="#17304F" stroke="#C0C7D4" stroke-width="1"/>
+      <g fill="#FFE499">
+        <circle cx="-5" cy="-13" r="2"/><circle cx="5" cy="-13" r="2"/>
+        <circle cx="0" cy="-7" r="2"/>
+      </g>
+      <text x="30" y="-7" font-family="Inter, sans-serif" font-size="10" fill="#9EE6FF">CANopen @ 1 Mbps</text>
+
+      <circle cx="0" cy="40" r="18" fill="#17304F" stroke="#C0C7D4" stroke-width="1"/>
+      <g fill="#FFE499">
+        <circle cx="-4" cy="40" r="2"/><circle cx="4" cy="40" r="2"/>
+      </g>
+      <text x="30" y="43" font-family="Inter, sans-serif" font-size="10" fill="#9EE6FF">Modbus RTU / RS-485</text>
+
+      <!-- Pulse + direction -->
+      <rect x="-18" y="72" width="36" height="20" fill="#17304F" stroke="#C0C7D4" stroke-width="1" rx="2"/>
+      <text x="0" y="85" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#9EE6FF">P+D</text>
+      <text x="30" y="85" font-family="Inter, sans-serif" font-size="10" fill="#9EE6FF">Pulse+Dir, 5V / 24V diff, &le;1 MHz</text>
+    </g>
+  </g>
+
+  <!-- Flow arrows: fieldbus → drive → motor -->
+  <g stroke="#2AB0E6" stroke-width="1.4" fill="none">
+    <path d="M 540 160 L 440 200" marker-end="url(#ias)"/>
+    <path d="M 540 220 L 440 220" marker-end="url(#ias)"/>
+    <path d="M 540 280 L 440 240" marker-end="url(#ias)"/>
+  </g>
+
+  <!-- Bottom legend: all-in-one -->
+  <g transform="translate(220,380)">
+    <rect x="0" y="-16" width="300" height="24" fill="#0A1222" stroke="#2AB0E6" stroke-width="0.6" rx="2"/>
+    <text x="150" y="1" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#9EE6FF" letter-spacing="1">ONE HOUSING &#183; ZERO DRIVE CABINET</text>
+  </g>
+
+  <defs>
+    <marker id="ias" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2AB0E6"/>
+    </marker>
+  </defs>
+</svg>'''
+
+
 # ---------- the 10 capabilities (ordered: traversal order around the satellite) ----------
 
 CAPS = [
@@ -1213,6 +1314,47 @@ CAPS = [
         ],
         "markets": ["Gimbals &amp; actuators", "LEO reaction wheels", "Industrial pumps", "Precision valves"],
         "photos": ["motors-04.jpg", "motors-02.jpg", "motors-03.jpg", "motors-01.jpg"],
+    },
+    {
+        "slug": "cap-integrated-servos",
+        "title": "Integrated servo motors &mdash; motor, drive, encoder in one housing",
+        "subtitle": "Catalog-grade integrated servos (48 VDC / 220 VAC, 50 W &ndash; 2 kW) &mdash; the adjacent axes around the gimbal you&rsquo;re already designing.",
+        "meta_description": "Integrated servo motors from IDANICS/ITPC: motor + FOC drive + 17-bit multi-turn absolute encoder + fieldbus (EtherCAT CoE / CiA 402, CANopen, Modbus RTU) in a single housing. 40/60/80 mm flanges, 50 W to 2 kW, 48 VDC or 220 VAC supply. For gimbal designers who need plug-and-play axes around their precision pointing stage.",
+        "illustration": ILL_ISERVO,
+        "overview": [
+            "When you are already designing a custom gimbal motor &mdash; the one axis in the system that has to point to arc-second accuracy &mdash; the last thing you want is to also design the drive cabinet for every other axis around it. The base rotation, the lens zoom, the trolley, the feed stage, the pan preset: these are all plug-and-play work, and the right answer is a catalog integrated servo.",
+            "IDANICS supplies integrated servo motors that package the servo motor, FOC / SVPWM drive electronics, a 17-bit multi-turn absolute magnetic encoder and the fieldbus interface in a single housing. There is no drive box to mount, no encoder cable to run, no separate fuse holder &mdash; the motor plugs into the EtherCAT or CANopen bus and starts turning. For a program with ten axes, that is ten fewer things to go wrong at integration, and a cabinet that is a third of the size it would otherwise be."
+        ],
+        "what_we_build": [
+            "Low-voltage DC servos &mdash; 48 VDC supply, 20&ndash;72 VDC input, 40 / 60 / 80 mm flange, 50 W to 1 kW",
+            "High-voltage AC servos &mdash; 220 VAC supply, 176&ndash;264 VAC input, 60 / 80 mm flange, 200 W to 2 kW",
+            "Fieldbus options on every size: EtherCAT (CoE, CiA 402, 100 Mbps), CANopen (up to 1 Mbps), Modbus RTU over RS-485 (115.2 kbps), Pulse + Direction up to 1 MHz",
+            "Control modes: Profile Position / Velocity / Torque, Homing, Cyclic Synchronous Position / Velocity / Torque, interpolation, local pulse+direction",
+            "17-bit multi-turn absolute magnetic encoder (65,536-turn counter) &mdash; power-cycle keeps absolute position, no homing on every start-up",
+            "Built-in braking resistor (50 W / 20 &Omega; on the DC platform, 50 W / 100 &Omega; on the AC); optional 24 VDC holding brake on the 60 mm DC size",
+            "Three opto-isolated digital inputs (1 MHz, &le;10 &mu;s response) + one configurable digital output",
+            "Software position limits, electronic gear, and torque / current loop that follows the EtherCAT master at full line rate"
+        ],
+        "why": [
+            "A gimbal is usually three to seven axes, not one. The precision pointing axis is where custom work pays back; the base, slew, coarse elevation and auxiliary axes do not. An integrated servo on those axes buys back the schedule.",
+            "Removing the drive cabinet is not a cosmetic choice: it removes the motor cable, the encoder cable, the shield bond, the drive-side EMC filter and the heat that the drive used to dump into the panel. One connector on the motor instead of five in the cabinet.",
+            "A catalog integrated servo also removes the firmware risk. The CSP / CSV / CST modes and the CiA 402 state machine are already compliant; the system integrator does not debug them at integration.",
+            "For programs that cannot wait for a custom BLDC design cycle, this is the right answer for all adjacent axes while the custom motor is still in prototype."
+        ],
+        "specs": [
+            ("Supply", "48 VDC or 220 VAC"),
+            ("Flange", "40 / 60 / 80 mm"),
+            ("Power", "50 W &ndash; 2 kW"),
+            ("Rated speed", "3,000 rpm"),
+            ("Rated torque", "0.16 &ndash; 6.4 N&middot;m"),
+            ("Peak torque", "0.48 &ndash; 19.1 N&middot;m"),
+            ("Encoder", "17-bit multi-turn absolute"),
+            ("Fieldbus", "EtherCAT / CANopen / Modbus / P+D"),
+            ("Control", "FOC + SVPWM, &le; 5% current accuracy"),
+            ("Operating temp", "&minus;20 to +40 &deg;C"),
+        ],
+        "markets": ["Gimbal adjacent axes", "AGV / AMR drives", "Pick-and-place", "Packaging &amp; sorting"],
+        "photos": ["iservo-01.jpg", "iservo-02.jpg"],
     },
     {
         "slug": "cap-sofc-generators",

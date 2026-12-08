@@ -110,6 +110,7 @@ def topnav(active, cap_slug=None):
         pill("cap-backup-power", "Backup power"),
         pill("cap-phased-array", "Phased array"),
         pill("cap-motors", "Motors"),
+        pill("cap-integrated-servos", "Integrated servos"),
         pill("cap-sofc-generators", "SOFC"),
     ])
     return f'''<nav class="topnav" aria-label="Primary navigation">
@@ -432,6 +433,21 @@ CAPABILITIES_BODY = '''<section class="page-hero">
         <h3>Custom motors, drivers &amp; electromagnets</h3>
         <p>BLDC motors and their matched FOC drivers designed as one set. Gimbals, solenoids, latching valves, reaction wheels. GL40-class program in prototype &mdash; motor and driver firmware together.</p>
         <span class="tile-foot">BLDC + matched drivers</span>
+      </a>
+
+      <a class="tile tile-link" href="cap-integrated-servos.html">
+        <svg class="tile-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="10" y="10" width="14" height="20" rx="1"/>
+          <circle cx="17" cy="20" r="4"/>
+          <line x1="5" y1="20" x2="10" y2="20"/>
+          <rect x="24" y="12" width="8" height="16" rx="1"/>
+          <line x1="26" y1="15" x2="30" y2="15"/>
+          <line x1="26" y1="19" x2="30" y2="19"/>
+          <line x1="26" y1="23" x2="30" y2="23"/>
+        </svg>
+        <h3>Integrated servo motors</h3>
+        <p>Motor + FOC drive + 17-bit multi-turn absolute encoder + fieldbus (EtherCAT, CANopen, Modbus, pulse+direction) in one housing. 40/60/80 mm flange, 50 W to 2 kW, 48 VDC or 220 VAC. The adjacent axes around your custom gimbal.</p>
+        <span class="tile-foot">EtherCAT &middot; CiA 402</span>
       </a>
 
       <a class="tile tile-link" href="cap-sofc-generators.html">
