@@ -42,7 +42,7 @@
   <div class="topnav-inner">
     <div class="topnav-logo">
       <a href="index.html" aria-label="IDANICS home">
-        <img src="assets/img/logo-main-white.svg" alt="IDANics Ltd">
+        <img src="assets/img/logo-main-white.svg" alt="ITPC — Part of IDANics Group">
         <span class="brand-tag">ISRAEL TAIWAN<br>PRODUCTION CENTER</span>
       </a>
     </div>
@@ -149,11 +149,15 @@
       <p>The heart of a liquid-cooled AI hall is the <strong>CDU &mdash; Coolant Distribution Unit</strong>. It is the heat exchanger and pumping skid that isolates the facility water loop (FWS) from the technology cooling loop (TCS) that reaches the GPU cold plates. One CDU feeds tens of racks; a hyperscale hall uses hundreds. IDANICS delivers the full stack &mdash; CDUs, manifolds, cold plates, QD hoses and leak detection &mdash; with our qualified manufacturing partners in Taiwan and Europe.</p>
       <h2>What we build</h2>
       <ul>
-        <li><strong>Coolant Distribution Units (CDU)</strong> &mdash; in-row (300&ndash;800 kW) and in-row-plus (1&ndash;2 MW) configurations, with brazed-plate heat exchanger, dual redundant pumps (N+1), reservoir, degasser, filtration, PLC controls, Modbus / BACnet / SNMP telemetry, and Class II leak detection</li>
-        <li><strong>Rear-door heat exchangers (RDHx)</strong> &mdash; passive and active doors for up to 100 kW per rack, usable as a bridge during air-to-liquid transitions</li>
-        <li><strong>In-row / sidecar CDU</strong> for row-level cooling in mixed air+liquid aisles</li>
-        <li><strong>Cold plates</strong> with milled or additive-manufactured fin arrays, tuned to each chip's die shape and TDP</li>
-        <li><strong>Manifolds, QD hoses and dripless couplings</strong> (CPC, Staubli-class) for hot-swap service without draining the loop</li>
+        <li><strong>L2L CDU (Liquid-to-Liquid)</strong> &mdash; 1400 kW and 2500 kW class, brazed-plate HX between facility water (FWS) and technology cooling system (TCS), N+1 magnetic-coupled pumps, reservoir, degasser, filtration, PLC + HMI, Class II leak detection</li>
+        <li><strong>L2A CDU (Liquid-to-Air)</strong> &mdash; 1400 kW class for sites without a chilled-water loop; closed TCS loop rejecting heat to in-row / rooftop dry coolers or air handlers, same pump redundancy and controls as the L2L</li>
+        <li><strong>In-Rack CDU</strong> &mdash; CDU integrated into an ORv3 19" or 21" rack together with power shelf, bus bar and in-rack manifold; whole rack qualified to over 1,400 kg load</li>
+        <li><strong>Sidecar Cooling (80 kW / rack)</strong> &mdash; 600 &times; 2300 &times; 1070 mm sidecar unit with 2 OU ORv3 power shelf (2 &times; 1 OU 15 kW DC48V, N+1 redundancy), BBS optional; 80 kW @ 10,000 CFM, 90 LPM, ATD 9 &deg;C; coolant DI water or PG25</li>
+        <li><strong>Rear-door heat exchangers (RDHx)</strong> &mdash; passive and active doors up to 100 kW/rack, usable as a bridge during air-to-liquid transition, PUE 1.3&ndash;1.4 for CDU+RDHx</li>
+        <li><strong>Cold plates + in-rack manifold</strong> &mdash; CDU + cold plate + manifold combination delivers PUE 1.2&ndash;1.3; cold plates tuned per die shape (H200, B200, GB200, Hopper variants)</li>
+        <li><strong>Immersion Cooling</strong> &mdash; single-phase and two-phase tanks for PUE &lt; 1.1&ndash;1.05</li>
+        <li><strong>Containerized Data Center</strong> &mdash; split Power POD + IT POD configuration for Edge DC sites, each POD pre-integrated with cooling, power distribution and IT</li>
+        <li><strong>Dripless QD hoses, manifolds and UQD couplers</strong> (CPC, Staubli-class, UQD04) for hot-swap service without draining the loop</li>
         <li><strong>Facility-side piping, valves and dosing skids</strong> &mdash; closed secondary loop with corrosion inhibitor, biocide dosing, pH and conductivity monitoring</li>
         <li>Single-phase water-glycol loops with redundant pumps and leak detection</li>
         <li>Two-phase pumped loops for high-flux GPU and transmitter cooling</li>
@@ -171,16 +175,22 @@
     <aside class="cap-specs">
       <h3>Specifications</h3>
       <dl>
-          <dt>CDU capacity</dt><dd>300 kW &ndash; 2 MW per unit</dd>
-          <dt>Approach dT</dt><dd>&le; 3 &deg;C at full load</dd>
-          <dt>Secondary loop temp (TCS)</dt><dd>W32 / W40 / W45 (ASHRAE classes)</dd>
+          <dt>L2L CDU capacity</dt><dd>1400 kW &middot; 2500 kW</dd>
+          <dt>L2A CDU capacity</dt><dd>1400 kW</dd>
+          <dt>Sidecar capacity</dt><dd>80 kW / rack (10,000 CFM, 90 LPM)</dd>
+          <dt>Sidecar ATD</dt><dd>9 &deg;C @ full load</dd>
+          <dt>Approach dT (CDU)</dt><dd>&le; 3 &deg;C at full load</dd>
+          <dt>Secondary loop temp (TCS)</dt><dd>W32 / W40 / W45 (ASHRAE)</dd>
           <dt>Pump redundancy</dt><dd>N+1 magnetic-coupled</dd>
-          <dt>Working fluid</dt><dd>water-glycol, PG25, dielectric for two-phase</dd>
+          <dt>Working fluid</dt><dd>DI water, water-glycol, PG25, dielectric for 2-phase</dd>
           <dt>Max heat flux (cold plate)</dt><dd>&gt; 300 W/cm&sup2;</dd>
-          <dt>Loop types</dt><dd>single-phase, two-phase, LHP</dd>
+          <dt>PUE: CDU + RDHx</dt><dd>1.3 &ndash; 1.4</dd>
+          <dt>PUE: CDU + Cold Plate + Manifold</dt><dd>1.2 &ndash; 1.3</dd>
+          <dt>PUE: Immersion</dt><dd>&lt; 1.1 &ndash; 1.05</dd>
+          <dt>Rack format</dt><dd>ORv3 19" and 21", &gt; 1,400 kg load</dd>
           <dt>Monitoring</dt><dd>leak (Class II), flow, delta-T, pH, conductivity</dd>
           <dt>Telemetry</dt><dd>Modbus TCP, BACnet/IP, SNMP, REST</dd>
-          <dt>Scale</dt><dd>100 W payload &rarr; 10 MW hall</dd>
+          <dt>Scale</dt><dd>80 kW rack &rarr; 10 MW hall</dd>
       </dl>
     </aside>
   </div>
@@ -195,6 +205,9 @@
       <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/cooling-02.jpg" alt="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — production reference"></figure>
       <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/cooling-03.jpg" alt="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — production reference"></figure>
       <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/cooling-04.jpg" alt="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — production reference"></figure>
+      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/cooling-05.jpg" alt="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — production reference"></figure>
+      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/cooling-06.jpg" alt="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — production reference"></figure>
+      <figure class="cap-photo"><img loading="lazy" src="assets/img/caps/cooling-07.jpg" alt="Cooling & thermal systems &mdash; CDU, cold plate, two-phase — production reference"></figure>
     </div>
     <p class="cap-gallery-caption">Stylized reference photography from our shop floor and partner facilities. Product specifics and serial numbers removed.</p>
   </div>
@@ -208,6 +221,7 @@
       <span class="market-chip">LEO satellites</span>
       <span class="market-chip">Power electronics</span>
       <span class="market-chip">HPC / research clusters</span>
+      <span class="market-chip">Containerized / Edge DC</span>
     </div>
   </div>
 </section>
@@ -228,7 +242,7 @@
 <footer class="footer">
   <div class="foot-wrap">
     <div class="foot-brand">
-      <img src="assets/img/logo-main-white.svg" alt="IDANics Ltd" class="foot-logo">
+      <img src="assets/img/logo-main-white.svg" alt="ITPC — Part of IDANics Group" class="foot-logo">
       <p class="foot-tag">End-to-end engineering for the systems that connect tomorrow.</p>
     </div>
     <div class="foot-col">
