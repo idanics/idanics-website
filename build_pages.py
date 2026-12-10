@@ -117,7 +117,7 @@ def topnav(active, cap_slug=None):
   <div class="topnav-inner">
     <div class="topnav-logo">
       <a href="index.html" aria-label="IDANICS home">
-        <img src="assets/img/logo-main-white.png" alt="ITPC — Part of IDANics Group">
+        <img src="assets/img/logo-main-white.png" alt="ITPC — a brand of IDANICS Ltd.">
         <span class="brand-tag">ISRAEL TAIWAN<br>PRODUCTION CENTER</span>
       </a>
     </div>
@@ -155,7 +155,7 @@ FOOTER = '''<section class="cta-band">
 <footer class="footer">
   <div class="foot-wrap">
     <div class="foot-brand">
-      <img src="assets/img/logo-main-white.png" alt="ITPC — Part of IDANics Group" class="foot-logo">
+      <img src="assets/img/logo-main-white.png" alt="ITPC — a brand of IDANICS Ltd." class="foot-logo">
       <p class="foot-tag">End-to-end engineering for the systems that connect tomorrow.</p>
     </div>
 
